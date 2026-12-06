@@ -140,8 +140,13 @@ module.exports.googleCallback = async (req, res) => {
 
 module.exports.githubCallback = async (req, res) => {
     try {
-        const expectedState = req.session.githubOAuthState;
+        const expectedState = req.cookies.githubOAuthState || req.session.githubOAuthState;
         delete req.session.githubOAuthState;
+        res.clearCookie("githubOAuthState", {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production"
+        });
 
         if (!expectedState || !req.query.state || expectedState !== req.query.state) {
             req.flash("error", "GitHub OAuth không hợp lệ hoặc đã hết hạn!");
@@ -152,7 +157,6 @@ module.exports.githubCallback = async (req, res) => {
             req.flash("error", "GitHub không trả về mã xác thực!");
             return res.redirect("/user/login");
         }
-        console.log("GitHub OAuth code:", req.query.code);
         const accessToken = await exchangeCode(req.query.code);
         const profile = await getProfile(accessToken);
         const user = await passportConfig.findOrCreateSocialUser({

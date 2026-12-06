@@ -18,6 +18,8 @@ require("./config/passport");
 
 const app = express();
 const port = process.env.PORT;
+// Railway chạy sau reverse proxy; cần tin proxy để cookie Secure/session hoạt động đúng.
+app.set('trust proxy', 1);
 let database = require("./config/database");
 database.connect();
 const route = require("./router/client/index.route");

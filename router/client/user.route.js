@@ -39,6 +39,12 @@ router.get("/github", (req, res) => {
 
   const state = createState();
   req.session.githubOAuthState = state;
+  res.cookie("githubOAuthState", state, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 10 * 60 * 1000
+  });
   res.redirect(buildAuthorizeUrl(state));
 });
 
