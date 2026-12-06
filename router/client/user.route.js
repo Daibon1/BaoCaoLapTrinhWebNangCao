@@ -32,6 +32,11 @@ router.get(
 
 // Login GitHub: Authorization Code Flow + state chống CSRF.
 router.get("/github", (req, res) => {
+  if (!process.env.GITHUB_CLIENT_ID || !process.env.GITHUB_CLIENT_SECRET) {
+    req.flash("error", "Chưa cấu hình GitHub OAuth trong file .env!");
+    return res.redirect("/user/login");
+  }
+
   const state = createState();
   req.session.githubOAuthState = state;
   res.redirect(buildAuthorizeUrl(state));

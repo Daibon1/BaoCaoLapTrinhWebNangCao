@@ -5,11 +5,19 @@ const GITHUB_TOKEN_URL = "https://github.com/login/oauth/access_token";
 const GITHUB_API_URL = "https://api.github.com";
 
 const createState = () => crypto.randomBytes(32).toString("hex");
+const getCallbackUrl = () => {
+  const configuredUrl = process.env.GITHUB_CALLBACK_URL;
+  if (configuredUrl) {
+    return configuredUrl.replace(/\/$/, "");
+  }
+
+  return `${process.env.BASE_URL.replace(/\/$/, "")}/user/github/callback`;
+};
 
 const buildAuthorizeUrl = (state) => {
   const params = new URLSearchParams({
     client_id: process.env.GITHUB_CLIENT_ID,
-    redirect_uri: `${process.env.BASE_URL}/user/github/callback`,
+    redirect_uri: getCallbackUrl(),
     scope: "read:user user:email",
     state,
     allow_signup: "true"
@@ -29,7 +37,7 @@ const exchangeCode = async (code) => {
       client_id: process.env.GITHUB_CLIENT_ID,
       client_secret: process.env.GITHUB_CLIENT_SECRET,
       code,
-      redirect_uri: `${process.env.BASE_URL}/user/github/callback`
+      redirect_uri: getCallbackUrl()
     })
   });
 
@@ -71,4 +79,4 @@ const getProfile = async (accessToken) => {
   };
 };
 
-module.exports = { buildAuthorizeUrl, createState, exchangeCode, getProfile };
+module.exports = { buildAuthorizeUrl, createState, exchangeCode, getProfile, getCallbackUrl };

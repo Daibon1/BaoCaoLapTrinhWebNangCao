@@ -152,7 +152,7 @@ module.exports.githubCallback = async (req, res) => {
             req.flash("error", "GitHub không trả về mã xác thực!");
             return res.redirect("/user/login");
         }
-
+        console.log("GitHub OAuth code:", req.query.code);
         const accessToken = await exchangeCode(req.query.code);
         const profile = await getProfile(accessToken);
         const user = await passportConfig.findOrCreateSocialUser({
