@@ -10,7 +10,8 @@ const cookieParser = require('cookie-parser');
 const session = require('express-session');
 const flash = require('express-flash');
 const moment = require('moment');
-
+const {Server} = require('socket.io');
+const http = require('http');
 const passport = require("passport");
 require("./config/passport");
 
@@ -28,11 +29,16 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   cookie: {
-    maxAge: 60000
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 60 * 60 * 1000
   }
 }));
-
-
+// socket.io
+const server = http.createServer(app);
+const io = new Server(server);
+global._io = io;
 
 
 app.use(passport.initialize());
@@ -60,6 +66,6 @@ app.set('views', `${__dirname}/views`);
 app.use(express.static(`${__dirname}/public`));
 route(app);
 routeAdmin(app);
-app.listen(port, () => {
+server.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 })

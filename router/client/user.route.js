@@ -7,6 +7,7 @@ const authMiddleware = require("../../middlewares/client/auth.middleware");
 const uploadCloud = require("../../middlewares/client/uploadCloudUser.middleware");
 const upload = require("multer")();
 const passport = require("passport");
+const { createState, buildAuthorizeUrl } = require("../../helpers/github-oauth");
 router.get("/register", Controller.register);
 router.post("/register", validate.registerPost, Controller.registerPost);
 router.get("/login", Controller.login);
@@ -28,6 +29,15 @@ router.get(
   }),
   Controller.googleCallback
 );
+
+// Login GitHub: Authorization Code Flow + state chống CSRF.
+router.get("/github", (req, res) => {
+  const state = createState();
+  req.session.githubOAuthState = state;
+  res.redirect(buildAuthorizeUrl(state));
+});
+
+router.get("/github/callback", Controller.githubCallback);
 
 // Login Facebook
 router.get(

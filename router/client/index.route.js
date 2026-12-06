@@ -10,6 +10,9 @@ const applicationRouter = require("./application.route");
 const companyRouter = require("./company.route");
 const employerRouter = require("./employer.route");
 const aboutRouter = require("./about.route");
+const chatRouter = require("./chat.route");
+const usersRouter = require("./users.route");
+const roomChatRouter = require("./rooms-chat.route");
 const authMiddleware = require("../../middlewares/client/auth.middleware");
 module.exports = (app) => {
     app.use(saveJobMiddleware.saveJob);
@@ -24,4 +27,7 @@ module.exports = (app) => {
     app.use("/company",companyRouter);
     app.use("/employer", employerRouter);
     app.use("/about", aboutRouter);
+    app.use("/chat",authMiddleware.requireAuth, chatRouter);
+    app.use("/users",authMiddleware.requireAuth, usersRouter);
+    app.use("/rooms-chat",authMiddleware.requireAuth, roomChatRouter);
 }

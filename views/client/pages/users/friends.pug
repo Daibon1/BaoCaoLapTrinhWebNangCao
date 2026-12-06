@@ -1,0 +1,28 @@
+extends ../../layouts/default.pug
+include ../../mixins/box-head.pug
+block styles
+    link(rel="stylesheet" href="/css/users.css")
+block main
+    .container.my-3.users-page
+        include ../../partials/list-btn-users.pug
+        .row
+            .col-md-12
+                +boxHead("Danh sách bạn bè")
+        .row(data-user-accept=user.id)
+            each user in users
+                .col-12.col-sm-6.col-md-6.col-lg-4(user-id=user.id)
+                    .box-user.add
+                        .inner-avatar
+                            img(src=user.avatar?user.avatar:'/images/avatar.png' alt=user.fullName)
+                        .inner-info
+                            .inner-name #{user.fullName}
+                            .inner-buttons
+                                a(
+                                    href=`/chat/${user.inforFriend.room_chat_id}`
+                                    class="btn btn-primary m-1"
+                                ) Nhắn tin
+                        div(class="inner-status"
+                            status=user.statusOnline
+                        ) <i class="fa-solid fa-circle-dot"></i>
+block scripts                       
+    script(src="/js/users.js")

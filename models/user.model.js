@@ -1,14 +1,15 @@
 const mongoose = require("mongoose");
-const gennerate = require("../helpers/generate");
+const { generateAuthToken } = require("../helpers/generate");
 const userSchema = new mongoose.Schema({
     fullName: String,
     email: String,
     password: String,
     tokenUser:{
         type: String,
-        default: () => gennerate.generateRandomString(20)
+        default: generateAuthToken
     },
     googleId: String,
+    githubId: String,
     facebookId: String,
 
     phone:String,
@@ -17,6 +18,15 @@ const userSchema = new mongoose.Schema({
         type:String,
         default:"active"
     },
+    requestFriends:Array, //Lời mời đã gửi
+    acceptFriends:Array, //Lời mời đã nhận
+    friendList:[
+        {
+            user_id:String,
+            room_chat_id:String
+        }
+    ],//Danh sách bạn bè
+    statusOnline:String,
     cvFile:String,
     deleted: {
         type: Boolean,

@@ -131,7 +131,7 @@ module.exports.createPost = async (req, res) => {
         res.redirect(req.get("Referrer") || `${systemConfig.prefixAdmin}/account/create`);
         return;
     }
-    const newAccount = new Account(req.body);
+    const newAccount = new Account({ ...req.body, token: undefined });
     try {
         // console.log(req.body);
         await newAccount.save();

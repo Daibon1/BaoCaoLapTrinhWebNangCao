@@ -1,0 +1,43 @@
+extends ../../layouts/default.pug
+include ../../mixins/box-head.pug
+
+block styles
+    link(rel="stylesheet" href="/css/rooms-chat.css")
+
+block main
+    .room-chat-page
+        .rooms-chat-header
+            .rooms-chat-title
+                +boxHead("Danh sách phòng chat")
+                p Theo dõi các cuộc trò chuyện nhóm và tiếp tục trao đổi với bạn bè của bạn.
+            a.rooms-create-btn(href="/rooms-chat/create")
+                i.fa-solid.fa-plus
+                span Tạo phòng
+
+        if rooms && rooms.length
+            .rooms-chat-grid
+                each room in rooms
+                    - const roomAvatar = room.avatar || "/images/avatar.png";
+                    - const memberCount = room.users ? room.users.length : 0;
+                    a.box-room(href=`/chat/${room.id}`)
+                        .inner-avatar
+                            img(src=roomAvatar alt=room.title || "Phòng chat")
+                        .inner-info
+                            .inner-name #{room.title || "Phòng chat"}
+                            .inner-meta
+                                i.fa-solid.fa-user-group
+                                span #{memberCount} thành viên
+                            .inner-status
+                                span.status-dot
+                                span Sẵn sàng trò chuyện
+                        .inner-action
+                            i.fa-solid.fa-message
+        else
+            .rooms-empty
+                .rooms-empty-icon
+                    i.fa-regular.fa-comments
+                h2 Chưa có phòng chat
+                p Tạo phòng mới để bắt đầu trò chuyện cùng bạn bè.
+                a.rooms-create-btn(href="/rooms-chat/create")
+                    i.fa-solid.fa-plus
+                    span Tạo phòng chat

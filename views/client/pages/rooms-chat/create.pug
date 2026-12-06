@@ -1,0 +1,48 @@
+extends ../../layouts/default.pug
+include ../../mixins/box-head.pug
+
+block styles
+    link(rel="stylesheet" href="/css/rooms-chat.css")
+
+block main
+    .room-chat-page
+        .room-chat-create
+            .create-header
+                +boxHead("Tạo phòng chat")
+                a.btn.btn-outline-secondary.btn-sm(href="/rooms-chat")
+                    i.fa-solid.fa-arrow-left
+                    span Quay lại
+
+            form.create-room-form(action="/rooms-chat/create" method="POST")
+                .form-group
+                    label.form-label(for="title") Tên phòng chat
+                    input#title.form-control(
+                        type="text"
+                        name="title"
+                        placeholder="Ví dụ: Nhóm trao đổi việc làm"
+                        required
+                    )
+
+                .form-group
+                    .friends-heading
+                        label.form-label Chọn bạn bè
+                        span.friends-count #{friendList.length} bạn bè demo
+
+                    .friends-list
+                        each friend in friendList
+                            label.friend-option(for=`user-${friend.user_id}`)
+                                input(type="checkbox" name="userId" value=`${friend.user_id}` id=`user-${friend.user_id}`)
+                                span.friend-card
+                                    span.friend-avatar
+                                        img(src="/images/avatar.png" alt="Nguyễn Minh Anh")
+                                    span.friend-info
+                                        span.friend-name #{friend.infoFriend.fullName}
+                                        span.friend-status #{friend.infoFriend.statusOnline}
+                                    span.friend-check
+                                        i.fa-solid.fa-check
+
+                .form-actions
+                    a.btn.btn-light(href="/rooms-chat") Hủy
+                    button.btn.btn-success(type="submit")
+                        i.fa-solid.fa-plus
+                        span Tạo phòng

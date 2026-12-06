@@ -4,6 +4,18 @@ const SaveJob = require("../../models/saved-jobs.model");
 const gennerate = require("../../helpers/generate");
 const ForgotPassword = require("../../models/forgot-password.model");
 const sendMailHelper = require("../../helpers/sendMail");
+const passportConfig = require("../../config/passport");
+const {
+    exchangeCode,
+    getProfile
+} = require("../../helpers/github-oauth");
+
+const authCookieOptions = {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 7 * 24 * 60 * 60 * 1000
+};
 // [GET] /user/register
 module.exports.register = async (req, res) => {
     res.render("client/pages/user/register", {
@@ -77,80 +89,144 @@ module.exports.loginPost = async (req, res) => {
             userId: user.id
         });
     }
+
     res.cookie('tokenUser', user.tokenUser);
+    await User.updateOne({
+        _id: user.id
+    }, {
+        statusOnline: "online"
+    })
+    _io.once("connection", (socket) => {
+        socket.broadcast.emit("CLIENT_USER_ONLINE", {
+            userId: user.id,
+            status: "online"
+        })
+    })
     req.flash('success', 'Đăng nhập thành công!');
     res.redirect("/");
 }
 module.exports.googleCallback = async (req, res) => {
-  const user = req.user;
+    const user = req.user;
 
-  if (!user) {
-    req.flash("error", "Đăng nhập Google thất bại!");
-    return res.redirect("/user/login");
-  }
+    if (!user) {
+        req.flash("error", "Đăng nhập Google thất bại!");
+        return res.redirect("/user/login");
+    }
 
-  if (user.deleted || user.status !== "active") {
-    req.flash("error", "Tài khoản đã bị khóa!");
-    return res.redirect("/user/login");
-  }
+    if (user.deleted || user.status !== "active") {
+        req.flash("error", "Tài khoản đã bị khóa!");
+        return res.redirect("/user/login");
+    }
 
-  const saveJob = await SaveJob.findOne({
-    userId: user.id,
-  });
-
-  if (saveJob) {
-    res.cookie("saveJobId", saveJob.id);
-  } else if (req.cookies.saveJobId) {
-    await SaveJob.updateOne(
-      {
-        _id: req.cookies.saveJobId,
-      },
-      {
+    const saveJob = await SaveJob.findOne({
         userId: user.id,
-      }
-    );
-  }
+    });
 
-  res.cookie("tokenUser", user.tokenUser);
+    if (saveJob) {
+        res.cookie("saveJobId", saveJob.id);
+    } else if (req.cookies.saveJobId) {
+        await SaveJob.updateOne({
+            _id: req.cookies.saveJobId,
+        }, {
+            userId: user.id,
+        });
+    }
 
-  req.flash("success", "Đăng nhập Google thành công!");
-  res.redirect("/");
+    res.cookie("tokenUser", user.tokenUser);
+
+    req.flash("success", "Đăng nhập Google thành công!");
+    res.redirect("/");
+};
+
+module.exports.githubCallback = async (req, res) => {
+    try {
+        const expectedState = req.session.githubOAuthState;
+        delete req.session.githubOAuthState;
+
+        if (!expectedState || !req.query.state || expectedState !== req.query.state) {
+            req.flash("error", "GitHub OAuth không hợp lệ hoặc đã hết hạn!");
+            return res.redirect("/user/login");
+        }
+
+        if (!req.query.code) {
+            req.flash("error", "GitHub không trả về mã xác thực!");
+            return res.redirect("/user/login");
+        }
+
+        const accessToken = await exchangeCode(req.query.code);
+        const profile = await getProfile(accessToken);
+        const user = await passportConfig.findOrCreateSocialUser({
+            providerField: "githubId",
+            providerId: profile.id,
+            profile: {
+                id: profile.id,
+                displayName: profile.displayName,
+                emails: profile.email ? [{ value: profile.email }] : [],
+                photos: profile.avatar ? [{ value: profile.avatar }] : []
+            }
+        });
+
+        if (!user || user.deleted || user.status !== "active") {
+            req.flash("error", "Tài khoản GitHub đã bị khóa!");
+            return res.redirect("/user/login");
+        }
+
+        res.cookie("tokenUser", user.tokenUser, authCookieOptions);
+        req.flash("success", "Đăng nhập GitHub thành công!");
+        return res.redirect("/");
+    } catch (error) {
+        console.error("GitHub OAuth error:", error.message);
+        req.flash("error", "Đăng nhập GitHub thất bại!");
+        return res.redirect("/user/login");
+    }
 };
 
 module.exports.facebookCallback = async (req, res) => {
-  const user = req.user;
+    const user = req.user;
 
-  if (!user) {
-    req.flash("error", "Đăng nhập Facebook thất bại!");
-    return res.redirect("/user/login");
-  }
+    if (!user) {
+        req.flash("error", "Đăng nhập Facebook thất bại!");
+        return res.redirect("/user/login");
+    }
 
-  if (user.deleted || user.status !== "active") {
-    req.flash("error", "Tài khoản đã bị khóa!");
-    return res.redirect("/user/login");
-  }
+    if (user.deleted || user.status !== "active") {
+        req.flash("error", "Tài khoản đã bị khóa!");
+        return res.redirect("/user/login");
+    }
 
-  const saveJob = await SaveJob.findOne({
-    userId: user.id,
-  });
+    const saveJob = await SaveJob.findOne({
+        userId: user.id,
+    });
 
-  if (saveJob) {
-    res.cookie("saveJobId", saveJob.id);
-  } else if (req.cookies.saveJobId) {
-    await SaveJob.updateOne(
-      { _id: req.cookies.saveJobId },
-      { userId: user.id }
-    );
-  }
+    if (saveJob) {
+        res.cookie("saveJobId", saveJob.id);
+    } else if (req.cookies.saveJobId) {
+        await SaveJob.updateOne({
+            _id: req.cookies.saveJobId
+        }, {
+            userId: user.id
+        });
+    }
 
-  res.cookie("tokenUser", user.tokenUser);
+    res.cookie("tokenUser", user.tokenUser);
 
-  req.flash("success", "Đăng nhập Facebook thành công!");
-  res.redirect("/");
+    req.flash("success", "Đăng nhập Facebook thành công!");
+    res.redirect("/");
 };
 
 // [GET] /user/logout
 module.exports.logout = async (req, res) => {
+    await User.updateOne({
+        _id: res.locals.user.id
+    }, {
+        statusOnline: "offline"
+    })
+    _io.once("connection", (socket) => {
+        socket.broadcast.emit("CLIENT_USER_ONLINE", {
+            userId: res.locals.user._id,
+            status: "offline"
+        })
+    })
     res.clearCookie('tokenUser');
     res.clearCookie('saveJobId');
     req.flash('success', 'Đăng xuất thành công!');

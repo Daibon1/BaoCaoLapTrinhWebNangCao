@@ -24,6 +24,10 @@ mixin header()
               a.nav-item(href="/about") Giới thiệu
             li
               a.nav-item(href="/applications") Đã ứng tuyển
+            li
+              a.nav-item(href="/users/friends") Bạn bè
+            li
+              a.nav-item(href="/rooms-chat") Phòng chat
 
       // RIGHT
       .right
@@ -37,7 +41,7 @@ mixin header()
             if(user.avatar)
               img.avatar-profile(src=user.avatar alt="Avatar")
             else
-              img.avatar-profile(src="/images/default-avatar.png" alt="Avatar")
+              img.avatar-profile(src="/images/avatar.png" alt="Avatar")
           a.logout(href="/user/logout") Đăng xuất
         else
             a.login(href="/user/login") Đăng nhập

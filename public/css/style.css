@@ -283,7 +283,7 @@ body {
 .nav-list {
   display: flex;
   list-style: none;
-  gap: 26px;
+  gap: 16px;
   margin: 0;
   padding: 0;
 }

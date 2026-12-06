@@ -1,12 +1,12 @@
 const mongoose = require("mongoose");
-const generate = require("../helpers/generate");
+const { generateAuthToken } = require("../helpers/generate");
 const accountSchema = new mongoose.Schema({
     fullName: String,
     email: String,
     password: String,
     token: {
         type: String,
-        default: generate.generateRandomString(20)
+        default: generateAuthToken
     },
     role_id: String,
     phone: String,

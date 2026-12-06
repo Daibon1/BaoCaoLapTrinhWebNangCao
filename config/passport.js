@@ -102,3 +102,5 @@ passport.use(
     }
   )
 );
+
+module.exports.findOrCreateSocialUser = findOrCreateSocialUser;
