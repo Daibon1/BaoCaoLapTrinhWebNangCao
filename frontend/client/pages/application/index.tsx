@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import applicationStyles from "./styles";
 import type { Application, ClientViewProps, Company, Job } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import { Fragment } from "react";
@@ -9,7 +11,7 @@ type ApplicationPageProps = ClientViewProps & {
 
 function ApplicationPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, applications }: ApplicationPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/application.css" />)} scripts={<script>{"document.querySelectorAll(\".applied__remove[data-confirm]\").forEach(link => {\n  link.addEventListener(\"click\", event => {\n    if (!window.confirm(link.dataset.confirm)) event.preventDefault();\n  });\n});"}</script>}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={applicationStyles} />} scripts={<script>{"document.querySelectorAll(\".applied__remove[data-confirm]\").forEach(link => {\n  link.addEventListener(\"click\", event => {\n    if (!window.confirm(link.dataset.confirm)) event.preventDefault();\n  });\n});"}</script>}>
       <div className="applied">
         <section className="applied__hero">
           <div className="applied__heroContent">

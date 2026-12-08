@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import applicationStyles from "./styles";
 import type { ClientViewProps, Job } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 
@@ -9,7 +11,7 @@ function ApplicationAddPage({ pageTitle, user, keyword, layoutProductsCategory, 
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs}>
       <>
-        <link rel="stylesheet" href="/css/application.css" />
+        <StyleSheet styles={applicationStyles} />
         <div className="apply-page">
           <div className="apply-container">
             <div className="apply-job-card">
