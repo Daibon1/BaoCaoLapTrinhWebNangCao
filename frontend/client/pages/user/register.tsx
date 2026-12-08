@@ -83,7 +83,7 @@ function UserRegisterPage({ pageTitle, user, keyword, layoutProductsCategory, mi
                     <span>Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật.</span>
                   </label>
                 </div>
-                <button className="client-auth__submit" type="submit">
+                <button className="client-auth__submit client-auth__submit--register" type="submit">
                   <span>Đăng ký</span>
                   <i className="fa-solid fa-arrow-right" />
                 </button>

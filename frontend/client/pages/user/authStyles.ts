@@ -198,6 +198,13 @@ const authStyles = defineStyles([
     fontWeight: "600",
   }],
 
+  [".client-auth__submit--register", {
+    background: "#CFEDFF",
+    color: "#163654",
+  }],
+
+  [".client-auth__submit--register:hover", { background: "#B9E3FF" }],
+
   [".client-auth__terms label", {
     display: "flex",
     alignItems: "flex-start",

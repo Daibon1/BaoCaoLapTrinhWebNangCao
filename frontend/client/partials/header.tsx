@@ -67,7 +67,7 @@ function Header({ layoutProductsCategory, keyword, user, miniSavedJobs }: Client
                 ) : (
                   <div className="site-menu__mobile-account">
                     <a href="/user/login">Đăng nhập</a>
-                    <a href="/user/register">Đăng ký</a>
+                    <a className="site-header__register" href="/user/register">Đăng ký</a>
                   </div>
                 )}
               </nav>

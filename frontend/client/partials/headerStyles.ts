@@ -74,8 +74,8 @@ const headerStyles = defineStyles([
     lineHeight: "1.4",
     textAlign: "center",
   }],
-  [".site-header .site-header__register", { paddingInline: "14px", background: "#2348d4", color: "#fff" }],
-  [".site-header .site-header__register:hover", { background: "#1939b6" }],
+  [".site-header .site-header__register", { paddingInline: "14px", background: "#CFEDFF", color: "#163654" }],
+  [".site-header .site-header__register:hover", { background: "#B9E3FF", color: "#163654" }],
   [".site-header__profile", {
     display: "grid",
     placeItems: "center",
