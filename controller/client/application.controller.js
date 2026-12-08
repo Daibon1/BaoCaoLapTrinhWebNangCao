@@ -4,7 +4,7 @@ const Application = require("../../models/application.model");
 // [GET] /applications
 module.exports.index = async (req, res) => {
     if (!res.locals.user) {
-        return res.render("client/pages/application/index.jsx", {
+        return res.render("client/pages/application/index.tsx", {
             pageTitle: "Công việc đã ứng tuyển",
             applications: []
         });
@@ -25,7 +25,7 @@ module.exports.index = async (req, res) => {
             }
         });
 
-        res.render("client/pages/application/index.jsx", {
+        res.render("client/pages/application/index.tsx", {
             pageTitle: "Công việc đã ứng tuyển",
             applications: applications
         });
@@ -62,7 +62,7 @@ module.exports.add = async (req, res) => {
         status: "active"
     });
 
-    res.render("client/pages/application/add.jsx", {
+    res.render("client/pages/application/add.tsx", {
         pageTitle: "Ứng tuyển công việc",
         job: job
     });

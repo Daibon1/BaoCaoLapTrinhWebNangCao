@@ -1,8 +1,13 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { Fragment } = require("react");
-const moment = require("moment");
+import type { Application, ClientViewProps, Company, Job } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { Fragment } from "react";
+import moment from "moment";
 
-function ApplicationPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, applications }) {
+type ApplicationPageProps = ClientViewProps & {
+  applications: Application[];
+};
+
+function ApplicationPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, applications }: ApplicationPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/application.css" />)} scripts={<script>{"document.querySelectorAll(\".applied__remove[data-confirm]\").forEach(link => {\n  link.addEventListener(\"click\", event => {\n    if (!window.confirm(link.dataset.confirm)) event.preventDefault();\n  });\n});"}</script>}>
       <div className="applied">
@@ -40,9 +45,10 @@ function ApplicationPage({ pageTitle, user, keyword, layoutProductsCategory, min
               {applications.map((app, index) => (
                 <Fragment key={index}>
                   {(() => {
-                    const job = app.jobId || {};
-                    const company = job.company_id || {};
-                    const statusText = { pending: "Chờ duyệt", reviewing: "Đang xem xét", interview: "Phỏng vấn", accepted: "Đã nhận", rejected: "Từ chối" }[app.status] || app.status;
+                    const job: Partial<Job> = app.jobId || {};
+                    const company: Partial<Company> = job.company_id || {};
+                    const applicationStatus: Record<string, string> = { pending: "Chờ duyệt", reviewing: "Đang xem xét", interview: "Phỏng vấn", accepted: "Đã nhận", rejected: "Từ chối" };
+                    const statusText = applicationStatus[app.status] || app.status;
                     return (<article className="applied__job">
                       <div className="applied__logo">
                         {company.logo ? (
@@ -96,7 +102,7 @@ function ApplicationPage({ pageTitle, user, keyword, layoutProductsCategory, min
                       </div>
                       <div className="applied__right">
                         <span className={`applied__status applied__status--${app.status}`}>{statusText}</span>
-                        {Boolean(job.slug) && (
+                        {!!(job.slug) && (
                           <a className="applied__view" href={`/jobs/detail/${job.slug}`}>
                             <span>Xem chi tiết</span>
                             <i className="fa-solid fa-arrow-right" />
@@ -119,4 +125,4 @@ function ApplicationPage({ pageTitle, user, keyword, layoutProductsCategory, min
   );
 }
 
-module.exports = ApplicationPage;
+export default ApplicationPage;

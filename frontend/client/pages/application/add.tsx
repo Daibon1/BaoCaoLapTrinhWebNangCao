@@ -1,6 +1,11 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
+import type { ClientViewProps, Job } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
 
-function ApplicationAddPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, job }) {
+type ApplicationAddPageProps = ClientViewProps & {
+  job: Job;
+};
+
+function ApplicationAddPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, job }: ApplicationAddPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs}>
       <>
@@ -27,7 +32,7 @@ function ApplicationAddPage({ pageTitle, user, keyword, layoutProductsCategory, 
               </div>
               <div className="form-group">
                 <label>Thư xin việc</label>
-                <textarea name="coverLetter" rows="6" placeholder="Viết vài dòng giới thiệu bản thân..." />
+                <textarea name="coverLetter" rows={6} placeholder="Viết vài dòng giới thiệu bản thân..." />
               </div>
               <button className="apply-btn" type="submit">Ứng tuyển ngay</button>
             </form>
@@ -38,4 +43,4 @@ function ApplicationAddPage({ pageTitle, user, keyword, layoutProductsCategory, 
   );
 }
 
-module.exports = ApplicationAddPage;
+export default ApplicationAddPage;
