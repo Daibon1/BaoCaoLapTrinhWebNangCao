@@ -54,7 +54,7 @@ module.exports.index = async (req, res) => {
                 item.role = role;
             }
         }
-        res.render("admin/pages/account/index", {
+        res.render("admin/pages/account/index.tsx", {
             accounts: accounts,
             title: "Danh sách tài khoản",
             pagination: objectPagination,
@@ -112,7 +112,7 @@ module.exports.create = async (req, res) => {
     const roles = await Role.find({
         deleted: false
     });
-    res.render("admin/pages/account/create", {
+    res.render("admin/pages/account/create.tsx", {
         title: "Tạo tài khoản",
         currentUrl: req.originalUrl,
         roles: roles
@@ -155,7 +155,7 @@ module.exports.edit = async (req, res) => {
         const roles = await Role.find({
             deleted: false
         });
-        res.render("admin/pages/account/edit", {
+        res.render("admin/pages/account/edit.tsx", {
             title: "Chỉnh sửa tài khoản",
             currentUrl: req.originalUrl,
             account: account,
