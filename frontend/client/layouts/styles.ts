@@ -554,254 +554,6 @@ const clientStyles = defineStyles([
     boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
   }],
 
-  // HOME
-
-  [".home-page", {
-    maxWidth: "1180px",
-    margin: "0 auto",
-    padding: "22px 18px 44px",
-  }],
-
-  [".home-hero", {
-    display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr) 360px",
-    gap: "28px",
-    alignItems: "center",
-    minHeight: "430px",
-    marginBottom: "28px",
-    padding: "38px",
-    overflow: "hidden",
-    border: "1px solid #e2e8f0",
-    borderRadius: "8px",
-    background: "linear-gradient(135deg, rgba(13, 110, 253, .12), transparent 42%),\n    linear-gradient(315deg, rgba(5, 150, 105, .14), transparent 38%),\n    #ffffff",
-    boxShadow: "0 18px 46px rgba(15, 23, 42, .08)",
-  }],
-
-  [".home-hero__eyebrow,\n.home-section__eyebrow", {
-    display: "inline-flex",
-    alignItems: "center",
-    minHeight: "28px",
-    padding: "5px 10px",
-    borderRadius: "8px",
-    background: "#ecfdf5",
-    color: "#047857",
-    fontSize: "12px",
-    fontWeight: "600",
-    lineHeight: "1.35",
-  }],
-
-  [".home-hero h1", {
-    maxWidth: "680px",
-    margin: "14px 0 0",
-    color: "#172033",
-    fontSize: "40px",
-    lineHeight: "1.22",
-    fontWeight: "700",
-  }],
-
-  [".home-hero p", {
-    maxWidth: "620px",
-    margin: "14px 0 0",
-    color: "#64748b",
-    fontSize: "16px",
-    lineHeight: "1.7",
-    fontWeight: "400",
-  }],
-
-  [".home-search", {
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    maxWidth: "650px",
-    marginTop: "22px",
-    padding: "8px",
-    border: "1px solid #d7dde8",
-    borderRadius: "8px",
-    background: "#fff",
-    boxShadow: "0 12px 26px rgba(15, 23, 42, .08)",
-  }],
-
-  [".home-search__field", {
-    position: "relative",
-    flex: "1",
-    minWidth: "0",
-  }],
-
-  [".home-search__field i", {
-    position: "absolute",
-    top: "50%",
-    left: "13px",
-    transform: "translateY(-50%)",
-    color: "#94a3b8",
-  }],
-
-  [".home-search input", {
-    width: "100%",
-    height: "44px",
-    padding: "0 12px 0 40px",
-    border: "0",
-    outline: "0",
-    color: "#172033",
-    fontSize: "14px",
-    fontFamily: "inherit",
-    fontWeight: "400",
-  }],
-
-  [".home-search button", {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "8px",
-    minHeight: "50px",
-    padding: "0 22px",
-    border: "0",
-    borderRadius: "8px",
-    background: "#3b82f6",
-    color: "#fff",
-    fontFamily: "inherit",
-    fontSize: "15px",
-    fontWeight: "700",
-    boxShadow: "0 14px 28px rgba(59, 130, 246, .28)",
-    transition: "transform .2s ease, box-shadow .2s ease, background-color .2s ease",
-  }],
-
-  [".home-search button:hover", {
-    background: "#2563eb",
-    transform: "translateY(-2px)",
-    boxShadow: "0 18px 34px rgba(37, 99, 235, .34)",
-  }],
-
-  [".home-hero__stats", {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "12px",
-    marginTop: "22px",
-  }],
-
-  [".home-stat", {
-    minWidth: "130px",
-    padding: "12px",
-    border: "1px solid #e2e8f0",
-    borderRadius: "8px",
-    background: "#f8fafc",
-  }],
-
-  [".home-stat strong,\n.home-stat span", {
-    display: "block",
-  }],
-
-  [".home-stat strong", {
-    color: "#172033",
-    fontSize: "23px",
-    lineHeight: "1",
-    fontWeight: "700",
-  }],
-
-  [".home-stat span", {
-    marginTop: "5px",
-    color: "#64748b",
-    fontSize: "13px",
-    fontWeight: "500",
-  }],
-
-  [".home-hero__visual", {
-    display: "flex",
-    flexDirection: "column",
-    gap: "12px",
-  }],
-
-  [".home-visual-card", {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    padding: "16px",
-    border: "1px solid #e2e8f0",
-    borderRadius: "8px",
-    background: "rgba(255, 255, 255, .86)",
-    boxShadow: "0 10px 28px rgba(15, 23, 42, .07)",
-  }],
-
-  [".home-visual-card--main", {
-    alignItems: "flex-start",
-    flexDirection: "column",
-    minHeight: "180px",
-    justifyContent: "flex-end",
-    background: "#0f172a",
-    color: "#fff",
-  }],
-
-  [".home-visual-card img", {
-    width: "56px",
-    height: "56px",
-    objectFit: "contain",
-    borderRadius: "8px",
-    background: "#fff",
-    padding: "8px",
-  }],
-
-  [".home-visual-card i", {
-    width: "42px",
-    height: "42px",
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flex: "0 0 42px",
-    borderRadius: "8px",
-    background: "#e9f2ff",
-    color: "#0d6efd",
-  }],
-
-  [".home-visual-card strong,\n.home-visual-card span", {
-    display: "block",
-  }],
-
-  [".home-visual-card strong", {
-    color: "inherit",
-    fontSize: "15px",
-    fontWeight: "600",
-    lineHeight: "1.45",
-  }],
-
-  [".home-visual-card span", {
-    color: "#64748b",
-    fontSize: "13px",
-    lineHeight: "1.55",
-  }],
-
-  [".home-visual-card--main span", {
-    color: "#cbd5e1",
-  }],
-
-  [".home-section", {
-    marginTop: "28px",
-  }],
-
-  [".home-section__head", {
-    display: "flex",
-    alignItems: "flex-end",
-    justifyContent: "space-between",
-    gap: "14px",
-    marginBottom: "14px",
-  }],
-
-  [".home-section__head h2", {
-    margin: "8px 0 0",
-    color: "#172033",
-    fontSize: "23px",
-    fontWeight: "700",
-    lineHeight: "1.35",
-  }],
-
-  [".home-section__link", {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "7px",
-    color: "#0d6efd",
-    fontSize: "14px",
-    fontWeight: "600",
-    textDecoration: "none",
-  }],
-
   // ABOUT
 
   [".about-page", {
@@ -1241,15 +993,15 @@ const clientStyles = defineStyles([
       flexWrap: "wrap",
     }],
 
-    [".home-hero,\n  .about-hero,\n  .about-band,\n  .client-footer__inner", {
+    [".about-hero,\n  .about-band,\n  .client-footer__inner", {
       gridTemplateColumns: "1fr",
     }],
 
-    [".home-hero,\n  .about-hero", {
+    [".about-hero", {
       padding: "26px",
     }],
 
-    [".home-hero h1,\n  .about-hero h1", {
+    [".about-hero h1", {
       fontSize: "34px",
     }],
 
@@ -1259,24 +1011,24 @@ const clientStyles = defineStyles([
   ]],
 
   ["@media (max-width: 576px)", [
-    [".home-page,\n  .about-page", {
+    [".about-page", {
       padding: "16px 10px 32px",
     }],
 
-    [".home-hero,\n  .about-hero,\n  .about-band,\n  .about-cta", {
+    [".about-hero,\n  .about-band,\n  .about-cta", {
       padding: "18px",
     }],
 
-    [".home-hero h1,\n  .about-hero h1", {
+    [".about-hero h1", {
       fontSize: "28px",
     }],
 
-    [".home-search,\n  .home-section__head,\n  .about-cta,\n  .client-footer__bottom", {
+    [".about-cta,\n  .client-footer__bottom", {
       alignItems: "stretch",
       flexDirection: "column",
     }],
 
-    [".home-search button,\n  .about-btn", {
+    [".about-btn", {
       width: "100%",
     }],
 
