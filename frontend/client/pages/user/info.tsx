@@ -1,7 +1,13 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { AlertSuccess, AlertError } = require("../../mixins/alert.jsx");
+import type { ClientViewProps, FlashMessages, User } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { AlertSuccess, AlertError } from "../../mixins/alert";
 
-function UserInfoPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }) {
+type UserInfoPageProps = ClientViewProps & {
+  messages?: FlashMessages;
+  user: User;
+};
+
+function UserInfoPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }: UserInfoPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs}>
       <>
@@ -28,7 +34,7 @@ function UserInfoPage({ pageTitle, user, keyword, layoutProductsCategory, miniSa
                 <span className="label">Trạng thái:</span>
                 <span className="value status">{user.status}</span>
               </div>
-              {Boolean(user.cvFile) && (
+              {!!(user.cvFile) && (
                 <div className="info-item">
                   <span className="label">CV:</span>
                   <a className="cv-link" href={user.cvFile} target="_blank">Xem CV</a>
@@ -46,4 +52,4 @@ function UserInfoPage({ pageTitle, user, keyword, layoutProductsCategory, miniSa
   );
 }
 
-module.exports = UserInfoPage;
+export default UserInfoPage;

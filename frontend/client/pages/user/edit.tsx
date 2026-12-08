@@ -1,6 +1,11 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
+import type { ClientViewProps, User } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
 
-function UserEditPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs }) {
+type UserEditPageProps = ClientViewProps & {
+  user: User;
+};
+
+function UserEditPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs }: UserEditPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs}>
       <>
@@ -37,7 +42,7 @@ function UserEditPage({ pageTitle, user, keyword, layoutProductsCategory, miniSa
                   <div className="form-group">
                     <label>CV cá nhân</label>
                     <input type="file" name="cvFile" />
-                    {Boolean(user.cvFile) && (
+                    {!!(user.cvFile) && (
                       <a className="cv-link" href={user.cvFile} target="_blank">Xem CV hiện tại</a>
                     )}
                   </div>
@@ -54,4 +59,4 @@ function UserEditPage({ pageTitle, user, keyword, layoutProductsCategory, miniSa
   );
 }
 
-module.exports = UserEditPage;
+export default UserEditPage;

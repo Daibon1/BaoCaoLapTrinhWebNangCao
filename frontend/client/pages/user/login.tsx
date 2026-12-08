@@ -1,7 +1,12 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { AlertSuccess, AlertError } = require("../../mixins/alert.jsx");
+import type { ClientViewProps, FlashMessages } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { AlertSuccess, AlertError } from "../../mixins/alert";
 
-function UserLoginPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }) {
+type UserLoginPageProps = ClientViewProps & {
+  messages?: FlashMessages;
+};
+
+function UserLoginPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }: UserLoginPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/client-auth.css" />)}>
       <>
@@ -74,4 +79,4 @@ function UserLoginPage({ pageTitle, user, keyword, layoutProductsCategory, miniS
   );
 }
 
-module.exports = UserLoginPage;
+export default UserLoginPage;

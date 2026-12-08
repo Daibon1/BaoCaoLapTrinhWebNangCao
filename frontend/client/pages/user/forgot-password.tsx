@@ -1,7 +1,12 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { AlertSuccess, AlertError } = require("../../mixins/alert.jsx");
+import type { ClientViewProps, FlashMessages } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { AlertSuccess, AlertError } from "../../mixins/alert";
 
-function UserForgotPasswordPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }) {
+type UserForgotPasswordPageProps = ClientViewProps & {
+  messages?: FlashMessages;
+};
+
+function UserForgotPasswordPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }: UserForgotPasswordPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs}>
       <>
@@ -27,4 +32,4 @@ function UserForgotPasswordPage({ pageTitle, user, keyword, layoutProductsCatego
   );
 }
 
-module.exports = UserForgotPasswordPage;
+export default UserForgotPasswordPage;
