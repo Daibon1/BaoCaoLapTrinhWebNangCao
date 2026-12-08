@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import approvalStyles from "./styles";
 import type { AdminViewProps, Application, FlashMessages, Job, PaginationState } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -37,7 +39,7 @@ function UserApprovalPage({
   applications,
 }: UserApprovalPageProps) {
   return (
-    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/user-approval.css" />)}>
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={<StyleSheet styles={approvalStyles} />}>
       {() => (
         (role.permissions.includes("user-approval-view")) ? (
           <>
