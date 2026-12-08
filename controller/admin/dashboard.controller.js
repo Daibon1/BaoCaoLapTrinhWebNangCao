@@ -20,7 +20,7 @@
 
 //   const totalAccount = await Account.countDocuments();
 
-//   res.render("admin/pages/dashboard/index", {
+//   res.render("admin/pages/dashboard/index.tsx", {
 //     title: "Trang Dashboard",
 //     totalJob,
 //     activeJob,
@@ -45,7 +45,7 @@
 //    const sumJob = await Job.countDocuments({deleted:false});
 //    const activeJob = await Job.countDocuments({deleted:false,status:'active'});
 //    const inactiveJob = await Job.countDocuments({deleted:false,status:'inactive'});
-//    res.render("admin/pages/dashboard/index", {
+//    res.render("admin/pages/dashboard/index.tsx", {
 //       title: "Trang Dashboard",
 //       message: 'Hello, world!',
 //       active:"active",
@@ -160,7 +160,7 @@ module.exports.dashboard = async (req, res) => {
         RENDER
     ========================== */
 
-    res.render("admin/pages/dashboard/index", {
+    res.render("admin/pages/dashboard/index.tsx", {
       title: "Trang Dashboard",
       currentUrl: req.originalUrl,
       totalJob,
