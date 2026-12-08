@@ -70,6 +70,7 @@ const jobStyles = defineStyles([
     flexWrap: "wrap",
     gap: "10px",
     marginTop: "16px",
+    color: "#0d6efd",
   }],
 
   [".job-detail-meta span", {
@@ -80,7 +81,6 @@ const jobStyles = defineStyles([
     padding: "0 11px",
     borderRadius: "8px",
     background: "#e9f2ff",
-    color: "#0d6efd",
     fontSize: "13px",
     fontWeight: "600",
   }],
@@ -232,6 +232,7 @@ const jobStyles = defineStyles([
   [".job-detail-info li", {
     paddingBottom: "14px",
     borderBottom: "1px solid #eef2f7",
+    color: "#172033",
   }],
 
   [".job-detail-info span", {
@@ -244,7 +245,6 @@ const jobStyles = defineStyles([
   [".job-detail-info strong,\n.job-detail-info a", {
     display: "block",
     marginTop: "4px",
-    color: "#172033",
     fontSize: "14px",
     fontWeight: "600",
     lineHeight: "1.5",

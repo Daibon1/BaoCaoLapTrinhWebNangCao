@@ -191,13 +191,13 @@ const savedJobStyles = defineStyles([
     flexWrap: "wrap",
     gap: "10px",
     marginTop: "12px",
+    color: "#64748b",
   }],
 
   [".saved-card__meta span", {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
-    color: "#64748b",
     fontSize: "13px",
   }],
 

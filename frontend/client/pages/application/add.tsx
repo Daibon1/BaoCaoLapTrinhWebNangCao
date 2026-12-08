@@ -23,7 +23,7 @@ function ApplicationAddPage({ pageTitle, user, keyword, layoutProductsCategory, 
                 <p className="job-company"> </p>
                 <p className="job-meta">
                   <span>📍 {job.location}</span>
-                  <span>💰 {job.salaryMin/1000000} - {job.salaryMax/1000000} triệu</span>
+                  <span className="salary-value">💰 {job.salaryMin/1000000} - {job.salaryMax/1000000} triệu</span>
                 </p>
               </div>
             </div>

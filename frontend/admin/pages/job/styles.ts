@@ -383,7 +383,6 @@ const jobStyles = defineStyles([
 
   [".job-salary", {
     minWidth: "0",
-    color: "#0f766e",
     fontWeight: "700",
     whiteSpace: "nowrap",
     fontSize: "13px",
@@ -966,11 +965,11 @@ const jobStyles = defineStyles([
     border: "1px solid #e2e8f0",
     borderRadius: "8px",
     background: "#f8fafc",
+    color: "#172033",
   }],
 
   [".job-detail-item strong", {
     display: "block",
-    color: "#172033",
     fontSize: "14px",
     lineHeight: "1.4",
     wordBreak: "break-word",

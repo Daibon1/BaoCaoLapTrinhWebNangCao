@@ -62,8 +62,8 @@ function HomeJobCard({ job, saved }: { job: Job; saved: boolean }) {
         {job.type && <span><i className="fa-regular fa-clock" aria-hidden="true" /> {job.type}</span>}
       </div>
       <div className="career-job__bottom">
-        <span className="career-job__salary">{salaryLabel(job)}</span>
-        <a href={`/jobs/detail/${job.slug}`} aria-label={`Xem chi tiết ${job.title}`}>Chi tiết</a>
+        <span className="career-job__salary salary-value">{salaryLabel(job)}</span>
+        <a className="detail-action" href={`/jobs/detail/${job.slug}`} aria-label={`Xem chi tiết ${job.title}`}>Chi tiết</a>
       </div>
     </li>
   );

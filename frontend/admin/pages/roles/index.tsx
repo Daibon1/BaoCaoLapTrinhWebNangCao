@@ -100,7 +100,7 @@ function RolesPage({ title, user, role, prefixAdmin, currentUrl, messages, recor
                               </td>
                               <td>
                                 <div className="roles-actions">
-                                  <a className="btn btn-outline-success btn-sm" href={`/${prefixAdmin}/roles/detail/${record.id}`}>
+                                  <a className="btn btn-sm detail-action" href={`/${prefixAdmin}/roles/detail/${record.id}`}>
                                     <i className="fa-solid fa-eye" />
                                     <span>Chi tiết</span>
                                   </a>

@@ -74,7 +74,7 @@ function ApplicationPage({ pageTitle, user, keyword, layoutProductsCategory, min
                           <span>{company.name || "Công ty chưa cập nhật"}</span>
                         </p>
                         <div className="applied__meta">
-                          <span>
+                          <span className="salary-value">
                             <i className="fa-solid fa-sack-dollar" />
                             {job.salaryMin && job.salaryMax ? (
                               <>
@@ -105,7 +105,7 @@ function ApplicationPage({ pageTitle, user, keyword, layoutProductsCategory, min
                       <div className="applied__right">
                         <span className={`applied__status applied__status--${app.status}`}>{statusText}</span>
                         {!!(job.slug) && (
-                          <a className="applied__view" href={`/jobs/detail/${job.slug}`}>
+                          <a className="applied__view detail-action" href={`/jobs/detail/${job.slug}`}>
                             <span>Xem chi tiết</span>
                             <i className="fa-solid fa-arrow-right" />
                           </a>

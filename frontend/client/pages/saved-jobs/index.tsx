@@ -81,7 +81,7 @@ function SavedJobsPage({ pageTitle, user, keyword, layoutProductsCategory, miniS
                               {" "}
                               {job.type || "Chưa cập nhật"}
                             </span>
-                            <span>
+                            <span className="salary-value">
                               <i className="fa-solid fa-sack-dollar" />
                               {job.salaryMin && job.salaryMax ? (
                                 <>

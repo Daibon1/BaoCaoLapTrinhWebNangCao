@@ -2,6 +2,7 @@ import dashboardStyles from "./dashboardStyles";
 import adminStyles from "./styles";
 import StyleSheet from "../../styles/StyleSheet";
 import typographyStyles from "../../styles/typography";
+import jobDisplayStyles from "../../styles/jobDisplay";
 import type { AdminViewProps } from "../../view-types";
 import type { ReactNode } from "react";
 import Header from "../partials/header";
@@ -26,6 +27,7 @@ function AdminLayout({ children, title, styles, user, role, prefixAdmin, current
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
         <StyleSheet styles={dashboardStyles} />
         {styles}
+        <StyleSheet styles={jobDisplayStyles} />
       </head>
       <body>
         {canAccessAdmin ? (

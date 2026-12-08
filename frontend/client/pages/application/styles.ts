@@ -39,9 +39,12 @@ const applicationStyles = defineStyles([
     marginTop: "5px",
   }],
 
+  [".apply-page .job-meta", {
+    color: "#444",
+  }],
+
   [".apply-page .job-meta span", {
     marginRight: "15px",
-    color: "#444",
   }],
 
   [".apply-page .apply-form", {
@@ -301,13 +304,13 @@ const applicationStyles = defineStyles([
     flexWrap: "wrap",
     gap: "10px",
     marginTop: "12px",
+    color: "#64748b",
   }],
 
   [".applied__meta span", {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
-    color: "#64748b",
     fontSize: "13px",
   }],
 

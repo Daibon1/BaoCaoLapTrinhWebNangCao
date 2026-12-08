@@ -180,7 +180,7 @@ function JobPage({
                                   </div>
                                 </td>
                                 <td>
-                                  <div className="job-salary">
+                                  <div className="job-salary salary-value">
                                     {item.salaryMin || item.salaryMax ? (
                                       item.salaryMin && item.salaryMax ? (
                                         <>
@@ -270,7 +270,7 @@ function JobPage({
                                 </td>
                                 <td>
                                   <div className="job-row-actions">
-                                    <a className="btn btn-light btn-sm" href={`/${prefixAdmin}/job/detail/${item.id}`} title="Chi tiết" aria-label="Chi tiết">
+                                    <a className="btn btn-sm detail-action" href={`/${prefixAdmin}/job/detail/${item.id}`} title="Chi tiết" aria-label="Chi tiết">
                                       <i className="fa-solid fa-eye" />
                                     </a>
                                     {!!((role.permissions.includes("jobs-edit"))) && (

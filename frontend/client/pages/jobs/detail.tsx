@@ -67,7 +67,7 @@ function JobsDetailPage({
                   {" "}
                   {job.type || "Chưa cập nhật hình thức"}
                 </span>
-                <span>
+                <span className="salary-value">
                   <i className="fa-solid fa-sack-dollar" />
                   {job.salaryMin && job.salaryMax ? (
                     <>
@@ -158,7 +158,7 @@ function JobsDetailPage({
                 <ul className="job-detail-info">
                   <li>
                     <span>Mức lương</span>
-                    <strong>
+                    <strong className="salary-value">
                       {job.salaryMin && job.salaryMax ? (
                         <>
                           {(job.salaryMin / 1000000).toLocaleString()}

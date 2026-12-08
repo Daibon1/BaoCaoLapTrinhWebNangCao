@@ -77,9 +77,9 @@ function CompanyDetailPage({ pageTitle, user, keyword, layoutProductsCategory, m
                         </div>
                         <div className="company-detail-job__salary">
                           {job.salaryMin && job.salaryMax ? (
-                            <span>{(job.salaryMin / 1000000).toLocaleString()} - {(job.salaryMax / 1000000).toLocaleString()} triệu</span>
+                            <span className="salary-value">{(job.salaryMin / 1000000).toLocaleString()} - {(job.salaryMax / 1000000).toLocaleString()} triệu</span>
                           ) : (
-                            <span>Thỏa thuận</span>
+                            <span className="salary-value">Thỏa thuận</span>
                           )}
                           <i className="fa-solid fa-arrow-right" />
                         </div>

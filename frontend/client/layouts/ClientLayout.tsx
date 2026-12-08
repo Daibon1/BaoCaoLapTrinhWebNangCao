@@ -1,6 +1,7 @@
 import clientStyles from "./styles";
 import StyleSheet from "../../styles/StyleSheet";
 import typographyStyles from "../../styles/typography";
+import jobDisplayStyles from "../../styles/jobDisplay";
 import type { ClientViewProps } from "../../view-types";
 import type { ReactNode } from "react";
 import Header from "../partials/header";
@@ -28,6 +29,7 @@ function ClientLayout({ children, pageTitle, styles, scripts, user, keyword, lay
         <StyleSheet styles={headerStyles} />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
         {styles}
+        <StyleSheet styles={jobDisplayStyles} />
       </head>
       <body>
         <Header user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} />

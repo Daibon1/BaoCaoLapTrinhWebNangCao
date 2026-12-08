@@ -22,7 +22,7 @@ function JobItem({ job }: { job: Job }) {
           <span className="location">
             <i className="fa-solid fa-location-dot" style={{ color: "#046CE9" }} /> {job.location}
           </span>
-          <span className="salary">
+          <span className="salary salary-value">
             <i className="fa-solid fa-sack-dollar" style={{ color: "#F7B300" }} />{" "}
             {(job.salaryMin / 1000000).toLocaleString()} - {(job.salaryMax / 1000000).toLocaleString()} triệu
           </span>

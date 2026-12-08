@@ -78,7 +78,7 @@ function JobDetailPage({ title, user, role, prefixAdmin, currentUrl, messages, j
                       </div>
                       <div className="job-detail-item">
                         <span className="job-detail-item__label">Mức lương</span>
-                        <strong>
+                        <strong className="salary-value">
                           {job.salaryMin && job.salaryMax ? (
                             <>
                               {job.salaryMin.toLocaleString()}

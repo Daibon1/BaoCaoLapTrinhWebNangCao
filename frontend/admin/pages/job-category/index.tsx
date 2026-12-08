@@ -134,7 +134,7 @@ function JobCategoryPage({ title, user, role, prefixAdmin, currentUrl, messages,
                               </td>
                               <td>
                                 <div className="category-actions">
-                                  <a className="btn btn-light btn-sm" href={`/${prefixAdmin}/job-category/detail/${item.id}`} title="Chi tiết">
+                                  <a className="btn btn-sm detail-action" href={`/${prefixAdmin}/job-category/detail/${item.id}`} title="Chi tiết">
                                     <i className="fa-solid fa-eye" />
                                     <span>Chi tiết</span>
                                   </a>

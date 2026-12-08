@@ -129,12 +129,12 @@ const homeStyles = defineStyles([
     fontWeight: "720",
     letterSpacing: "-0.02em",
   }],
-  [".career-section__heading a, .career-job__bottom a, .career-empty a", {
+  [".career-section__heading a, .career-empty a", {
     color: "var(--career-blue)",
     textDecoration: "none",
     fontWeight: "650",
   }],
-  [".career-section__heading a:hover, .career-job__bottom a:hover, .career-empty a:hover", {
+  [".career-section__heading a:hover, .career-empty a:hover", {
     textDecoration: "underline",
   }],
   [".career-section__heading a i", { marginLeft: "3px", fontSize: ".7em" }],
@@ -234,7 +234,7 @@ const homeStyles = defineStyles([
     borderTop: "1px solid #e8edf7",
     paddingTop: "12px",
   }],
-  [".career-job__salary", { color: "#1476b5", fontWeight: "700" }],
+  [".career-job__salary", { fontWeight: "700" }],
   [".career-empty", {
     margin: "0",
     padding: "20px",
