@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import jobStyles from "./styles";
 import type { AdminViewProps, FilterOption, FlashMessages, Job, PaginationState, StatusFilter } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -29,7 +31,7 @@ function JobPage({
   pagination,
 }: JobPageProps) {
   return (
-    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/job.css" />)}>
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={<StyleSheet styles={jobStyles} />}>
       {() => (
         (role.permissions.includes("jobs-view")) ? (
           <>

@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import jobStyles from "./styles";
 import type { AdminViewProps, Category, FlashMessages } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -10,7 +12,7 @@ type JobCreatePageProps = AdminViewProps & {
 
 function JobCreatePage({ title, user, role, prefixAdmin, currentUrl, messages, categories }: JobCreatePageProps) {
   return (
-    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/job.css" />)}>
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={<StyleSheet styles={jobStyles} />}>
       {() => (
         (role.permissions.includes("jobs-create")) ? (
           <>

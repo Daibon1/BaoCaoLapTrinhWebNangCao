@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import jobStyles from "./styles";
 import type { AdminViewProps, Category, FlashMessages, Job } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -11,7 +13,7 @@ type JobDetailPageProps = AdminViewProps & {
 
 function JobDetailPage({ title, user, role, prefixAdmin, currentUrl, messages, job, category }: JobDetailPageProps) {
   return (
-    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/job.css" />)}>
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={<StyleSheet styles={jobStyles} />}>
       {() => (
         (role.permissions.includes("jobs-view")) ? (
           <>
