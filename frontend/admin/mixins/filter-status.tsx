@@ -1,4 +1,10 @@
-function FilterStatus({ filterStatus, currentUrl }) {
+import type { StatusFilter } from "../../view-types";
+type FilterStatusProps = {
+  filterStatus: StatusFilter[];
+  currentUrl?: string;
+};
+
+function FilterStatus({ filterStatus, currentUrl }: FilterStatusProps) {
   return (
     <div className="filter-status">
       {filterStatus.map(item => {
@@ -8,14 +14,14 @@ function FilterStatus({ filterStatus, currentUrl }) {
         } else {
           url.searchParams.delete("status");
         }
-        url.searchParams.set("page", 1);
+        url.searchParams.set("page", "1");
 
         return (
           <a
             key={item.status}
             className={item.class ? `btn ${item.class}` : "btn"}
             href={url.pathname + url.search}
-            button-status={item.status}
+            button-{...{ status: item.status }}
           >
             {item.name}
           </a>
@@ -25,4 +31,4 @@ function FilterStatus({ filterStatus, currentUrl }) {
   );
 }
 
-module.exports = FilterStatus;
+export default FilterStatus;
