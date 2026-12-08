@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import searchStyles from "./searchStyles";
 import type { ClientViewProps, FilterOption, FlashMessages, Job, PaginationState } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import { AlertSuccess, AlertError } from "../../mixins/alert";
@@ -24,7 +26,7 @@ function JobsPage({
   pagination,
 }: JobsPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/form-search.css" />)}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={searchStyles} />}>
       <>
         <AlertSuccess time={3000} messages={messages} />
         <AlertError time={3000} messages={messages} />

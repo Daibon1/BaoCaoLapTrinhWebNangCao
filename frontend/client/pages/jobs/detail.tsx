@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import jobStyles from "./styles";
 import type { Category, ClientViewProps, Company, FlashMessages, Job } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import { AlertSuccess, AlertError } from "../../mixins/alert";
@@ -24,7 +26,7 @@ function JobsDetailPage({
   jobCategory,
 }: JobsDetailPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/job.css" />)}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={jobStyles} />}>
       <>
         <AlertSuccess time={3000} messages={messages} />
         <AlertError time={3000} messages={messages} />
