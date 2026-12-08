@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import searchStyles from "./styles";
 import type { ClientViewProps, Job } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import JobGrid from "../../mixins/job-layout";
@@ -8,7 +10,7 @@ type SearchPageProps = ClientViewProps & {
 
 function SearchPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, jobs }: SearchPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/search.css" />)}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={searchStyles} />}>
       <div className="client-search-page">
         <section className="client-search-hero">
           <div className="client-search-hero__content">
