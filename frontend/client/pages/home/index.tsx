@@ -1,8 +1,15 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { AlertSuccess, AlertError } = require("../../mixins/alert.jsx");
-const JobGrid = require("../../mixins/job-layout.jsx");
+import type { ClientViewProps, FlashMessages, Job } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { AlertSuccess, AlertError } from "../../mixins/alert";
+import JobGrid from "../../mixins/job-layout";
 
-function HomePage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages, jobsNew, jobsFeatured }) {
+type HomePageProps = ClientViewProps & {
+  messages?: FlashMessages;
+  jobsNew: Job[];
+  jobsFeatured: Job[];
+};
+
+function HomePage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages, jobsNew, jobsFeatured }: HomePageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs}>
       <>
@@ -95,4 +102,4 @@ function HomePage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJ
   );
 }
 
-module.exports = HomePage;
+export default HomePage;
