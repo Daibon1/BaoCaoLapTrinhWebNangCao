@@ -52,7 +52,7 @@ Trang chủ, tìm kiếm việc làm, xem chi tiết tin tuyển dụng, lưu vi
 | Authentication | Cookie token, express-session, Passport         | Phù hợp với luồng web server-rendered; hỗ trợ đăng nhập thường, Google OAuth và Facebook OAuth.          |
 | Upload         | Multer memory, Cloudinary, streamifier          | Upload avatar, logo, thumbnail và CV PDF trực tiếp lên Cloudinary, không phụ thuộc lưu file local.       |
 | Email          | Brevo Transactional Email API                   | Gửi OTP quên mật khẩu và email thông báo trạng thái hồ sơ ứng tuyển qua HTTP API, phù hợp khi deploy.    |
-| Frontend       | React, TypeScript, CSS, JavaScript, FontAwesome | Trang TSX trong `frontend/` kết hợp với tài nguyên tĩnh trong `public/`.                                  |
+| Frontend       | React, TypeScript, CSS-in-JS, FontAwesome        | Trang TSX và mô-đun định kiểu TypeScript trong `frontend/`.                                                   |
 | Editor         | TinyMCE                                         | Soạn thảo nội dung mô tả công việc với trình soạn thảo rich text.                                        |
 | Test           | Jest, Supertest, mongodb-memory-server          | Kiểm thử validator, helper, model và integration mà không cần database thật.                             |
 | Deploy         | Railway, Render                                | Deploy chính trên Railway; Render là website phụ/dự phòng.                                               |
@@ -296,6 +296,7 @@ webnc2/
 │   ├── render-react.js                 # Tích hợp render React với Express
 │   ├── view-types.ts                   # Kiểu dữ liệu truyền vào các trang
 │   ├── tsconfig.json                   # Cấu hình kiểm tra kiểu
+│   ├── styles/                         # Component StyleSheet và font dùng chung
 │   ├── client/
 │   │   ├── layouts/
 │   │   ├── partials/
@@ -309,11 +310,10 @@ webnc2/
 │       └── pages/
 │
 ├── public/                             # Static assets
-│   ├── css/                            # CSS client
 │   ├── js/                             # JS client
 │   ├── admin/
-│   │   ├── css/                        # CSS admin
 │   │   └── js/                         # JS admin
+│   ├── fonts/                          # Tệp font và giấy phép
 │   ├── images/                         # Ảnh/logo hệ thống
 │   └── uploads/                        # File upload local cũ/nội bộ
 │
