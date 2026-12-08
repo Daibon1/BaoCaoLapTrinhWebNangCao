@@ -37,7 +37,7 @@ module.exports.notFriend = async (req, res) => {
         deleted: false
     }).select("id fullName avatar");
     // console.log(users);
-    res.render("client/pages/users/not-friend.jsx", {
+    res.render("client/pages/users/not-friend.tsx", {
         pageTitle: "Danh sách người dùng",
         users: users
     })
@@ -59,7 +59,7 @@ module.exports.request = async (req, res) => {
         deleted: false
     }).select("id fullName avatar");
     // console.log(users);
-    res.render("client/pages/users/request.jsx", {
+    res.render("client/pages/users/request.tsx", {
         pageTitle: "Lời mời đã gửi",
         users: users
     })
@@ -81,7 +81,7 @@ module.exports.accept = async (req, res) => {
         deleted: false
     }).select("id fullName avatar");
     // console.log(users);
-    res.render("client/pages/users/accept.jsx", {
+    res.render("client/pages/users/accept.tsx", {
         pageTitle: "Lời mời đã gửi",
         users: users
     })
@@ -109,7 +109,7 @@ module.exports.friends = async (req, res) => {
         }
     }
     // console.log(users);
-    res.render("client/pages/users/friends.jsx", {
+    res.render("client/pages/users/friends.tsx", {
         pageTitle: "Danh sách bạn bè",
         users: users
     })

@@ -1,16 +1,22 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const ListBtnUsers = require("../../partials/list-btn-users.jsx");
-const BoxHead = require("../../mixins/box-head.jsx");
-const { Fragment } = require("react");
+import type { ClientViewProps, FriendUser, User } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import ListBtnUsers from "../../partials/list-btn-users";
+import BoxHead from "../../mixins/box-head";
+import { Fragment } from "react";
 
-function UsersAcceptPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, users }) {
+type UsersFriendsPageProps = ClientViewProps & {
+  users: FriendUser[];
+  user: User;
+};
+
+function UsersFriendsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, users }: UsersFriendsPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/users.css" />)} scripts={(<script src="/js/users.js" />)}>
       <div className="container my-3 users-page">
         <ListBtnUsers user={user} />
         <div className="row">
           <div className="col-md-12">
-            <BoxHead title="Lời mời đã gửi" />
+            <BoxHead title="Danh sách bạn bè" />
           </div>
         </div>
         <div className="row" data-user-accept={user.id}>
@@ -19,17 +25,15 @@ function UsersAcceptPage({ pageTitle, user, keyword, layoutProductsCategory, min
               <div className="col-12 col-sm-6 col-md-6 col-lg-4" user-id={user.id}>
                 <div className="box-user add">
                   <div className="inner-avatar">
-                    <img src={user.avatar?user.avatar:'/images/avatar.png' || undefined} alt={user.fullName} />
+                    <img src={user.avatar || "/images/avatar.png"} alt={user.fullName} />
                   </div>
                   <div className="inner-info">
                     <div className="inner-name">{user.fullName}</div>
                     <div className="inner-buttons">
-                      <button className="btn btn-primary m-1" btn-accept-friend={user.id}>Chấp nhận</button>
-                      <button className="btn btn-danger m-1" btn-refuse-friend={user.id}>Xóa</button>
-                      <button className="btn btn-secondary m-1" btn-deleted-friend="" disable="">Đã xóa</button>
-                      <button className="btn btn-primary m-1" btn-accepted-friend="" disable="">Đã chấp nhận</button>
+                      <a className="btn btn-primary m-1" href={`/chat/${user.inforFriend.room_chat_id}`}>Nhắn tin</a>
                     </div>
                   </div>
+                  <div className="inner-status" {...{ status: user.statusOnline }}><i className="fa-solid fa-circle-dot" /></div>
                 </div>
               </div>
             </Fragment>
@@ -40,4 +44,4 @@ function UsersAcceptPage({ pageTitle, user, keyword, layoutProductsCategory, min
   );
 }
 
-module.exports = UsersAcceptPage;
+export default UsersFriendsPage;
