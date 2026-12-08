@@ -155,7 +155,20 @@ const homeStyles = defineStyles([
     borderRadius: "15px",
     background: "#fff",
   }],
-  [".career-job:hover, .career-job:focus-within", { borderColor: "#a9b9ea" }],
+  [".career-job:focus-within", {
+    borderColor: "#8095c2",
+    boxShadow: "inset 0 0 0 1px #8095c2",
+  }],
+  ["@media (hover: hover) and (pointer: fine)", [
+    [".career-job:hover", {
+      borderColor: "#8095c2",
+      boxShadow: "inset 0 0 0 1px #8095c2, 0 12px 26px rgba(20, 34, 62, .12)",
+    }],
+  ]],
+  ["@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", [
+    [".career-job", { transition: "transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease" }],
+    [".career-job:hover", { transform: "translateY(-3px)" }],
+  ]],
   [".career-job__top, .career-job__company, .career-job__bottom", {
     display: "flex",
     alignItems: "center",
@@ -165,8 +178,9 @@ const homeStyles = defineStyles([
   [".career-job__company", {
     justifyContent: "flex-start",
     minWidth: "0",
-    color: "var(--career-muted)",
+    color: "#34445f",
     fontSize: "0.95rem",
+    fontWeight: "650",
     lineHeight: "1.25",
     overflowWrap: "anywhere",
   }],
@@ -190,12 +204,12 @@ const homeStyles = defineStyles([
     height: "40px",
     border: "0",
     borderRadius: "10px",
-    background: "transparent",
-    color: "var(--career-muted)",
+    background: "#fff1f3",
+    color: "#b44b5e",
   }],
-  [".career-job__save:hover, .career-job__save[aria-pressed='true']", {
-    background: "#eef2ff",
-    color: "var(--career-blue)",
+  [".career-job__save:hover, .career-job__save:focus-visible, .career-job__save[aria-pressed='true']", {
+    background: "#fbe1e7",
+    color: "#a1384d",
   }],
   [".career-job h3", {
     margin: "14px 0 8px",
@@ -211,8 +225,9 @@ const homeStyles = defineStyles([
     flexWrap: "wrap",
     gap: "4px 14px",
     paddingBottom: "14px",
-    color: "var(--career-muted)",
+    color: "#34445f",
     fontSize: ".9rem",
+    fontWeight: "600",
     flex: "1",
   }],
   [".career-job__meta i", { marginRight: "3px" }],
