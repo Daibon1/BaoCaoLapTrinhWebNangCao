@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import savedJobStyles from "./styles";
 import type { ClientViewProps, FlashMessages, Job } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import { AlertSuccess, AlertError } from "../../mixins/alert";
@@ -10,7 +12,7 @@ type SavedJobsPageProps = ClientViewProps & {
 
 function SavedJobsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages, savedJobs }: SavedJobsPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/saved-jobs.css" />)}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={savedJobStyles} />}>
       <>
         <AlertSuccess time={3000} messages={messages} />
         <AlertError time={3000} messages={messages} />
