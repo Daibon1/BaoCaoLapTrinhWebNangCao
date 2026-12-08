@@ -1,0 +1,41 @@
+const ClientLayout = require("../../layouts/ClientLayout.jsx");
+
+function ApplicationAddPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, job }) {
+  return (
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs}>
+      <>
+        <link rel="stylesheet" href="/css/application.css" />
+        <div className="apply-page">
+          <div className="apply-container">
+            <div className="apply-job-card">
+              <div className="job-left">
+                <img className="job-logo" src={job.thumbnail || "/images/default-company.png" || undefined} alt="company logo" />
+              </div>
+              <div className="job-right">
+                <h2 className="job-title">{job.title}</h2>
+                <p className="job-company"> </p>
+                <p className="job-meta">
+                  <span>📍 {job.location}</span>
+                  <span>💰 {job.salaryMin/1000000} - {job.salaryMax/1000000} triệu</span>
+                </p>
+              </div>
+            </div>
+            <form className="apply-form" method="POST" action={`/applications/add/${job._id}`} encType="multipart/form-data">
+              <div className="form-group">
+                <label>CV của bạn (PDF)</label>
+                <input type="file" name="cvUrl" accept=".pdf" required />
+              </div>
+              <div className="form-group">
+                <label>Thư xin việc</label>
+                <textarea name="coverLetter" rows="6" placeholder="Viết vài dòng giới thiệu bản thân..." />
+              </div>
+              <button className="apply-btn" type="submit">Ứng tuyển ngay</button>
+            </form>
+          </div>
+        </div>
+      </>
+    </ClientLayout>
+  );
+}
+
+module.exports = ApplicationAddPage;
