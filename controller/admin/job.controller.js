@@ -91,7 +91,7 @@ module.exports.index = async (req, res) => {
             }
         }
     }
-    res.render("admin/pages/job/index", {
+    res.render("admin/pages/job/index.tsx", {
         title: "Trang quản lý công việc",
         message: 'Hello, world!',
         currentUrl: req.originalUrl,
@@ -301,7 +301,7 @@ module.exports.create = async (req, res) => {
         deleted: false
     });
     const newCategories = createTreeHelper.tree(categories);
-    res.render("admin/pages/job/create", {
+    res.render("admin/pages/job/create.tsx", {
         title: "Trang tạo công việc",
         currentUrl: req.originalUrl,
         categories: newCategories
@@ -375,7 +375,7 @@ module.exports.edit = async (req, res) => {
             deleted: false
         });
         const newCategories = createTreeHelper.tree(categories);
-        res.render("admin/pages/job/edit", {
+        res.render("admin/pages/job/edit.tsx", {
             title: "Cập nhật công việc",
             currentUrl: req.originalUrl,
             job: job,
@@ -460,7 +460,7 @@ module.exports.detail = async (req, res) => {
         const category = await JobCategory.findOne({
             _id: job.category
         })
-        res.render("admin/pages/job/detail", {
+        res.render("admin/pages/job/detail.tsx", {
             title: "Chi tiết công việc",
             currentUrl: req.originalUrl,
             job: job,

@@ -1,0 +1,320 @@
+import type { AdminViewProps, FilterOption, FlashMessages, Job, PaginationState, StatusFilter } from "../../../view-types";
+import AdminLayout from "../../layouts/AdminLayout";
+import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
+import FilterStatus from "../../mixins/filter-status";
+import { Fragment } from "react";
+import { MomentDate } from "../../../client/mixins/moment";
+import Pagination from "../../mixins/pagination";
+
+type JobPageProps = AdminViewProps & {
+  messages?: FlashMessages;
+  filterStatus: StatusFilter[];
+  filterLocation: FilterOption[];
+  keyword?: string;
+  jobs: Job[];
+  pagination: PaginationState;
+};
+
+function JobPage({
+  title,
+  user,
+  role,
+  prefixAdmin,
+  currentUrl,
+  messages,
+  filterStatus,
+  filterLocation,
+  keyword,
+  jobs,
+  pagination,
+}: JobPageProps) {
+  return (
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/job.css" />)}>
+      {() => (
+        (role.permissions.includes("jobs-view")) ? (
+          <>
+            <AlertSuccess time={2000} messages={messages} />
+            <AlertError time={2000} messages={messages} />
+            <div className="job-page">
+              <div className="job-page__header">
+                <div className="job-page__title">
+                  <span className="job-page__icon">
+                    <i className="fa-solid fa-briefcase" />
+                  </span>
+                  <h1>Danh sách việc làm</h1>
+                </div>
+                {!!((role.title == "Employer" && role.permissions.includes("jobs-create"))) && (
+                  <a className="btn btn-primary btn-sm job-page__create" href={`/${prefixAdmin}/job/create`}>
+                    <i className="fa-solid fa-plus" />
+                    <span>Thêm việc làm</span>
+                  </a>
+                )}
+              </div>
+              <div className="job-toolbar">
+                <div className="job-toolbar__status">
+                  <FilterStatus filterStatus={filterStatus} currentUrl={currentUrl} />
+                </div>
+                {(() => {
+                  const activeStatus = filterStatus.find(item => item.class);
+                  return (<form className="job-toolbar__search" id="form-search" method="GET">
+                    {!!(activeStatus && activeStatus.status) && (
+                      <input type="hidden" name="status" defaultValue={activeStatus.status} />
+                    )}
+                    <div className="job-search-field">
+                      <i className="fa-solid fa-location-dot" />
+                      <select className="form-select" name="location" defaultValue={filterLocation.find(item => item.selected)?.name}>
+                        {filterLocation.map((item, index) => (
+                          <Fragment key={index}>
+                            <option value={item.name}>{item.name ? item.name : "Địa điểm"}</option>
+                          </Fragment>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="job-search-field job-search-field--keyword">
+                      <i className="fa-solid fa-magnifying-glass" />
+                      <input className="form-control" type="text" name="keyword" placeholder="Tìm theo tên công việc..." defaultValue={keyword} />
+                    </div>
+                    <button className="btn btn-primary" type="submit">
+                      <i className="fa-solid fa-filter" />
+                      <span>Lọc</span>
+                    </button>
+                    <a className="btn btn-outline-secondary" href={`/${prefixAdmin}/job`}>
+                      <i className="fa-solid fa-rotate-left" />
+                      <span>Xóa lọc</span>
+                    </a>
+                  </form>);
+                })()}
+              </div>
+              <div className="job-actions-bar">
+                <form className="job-bulk-form" action={`/${prefixAdmin}/job/change-multi?_method=PATCH`} method="POST" form-change-multi="">
+                  <select className="form-select" name="type" defaultValue={""}>
+                    <option value="" disabled>Chọn hành động</option>
+                    {!!((role.title != "Employer")) && (
+                      <>
+                        <option value="pending">Chờ duyệt</option>
+                        <option value="active">Hoạt động</option>
+                        <option value="inactive">Ngừng hoạt động</option>
+                      </>
+                    )}
+                    <option value="delete-all">Xóa</option>
+                    <option value="change-position">Thay đổi vị trí</option>
+                  </select>
+                  <input className="form-control d-none" type="text" name="ids" defaultValue="" />
+                  <button className="btn btn-primary" type="submit">
+                    <i className="fa-solid fa-check" />
+                    <span>Áp dụng</span>
+                  </button>
+                </form>
+                <div className="job-sort" {...{ sort: "" }}>
+                  <label>Sắp xếp</label>
+                  <select className="form-select form-select-sm" name="sort" sort-select="">
+                    <option value="position-desc">Vị trí giảm dần</option>
+                    <option value="position-asc">Vị trí tăng dần</option>
+                    <option value="salaryMin-desc">Lương giảm dần</option>
+                    <option value="salaryMin-asc">Lương tăng dần</option>
+                    <option value="title-desc">Tiêu đề Z-A</option>
+                    <option value="title-asc">Tiêu đề A-Z</option>
+                  </select>
+                  <button className="btn btn-sm btn-outline-secondary" type="button" sort-clear="">Xóa sắp xếp</button>
+                </div>
+              </div>
+              <div className="job-table-shell">
+                <div className="job-table-shell__top">
+                  <h2>Danh sách việc làm</h2>
+                  <div className="job-table-shell__meta">
+                    <i className="fa-solid fa-list-check" />
+                    <span>{jobs.length} việc làm</span>
+                  </div>
+                </div>
+                <div className="table-responsive">
+                  <table className="job-table table align-middle mb-0" checkbox-multi="">
+                    <thead>
+                      <tr>
+                        <th className="job-table__checkbox">
+                          <input className="form-check-input" type="checkbox" name="checkbox-all" />
+                        </th>
+                        <th>STT</th>
+                        <th>Việc làm</th>
+                        <th>Địa điểm</th>
+                        <th>Lương</th>
+                        <th>Vị trí</th>
+                        <th>Tạo bởi</th>
+                        <th>Trạng thái</th>
+                        <th className="text-end">Hành động</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {jobs.length > 0 ? (
+                        jobs.map((item, index) => (
+                          <Fragment key={index}>
+                            {(() => {
+                              const updatedBy = item.updatedBy.slice(-1)[0];
+                              return (<tr>
+                                <td className="job-table__checkbox">
+                                  <input className="form-check-input" type="checkbox" name="id" defaultValue={item.id} />
+                                </td>
+                                <td className="job-table__index">{(pagination.page-1)*pagination.limitItem+index+1}</td>
+                                <td>
+                                  <div className="job-item-main">
+                                    <div className="job-thumb">
+                                      {item.thumbnail ? (
+                                        <img src={item.thumbnail || undefined} alt={item.title} />
+                                      ) : (
+                                        <img src="/admin/images/no-image.png" alt="No Image" />
+                                      )}
+                                    </div>
+                                    <div className="job-item-main__info">
+                                      <strong>{item.title || "Chưa cập nhật"}</strong>
+                                      {!!(item.type) && (
+                                        <span>{item.type}</span>
+                                      )}
+                                    </div>
+                                  </div>
+                                </td>
+                                <td>
+                                  <div className="job-location">
+                                    <i className="fa-solid fa-location-dot" />
+                                    <span>{item.location || "Chưa cập nhật"}</span>
+                                  </div>
+                                </td>
+                                <td>
+                                  <div className="job-salary">
+                                    {item.salaryMin || item.salaryMax ? (
+                                      item.salaryMin && item.salaryMax ? (
+                                        <>
+                                          {item.salaryMin / 1000000}
+                                          {" "}-{" "}
+                                          {item.salaryMax / 1000000}
+                                          {" "}triệu
+                                        </>
+                                      ) : (
+                                        item.salaryMin ? (
+                                          <>
+                                            Từ{" "}
+                                            {item.salaryMin / 1000000}
+                                            {" "}triệu
+                                          </>
+                                        ) : (
+                                          <>
+                                            Đến{" "}
+                                            {item.salaryMax / 1000000}
+                                            {" "}triệu
+                                          </>
+                                        )
+                                      )
+                                    ) : (
+                                      <>
+                                        Chưa cập nhật
+                                      </>
+                                    )}
+                                  </div>
+                                </td>
+                                <td>
+                                  <input className="job-position" type="number" min="1" defaultValue={item.position} name="position" />
+                                </td>
+                                <td>
+                                  <div className="job-audit">
+                                    <strong>{item.accountFullName || "Chưa cập nhật"}</strong>
+                                    {!!((item.createdBy && item.createdBy.createAt)) && (
+                                      <span>
+                                        <MomentDate time={item.createdBy.createAt} />
+                                      </span>
+                                    )}
+                                  </div>
+                                </td>
+                                <td>
+                                  {(() => {
+                                    const canChangeJobStatus = role.permissions.includes("jobs-edit") && (role.title != "Employer" || item.status != "pending");
+                                    return ((canChangeJobStatus) ? (
+                                      (item.status=="active") ? (
+                                        <button className="job-status job-status--active border-0" data-id={item.id} type="button" change-status="" data-status={item.status}>
+                                          <i className="fa-solid fa-circle-check" />
+                                          <span>Hoạt động</span>
+                                        </button>
+                                      ) : (
+                                        (item.status=="pending") ? (
+                                          <button className="job-status job-status--pending border-0" type="button" change-status="" data-id={item.id} data-status={item.status}>
+                                            <i className="fa-solid fa-clock" />
+                                            <span>Chờ duyệt</span>
+                                          </button>
+                                        ) : (
+                                          <button className="job-status job-status--inactive border-0" type="button" change-status="" data-id={item.id} data-status={item.status}>
+                                            <i className="fa-solid fa-circle-pause" />
+                                            <span>Ngừng hoạt động</span>
+                                          </button>
+                                        )
+                                      )
+                                    ) : (
+                                      (item.status=="active") ? (
+                                        <span className="job-status job-status--active">
+                                          <i className="fa-solid fa-circle-check" />
+                                          <span>Hoạt động</span>
+                                        </span>
+                                      ) : (
+                                        (item.status=="pending") ? (
+                                          <span className="job-status job-status--pending">
+                                            <i className="fa-solid fa-clock" />
+                                            <span>Chờ duyệt</span>
+                                          </span>
+                                        ) : (
+                                          <span className="job-status job-status--inactive">
+                                            <i className="fa-solid fa-circle-pause" />
+                                            <span>Ngừng hoạt động</span>
+                                          </span>
+                                        )
+                                      )
+                                    ));
+                                  })()}
+                                </td>
+                                <td>
+                                  <div className="job-row-actions">
+                                    <a className="btn btn-light btn-sm" href={`/${prefixAdmin}/job/detail/${item.id}`} title="Chi tiết" aria-label="Chi tiết">
+                                      <i className="fa-solid fa-eye" />
+                                    </a>
+                                    {!!((role.permissions.includes("jobs-edit"))) && (
+                                      <a className="btn btn-outline-primary btn-sm" href={`/${prefixAdmin}/job/edit/${item.id}`} title="Sửa" aria-label="Sửa">
+                                        <i className="fa-solid fa-pen" />
+                                      </a>
+                                    )}
+                                    {!!((role.permissions.includes("jobs-delete"))) && (
+                                      <button className="btn btn-outline-danger btn-sm" type="button" button-delete="" data-id={item.id} title="Xóa" aria-label="Xóa">
+                                        <i className="fa-solid fa-trash" />
+                                      </button>
+                                    )}
+                                  </div>
+                                </td>
+                              </tr>);
+                            })()}
+                          </Fragment>
+                        ))
+                      ) : (
+                        <tr>
+                          <td colSpan={9}>
+                            <div className="job-empty">
+                              <i className="fa-solid fa-briefcase" />
+                              <h3>Không tìm thấy việc làm phù hợp</h3>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="job-pagination">
+                  <Pagination pagination={pagination} currentUrl={currentUrl} />
+                </div>
+              </div>
+              <form action="" method="POST" name="form-change-status" id="form-change-status" {...{ path: `/${prefixAdmin}/job/change-status` }} />
+              <form action="" method="POST" name="form-delete-item" id="form-delete-item" {...{ path: `/${prefixAdmin}/job/delete` }} />
+            </div>
+            <script src="/admin/js/job.js" />
+          </>
+        ) : (
+          <h2>Không có quyền truy cập</h2>
+        )
+      )}
+    </AdminLayout>
+  );
+}
+
+export default JobPage;
