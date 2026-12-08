@@ -34,7 +34,7 @@ module.exports.index = async (req, res) => {
             position: "asc"
         }).limit(objectPagination.limitItem)
         .skip(objectPagination.skipItem);;
-    res.render("admin/pages/job-category/index", {
+    res.render("admin/pages/job-category/index.tsx", {
         title: "Danh mục việc làm",
         currentUrl: req.originalUrl,
         records: records,
@@ -91,7 +91,7 @@ module.exports.create = async (req, res) => {
 
     const records = await JobCategory.find(find);
     const newRecords = createTreeHelper.tree(records);
-    res.render(`admin/pages/job-category/create`, {
+    res.render(`admin/pages/job-category/create.tsx`, {
         title: "Thêm danh mục việc làm",
         currentUrl: req.originalUrl,
         records: newRecords
@@ -132,7 +132,7 @@ module.exports.edit = async (req, res) => {
         const data = await JobCategory.findOne({
             _id: id
         });
-        res.render("admin/pages/job-category/edit", {
+        res.render("admin/pages/job-category/edit.tsx", {
             title: "Sửa danh mục việc làm",
             currentUrl: req.originalUrl,
             data: data,
@@ -184,7 +184,7 @@ module.exports.detail = async (req, res) => {
             });
         }
 
-        res.render("admin/pages/job-category/detail", {
+        res.render("admin/pages/job-category/detail.tsx", {
             title: "Chi tiết danh mục việc làm",
             currentUrl: req.originalUrl,
             data: data,
