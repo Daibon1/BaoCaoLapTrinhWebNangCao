@@ -1,6 +1,5 @@
 body {
   background: #f6f8fb;
-  font-family: Inter, Arial, sans-serif;
   padding-top: 56px;
 }
 
@@ -464,7 +463,6 @@ a.badge.bg-danger:hover {
   padding: 30px;
   background: #F8FAFC;
   min-height: 100vh;
-  font-family: system-ui, sans-serif;
 }
 
 .profile-card {
@@ -561,7 +559,6 @@ a.badge.bg-danger:hover {
   padding: 30px;
   background: #F8FAFC;
   min-height: 100vh;
-  font-family: system-ui, sans-serif;
 }
 
 .edit-card {
