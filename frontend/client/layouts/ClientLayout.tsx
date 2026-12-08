@@ -1,3 +1,4 @@
+import clientStyles from "./styles";
 import StyleSheet from "../../styles/StyleSheet";
 import typographyStyles from "../../styles/typography";
 import type { ClientViewProps } from "../../view-types";
@@ -22,7 +23,7 @@ function ClientLayout({ children, pageTitle, styles, scripts, user, keyword, lay
         <StyleSheet styles={typographyStyles} />
         <link rel="stylesheet" href="https://unpkg.com/file-upload-with-preview/dist/style.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.7/viewer.css" />
-        <link rel="stylesheet" href="/css/style.css" />
+        <StyleSheet styles={clientStyles} />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
         {styles}
       </head>
