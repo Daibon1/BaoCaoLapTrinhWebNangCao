@@ -116,7 +116,7 @@ function HomePage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJ
                   name="keyword"
                   type="search"
                   aria-label="Vị trí, kỹ năng hoặc công ty"
-                  placeholder="Vị trí, kỹ năng hoặc công ty"
+                  placeholder="Nhập từ khóa"
                   defaultValue={keyword}
                   required
                 />
