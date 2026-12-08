@@ -108,7 +108,7 @@ module.exports.index = async (req, res) => {
         Application.countDocuments({ ...baseFilter, status: "accepted" })
     ]);
     // console.log(applications);
-    res.render("admin/pages/user-approval/index", {
+    res.render("admin/pages/user-approval/index.tsx", {
         pagetitle: "Duyệt ứng tuyển",
         currentUrl: req.originalUrl,
         applications: applications,
