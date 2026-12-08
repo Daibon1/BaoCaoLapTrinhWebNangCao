@@ -18,7 +18,7 @@ const authCookieOptions = {
 };
 // [GET] /user/register
 module.exports.register = async (req, res) => {
-    res.render("client/pages/user/register", {
+    res.render("client/pages/user/register.jsx", {
         pageTitle: "Đăng ký tài khoản"
     });
 }
@@ -51,7 +51,7 @@ module.exports.registerPost = async (req, res) => {
 }
 // [GET] /user/login
 module.exports.login = async (req, res) => {
-    res.render("client/pages/user/login", {
+    res.render("client/pages/user/login.jsx", {
         pageTitle: "Đăng nhập"
     });
 }
@@ -238,7 +238,7 @@ module.exports.logout = async (req, res) => {
 }
 // [GET] /user/password/forgot
 module.exports.forgotPassword = async (req, res) => {
-    res.render("client/pages/user/forgot-password", {
+    res.render("client/pages/user/forgot-password.jsx", {
         pageTitle: "Lấy lại mật khẩu"
     });
 }
@@ -274,7 +274,7 @@ module.exports.forgotPasswordPost = async (req, res) => {
 // [GET] /user/password/otp
 module.exports.otpPassword = async (req, res) => {
     const email = req.query.email;
-    res.render("client/pages/user/otp-password", {
+    res.render("client/pages/user/otp-password.jsx", {
         pageTitle: "Mã OTP",
         email: email
     });
@@ -301,7 +301,7 @@ module.exports.otpPasswordPost = async (req, res) => {
 }
 // [GET] /user/password/reset
 module.exports.resetPassword = async (req, res) => {
-    res.render("client/pages/user/reset-password", {
+    res.render("client/pages/user/reset-password.jsx", {
         pageTitle: "Đặt lại mật khẩu"
     });
 }
@@ -319,13 +319,13 @@ module.exports.resetPasswordPost = async (req, res) => {
 }
 // [GET] /user/info
 module.exports.info = async (req, res) => {
-    res.render("client/pages/user/info", {
+    res.render("client/pages/user/info.jsx", {
         pageTitle: "Thông tin tài khoản"
     });
 }
 // [GET] /user/info/edit
 module.exports.edit = async (req, res) => {
-    res.render("client/pages/user/edit", {
+    res.render("client/pages/user/edit.jsx", {
         pageTitle: "Chỉnh sửa thông tin tài khoản"
     });
 }
