@@ -43,7 +43,7 @@ module.exports.index = async (req, res) => {
         position: "desc"
     }).populate("company_id");
 
-    res.render("client/pages/search/index", {
+    res.render("client/pages/search/index.jsx", {
         pageTitle: "Kết quả tìm kiếm",
         keyword: keyword,
         jobs: jobs
