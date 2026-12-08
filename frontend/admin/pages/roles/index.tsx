@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import roleStyles from "./styles";
 import type { AdminViewProps, FlashMessages, Role } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -10,7 +12,7 @@ type RolesPageProps = AdminViewProps & {
 
 function RolesPage({ title, user, role, prefixAdmin, currentUrl, messages, records }: RolesPageProps) {
   return (
-    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/roles.css" />)}>
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={<StyleSheet styles={roleStyles} />}>
       {() => (
         (role.permissions.includes("roles-view")) ? (
           <>
