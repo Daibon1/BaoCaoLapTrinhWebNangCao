@@ -32,7 +32,7 @@ module.exports.index = async (req, res) => {
     //     });
     // }
     // console.log(jobsSaved.map(job => job._id));
-    res.render('client/pages/home/index', {
+    res.render('client/pages/home/index.jsx', {
         pageTitle: "Trang chủ",
         jobsFeatured: jobsFeatured,
         jobsNew: jobsNew,
