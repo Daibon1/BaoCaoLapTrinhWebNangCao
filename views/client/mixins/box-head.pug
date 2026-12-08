@@ -1,3 +1,2 @@
 mixin boxHead(title)
-  .box-head
-    h2.box-title= title
+  != renderReact("client/mixins/box-head", { title })

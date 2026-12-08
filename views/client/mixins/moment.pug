@@ -1,6 +1,8 @@
 mixin momentDateTime(time)
-  span #{moment(time).format("DD/MM/YYYY HH:mm:ss")}
+  != renderReact("client/mixins/moment", { time }, "MomentDateTime")
+
 mixin momentDate(time)
-  span #{moment(time).format("DD/MM/YYYY")}
+  != renderReact("client/mixins/moment", { time }, "MomentDate")
+
 mixin momentTime(time)
-  span #{moment(time).format("HH:mm:ss")}
+  != renderReact("client/mixins/moment", { time }, "MomentTime")
