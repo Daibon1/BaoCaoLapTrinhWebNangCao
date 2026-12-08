@@ -1,6 +1,17 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
+import type { ClientViewProps } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
 
-function AboutPage({ activeJobs, activeCompanies, ...layout }) {
+type AboutPageProps = ClientViewProps & {
+  activeJobs: number;
+  activeCompanies: number;
+};
+
+type AboutContentProps = {
+  activeJobs: number;
+  activeCompanies: number;
+};
+
+function AboutPage({ activeJobs, activeCompanies, ...layout }: AboutPageProps) {
   return (
     <ClientLayout {...layout}>
       <AboutContent activeJobs={activeJobs} activeCompanies={activeCompanies} />
@@ -8,7 +19,7 @@ function AboutPage({ activeJobs, activeCompanies, ...layout }) {
   );
 }
 
-function AboutContent({ activeJobs, activeCompanies }) {
+function AboutContent({ activeJobs, activeCompanies }: AboutContentProps) {
   return (
     <div className="about-page">
       <section className="about-hero">
@@ -130,4 +141,4 @@ function AboutContent({ activeJobs, activeCompanies }) {
   );
 }
 
-module.exports = AboutPage;
+export default AboutPage;
