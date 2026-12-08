@@ -1,7 +1,12 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { Fragment } = require("react");
+import type { ClientViewProps, Company } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { Fragment } from "react";
 
-function CompanyPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, companies }) {
+type CompanyPageProps = ClientViewProps & {
+  companies: Company[];
+};
+
+function CompanyPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, companies }: CompanyPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/company.css" />)}>
       <div className="client-company-page">
@@ -89,4 +94,4 @@ function CompanyPage({ pageTitle, user, keyword, layoutProductsCategory, miniSav
   );
 }
 
-module.exports = CompanyPage;
+export default CompanyPage;
