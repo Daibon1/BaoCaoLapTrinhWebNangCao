@@ -1,0 +1,210 @@
+const ClientLayout = require("../../layouts/ClientLayout.jsx");
+const { AlertSuccess, AlertError } = require("../../mixins/alert.jsx");
+const { Fragment } = require("react");
+
+function JobsDetailPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages, company, job, category, jobCategory }) {
+  return (
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/job.css" />)}>
+      <>
+        <AlertSuccess time={3000} messages={messages} />
+        <AlertError time={3000} messages={messages} />
+        <main className="client-job-detail">
+          <section className="job-detail-hero">
+            <div className="job-detail-hero__logo">
+              {company && company.logo ? (
+                <img src={company.logo || undefined} alt={company.name} />
+              ) : (
+                job.thumbnail ? (
+                  <img src={job.thumbnail || undefined} alt={job.title} />
+                ) : (
+                  <img src="/images/company-default.png" alt={job.title} />
+                )
+              )}
+            </div>
+            <div className="job-detail-hero__content">
+              <a className="job-detail-hero__back" href="/jobs">
+                <i className="fa-solid fa-arrow-left" />
+                <span>Danh sách việc làm</span>
+              </a>
+              <h1>{job.title}</h1>
+              <div className="job-detail-company">
+                {company ? (
+                  <a href={`/company/detail/${company.slug}`}>{company.name}</a>
+                ) : (
+                  <span>Công ty chưa cập nhật</span>
+                )}
+              </div>
+              <div className="job-detail-meta">
+                <span>
+                  <i className="fa-solid fa-location-dot" />
+                  {" "}
+                  {job.location || "Chưa cập nhật địa điểm"}
+                </span>
+                <span>
+                  <i className="fa-solid fa-briefcase" />
+                  {" "}
+                  {job.type || "Chưa cập nhật hình thức"}
+                </span>
+                <span>
+                  <i className="fa-solid fa-sack-dollar" />
+                  {job.salaryMin && job.salaryMax ? (
+                    <>
+                      {" "}
+                      {(job.salaryMin / 1000000).toLocaleString()}
+                      {" "}-{" "}
+                      {(job.salaryMax / 1000000).toLocaleString()}
+                      {" "}triệu
+                    </>
+                  ) : (
+                    <>
+                      {" "}Thỏa thuận
+                    </>
+                  )}
+                </span>
+              </div>
+            </div>
+            <div className="job-detail-hero__actions">
+              <a className="job-detail-apply" href={`/applications/add/${job._id}`}>
+                <i className="fa-solid fa-paper-plane" />
+                <span>Ứng tuyển ngay</span>
+              </a>
+              <form action={`/saved-jobs/add/${job._id}`} method="POST">
+                {job.savedJob ? (
+                  <button className="job-detail-save job-detail-save--active" type="submit">
+                    <i className="fa-solid fa-heart" />
+                    <span>Đã lưu</span>
+                  </button>
+                ) : (
+                  <button className="job-detail-save" type="submit">
+                    <i className="fa-regular fa-heart" />
+                    <span>Lưu việc</span>
+                  </button>
+                )}
+              </form>
+            </div>
+          </section>
+          <div className="job-detail-layout">
+            <div className="job-detail-main">
+              <section className="job-detail-box">
+                <div className="job-detail-box__head">
+                  <i className="fa-solid fa-file-lines" />
+                  <h2>Mô tả công việc</h2>
+                </div>
+                <div className="job-detail-description" dangerouslySetInnerHTML={{ __html: job.description || "<p>Chưa cập nhật mô tả công việc.</p>" }} />
+              </section>
+              <section className="job-detail-box">
+                <div className="job-detail-box__head">
+                  <i className="fa-solid fa-list-check" />
+                  <h2>Yêu cầu kỹ năng</h2>
+                </div>
+                {job.skill && job.skill.length ? (
+                  <div className="job-detail-skills">
+                    {job.skill.map((item, index) => (
+                      <Fragment key={index}>
+                        <span>{item}</span>
+                      </Fragment>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="job-detail-empty">Không có yêu cầu kỹ năng cụ thể.</p>
+                )}
+              </section>
+              <section className="job-detail-box">
+                <div className="job-detail-box__head">
+                  <i className="fa-solid fa-building" />
+                  <h2>Giới thiệu công ty</h2>
+                </div>
+                {company && company.description ? (
+                  <p className="job-detail-text">{company.description}</p>
+                ) : (
+                  <p className="job-detail-empty">Công ty chưa cập nhật mô tả.</p>
+                )}
+                {Boolean(company) && (
+                  <a className="job-detail-link" href={`/company/detail/${company.slug}`}>
+                    <span>Xem công ty</span>
+                    <i className="fa-solid fa-arrow-right" />
+                  </a>
+                )}
+              </section>
+            </div>
+            <aside className="job-detail-aside">
+              <section className="job-detail-box job-detail-box--sticky">
+                <div className="job-detail-box__head">
+                  <i className="fa-solid fa-circle-info" />
+                  <h2>Thông tin chung</h2>
+                </div>
+                <ul className="job-detail-info">
+                  <li>
+                    <span>Mức lương</span>
+                    <strong>
+                      {job.salaryMin && job.salaryMax ? (
+                        <>
+                          {(job.salaryMin / 1000000).toLocaleString()}
+                          {" "}-{" "}
+                          {(job.salaryMax / 1000000).toLocaleString()}
+                          {" "}triệu
+                        </>
+                      ) : (
+                        <>
+                          Thỏa thuận
+                        </>
+                      )}
+                    </strong>
+                  </li>
+                  <li>
+                    <span>Kinh nghiệm</span>
+                    <strong>{job.experience || "Chưa cập nhật"}</strong>
+                  </li>
+                  <li>
+                    <span>Hình thức</span>
+                    <strong>{job.type || "Chưa cập nhật"}</strong>
+                  </li>
+                  <li>
+                    <span>Địa điểm</span>
+                    <strong>{job.location || "Chưa cập nhật"}</strong>
+                  </li>
+                  {Boolean(category) && (
+                    <li>
+                      <span>Danh mục</span>
+                      <a href={`/jobs/${category.slug}`}>{category.title}</a>
+                    </li>
+                  )}
+                </ul>
+                <a className="job-detail-apply job-detail-apply--full" href={`/applications/add/${job._id}`}>
+                  <i className="fa-solid fa-paper-plane" />
+                  <span>Ứng tuyển ngay</span>
+                </a>
+              </section>
+              <section className="job-detail-box">
+                <div className="job-detail-box__head">
+                  <i className="fa-solid fa-briefcase" />
+                  <h2>Việc làm liên quan</h2>
+                </div>
+                {jobCategory && jobCategory.length ? (
+                  <div className="job-related-list">
+                    {jobCategory.map((item, index) => (
+                      <Fragment key={index}>
+                        <a className="job-related-item" href={`/jobs/detail/${item.slug}`}>
+                          <strong>{item.title}</strong>
+                          <span>
+                            <i className="fa-solid fa-location-dot" />
+                            {" "}
+                            {item.location || "Chưa cập nhật"}
+                          </span>
+                        </a>
+                      </Fragment>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="job-detail-empty">Không có công việc liên quan.</p>
+                )}
+              </section>
+            </aside>
+          </div>
+        </main>
+      </>
+    </ClientLayout>
+  );
+}
+
+module.exports = JobsDetailPage;
