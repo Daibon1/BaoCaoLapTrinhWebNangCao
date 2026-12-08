@@ -1,3 +1,5 @@
+import authStyles from "./authStyles";
+import adminStyles from "./styles";
 import StyleSheet from "../../styles/StyleSheet";
 import typographyStyles from "../../styles/typography";
 import type { ReactNode } from "react";
@@ -16,8 +18,8 @@ function AuthLayout({ children, title }: AuthLayoutProps) {
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
         <StyleSheet styles={typographyStyles} />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-        <link rel="stylesheet" href="/admin/css/style.css" />
-        <link rel="stylesheet" href="/admin/css/auth.css" />
+        <StyleSheet styles={adminStyles} />
+        <StyleSheet styles={authStyles} />
       </head>
       <body className="auth-body">
         <div className="auth-page">

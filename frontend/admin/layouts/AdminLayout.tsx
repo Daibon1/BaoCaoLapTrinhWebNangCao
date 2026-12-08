@@ -1,3 +1,5 @@
+import dashboardStyles from "./dashboardStyles";
+import adminStyles from "./styles";
 import StyleSheet from "../../styles/StyleSheet";
 import typographyStyles from "../../styles/typography";
 import type { AdminViewProps } from "../../view-types";
@@ -20,9 +22,9 @@ function AdminLayout({ children, title, styles, user, role, prefixAdmin, current
         <title>{title || "Admin"}</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
         <StyleSheet styles={typographyStyles} />
-        <link rel="stylesheet" href="/admin/css/style.css" />
+        <StyleSheet styles={adminStyles} />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-        <link rel="stylesheet" href="/admin/css/dashboard.css" />
+        <StyleSheet styles={dashboardStyles} />
         {styles}
       </head>
       <body>
