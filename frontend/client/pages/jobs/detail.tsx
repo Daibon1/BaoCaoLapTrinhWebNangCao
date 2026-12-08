@@ -1,8 +1,28 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { AlertSuccess, AlertError } = require("../../mixins/alert.jsx");
-const { Fragment } = require("react");
+import type { Category, ClientViewProps, Company, FlashMessages, Job } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { AlertSuccess, AlertError } from "../../mixins/alert";
+import { Fragment } from "react";
 
-function JobsDetailPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages, company, job, category, jobCategory }) {
+type JobsDetailPageProps = ClientViewProps & {
+  messages?: FlashMessages;
+  company: Company | null;
+  job: Job;
+  category: Category | null;
+  jobCategory: Job[];
+};
+
+function JobsDetailPage({
+  pageTitle,
+  user,
+  keyword,
+  layoutProductsCategory,
+  miniSavedJobs,
+  messages,
+  company,
+  job,
+  category,
+  jobCategory,
+}: JobsDetailPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/job.css" />)}>
       <>
@@ -119,7 +139,7 @@ function JobsDetailPage({ pageTitle, user, keyword, layoutProductsCategory, mini
                 ) : (
                   <p className="job-detail-empty">Công ty chưa cập nhật mô tả.</p>
                 )}
-                {Boolean(company) && (
+                {company && (
                   <a className="job-detail-link" href={`/company/detail/${company.slug}`}>
                     <span>Xem công ty</span>
                     <i className="fa-solid fa-arrow-right" />
@@ -163,7 +183,7 @@ function JobsDetailPage({ pageTitle, user, keyword, layoutProductsCategory, mini
                     <span>Địa điểm</span>
                     <strong>{job.location || "Chưa cập nhật"}</strong>
                   </li>
-                  {Boolean(category) && (
+                  {category && (
                     <li>
                       <span>Danh mục</span>
                       <a href={`/jobs/${category.slug}`}>{category.title}</a>
@@ -207,4 +227,4 @@ function JobsDetailPage({ pageTitle, user, keyword, layoutProductsCategory, mini
   );
 }
 
-module.exports = JobsDetailPage;
+export default JobsDetailPage;

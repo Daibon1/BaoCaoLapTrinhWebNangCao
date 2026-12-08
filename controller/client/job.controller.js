@@ -52,7 +52,7 @@ module.exports.index = async (req, res) => {
         .skip(objectPagination.skipItem)
         .populate("company_id");
 
-    res.render("client/pages/jobs/index.jsx", {
+    res.render("client/pages/jobs/index.tsx", {
         pageTitle: "Danh sách công việc",
         jobs: jobs,
         filterLocation: filterLocation,
@@ -113,7 +113,7 @@ module.exports.detail = async (req, res) => {
             status: "active"
         });
 
-        res.render("client/pages/jobs/detail.jsx", {
+        res.render("client/pages/jobs/detail.tsx", {
             pageTitle: job.title,
             job: job,
             category: category,
@@ -191,7 +191,7 @@ module.exports.category = async (req, res) => {
         ...categoryFilter
     }).sort(sort).limit(objectPagination.limitItem).skip(objectPagination.skipItem).populate("company_id");
 
-    res.render("client/pages/jobs/index.jsx", {
+    res.render("client/pages/jobs/index.tsx", {
         pageTitle: category.title,
         jobs: jobs,
         filterLocation: filterLocation,
