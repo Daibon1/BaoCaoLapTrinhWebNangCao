@@ -13,7 +13,7 @@ module.exports.index = async (req, res) => {
         })
     ]);
 
-    res.render("client/pages/about/index", {
+    res.render("client/pages/about/index.jsx", {
         pageTitle: "Giới thiệu",
         activeJobs: activeJobs,
         activeCompanies: activeCompanies

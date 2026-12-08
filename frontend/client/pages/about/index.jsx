@@ -1,4 +1,14 @@
-function AboutPage({ activeJobs, activeCompanies }) {
+const ClientLayout = require("../../layouts/ClientLayout.jsx");
+
+function AboutPage({ activeJobs, activeCompanies, ...layout }) {
+  return (
+    <ClientLayout {...layout}>
+      <AboutContent activeJobs={activeJobs} activeCompanies={activeCompanies} />
+    </ClientLayout>
+  );
+}
+
+function AboutContent({ activeJobs, activeCompanies }) {
   return (
     <div className="about-page">
       <section className="about-hero">
