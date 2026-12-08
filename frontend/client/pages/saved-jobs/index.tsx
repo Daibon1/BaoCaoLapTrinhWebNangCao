@@ -1,8 +1,14 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { AlertSuccess, AlertError } = require("../../mixins/alert.jsx");
-const { Fragment } = require("react");
+import type { ClientViewProps, FlashMessages, Job } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { AlertSuccess, AlertError } from "../../mixins/alert";
+import { Fragment } from "react";
 
-function SavedJobsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages, savedJobs }) {
+type SavedJobsPageProps = ClientViewProps & {
+  messages?: FlashMessages;
+  savedJobs: Job[];
+};
+
+function SavedJobsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages, savedJobs }: SavedJobsPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/saved-jobs.css" />)}>
       <>
@@ -43,10 +49,10 @@ function SavedJobsPage({ pageTitle, user, keyword, layoutProductsCategory, miniS
                 {savedJobs.map((job, index) => (
                   <Fragment key={index}>
                     {(() => {
-                      const company = job.company_id || {};
+                      const company = job.company_id;
                       return (<article className="saved-card">
                         <a className="saved-card__logo" href={`/jobs/detail/${job.slug}`}>
-                          {company.logo ? (
+                          {company?.logo ? (
                             <img src={company.logo || undefined} alt={company.name} />
                           ) : (
                             job.thumbnail ? (
@@ -60,7 +66,7 @@ function SavedJobsPage({ pageTitle, user, keyword, layoutProductsCategory, miniS
                           <a className="saved-card__title" href={`/jobs/detail/${job.slug}`}>{job.title}</a>
                           <p className="saved-card__company">
                             <i className="fa-solid fa-building" />
-                            <span>{company.name || "Công ty chưa cập nhật"}</span>
+                            <span>{company?.name || "Công ty chưa cập nhật"}</span>
                           </p>
                           <div className="saved-card__meta">
                             <span>
@@ -114,4 +120,4 @@ function SavedJobsPage({ pageTitle, user, keyword, layoutProductsCategory, miniS
   );
 }
 
-module.exports = SavedJobsPage;
+export default SavedJobsPage;
