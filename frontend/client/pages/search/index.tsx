@@ -1,7 +1,12 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const JobGrid = require("../../mixins/job-layout.jsx");
+import type { ClientViewProps, Job } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import JobGrid from "../../mixins/job-layout";
 
-function SearchPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, jobs }) {
+type SearchPageProps = ClientViewProps & {
+  jobs: Job[];
+};
+
+function SearchPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, jobs }: SearchPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/search.css" />)}>
       <div className="client-search-page">
@@ -49,4 +54,4 @@ function SearchPage({ pageTitle, user, keyword, layoutProductsCategory, miniSave
   );
 }
 
-module.exports = SearchPage;
+export default SearchPage;
