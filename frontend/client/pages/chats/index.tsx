@@ -1,8 +1,14 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const ListBtnUsers = require("../../partials/list-btn-users.jsx");
-const { Fragment } = require("react");
+import type { ChatMessage, ClientViewProps, User } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import ListBtnUsers from "../../partials/list-btn-users";
+import { Fragment } from "react";
 
-function ChatsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, chats }) {
+type ChatsPageProps = ClientViewProps & {
+  chats: ChatMessage[];
+  user: User;
+};
+
+function ChatsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, chats }: ChatsPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<>
       <link rel="stylesheet" href="/css/users.css" />
@@ -19,13 +25,13 @@ function ChatsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSaved
             {chats.map((chat, index) => (
               <Fragment key={index}>
                 <div className={chat.user_id==user.id?"inner-outgoing":"inner-incomeing"}>
-                  {Boolean((chat.user_id!==user.id)) && (
+                  {!!((chat.user_id!==user.id)) && (
                     <div className="inner-name">{chat.userInfo.fullName}</div>
                   )}
-                  {Boolean((chat.content)) && (
+                  {!!((chat.content)) && (
                     <div className="inner-content">{chat.content}</div>
                   )}
-                  {Boolean((chat.images.length>0)) && (
+                  {!!((chat.images.length>0)) && (
                     <div className="inner-images">
                       {chat.images.map((image, index) => (
                         <Fragment key={index}>
@@ -61,4 +67,4 @@ function ChatsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSaved
   );
 }
 
-module.exports = ChatsPage;
+export default ChatsPage;
