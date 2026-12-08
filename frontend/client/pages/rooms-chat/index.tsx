@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import roomStyles from "./styles";
 import type { ChatRoom, ClientViewProps } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import BoxHead from "../../mixins/box-head";
@@ -9,7 +11,7 @@ type RoomsChatPageProps = ClientViewProps & {
 
 function RoomsChatPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, rooms }: RoomsChatPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/rooms-chat.css" />)}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={roomStyles} />}>
       <div className="room-chat-page">
         <div className="rooms-chat-header">
           <div className="rooms-chat-title">
