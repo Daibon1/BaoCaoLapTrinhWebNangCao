@@ -60,6 +60,7 @@ app.use(methodOverride('_method'));
 // Biến toàn cục
 app.locals.prefixAdmin = 'admin';
 app.locals.moment = moment;
+app.locals.renderReact = require('./views/render-react');
 //Dùng pug
 app.set('view engine', 'pug');
 app.set('views', `${__dirname}/views`);
