@@ -1,7 +1,12 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const { AlertSuccess, AlertError } = require("../../mixins/alert.jsx");
+import type { ClientViewProps, FlashMessages } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import { AlertSuccess, AlertError } from "../../mixins/alert";
 
-function EmployerRegisterPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }) {
+type EmployerRegisterPageProps = ClientViewProps & {
+  messages?: FlashMessages;
+};
+
+function EmployerRegisterPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }: EmployerRegisterPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/client-auth.css" />)}>
       <>
@@ -51,7 +56,7 @@ function EmployerRegisterPage({ pageTitle, user, keyword, layoutProductsCategory
                   </label>
                   <div className="client-auth__input client-auth__input--password">
                     <i className="fa-solid fa-lock" />
-                    <input type="password" name="password" id="password" placeholder="Tối thiểu 8 ký tự" minLength="8" required />
+                    <input type="password" name="password" id="password" placeholder="Tối thiểu 8 ký tự" minLength={8} required />
                     <button className="client-auth__password-toggle" type="button" data-password-toggle="" aria-label="Hiện mật khẩu" aria-controls="password">
                       <i className="fa-solid fa-eye" />
                     </button>
@@ -65,7 +70,7 @@ function EmployerRegisterPage({ pageTitle, user, keyword, layoutProductsCategory
                   </label>
                   <div className="client-auth__input client-auth__input--password">
                     <i className="fa-solid fa-lock" />
-                    <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Nhập lại mật khẩu" minLength="8" required />
+                    <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Nhập lại mật khẩu" minLength={8} required />
                     <button
                       className="client-auth__password-toggle"
                       type="button"
@@ -104,4 +109,4 @@ function EmployerRegisterPage({ pageTitle, user, keyword, layoutProductsCategory
   );
 }
 
-module.exports = EmployerRegisterPage;
+export default EmployerRegisterPage;
