@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import categoryStyles from "./styles";
 import type { AdminViewProps, Category, FlashMessages } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -11,7 +13,7 @@ type JobCategoryEditPageProps = AdminViewProps & {
 
 function JobCategoryEditPage({ title, user, role, prefixAdmin, currentUrl, messages, data, records }: JobCategoryEditPageProps) {
   return (
-    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/category.css" />)}>
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={<StyleSheet styles={categoryStyles} />}>
       {() => (
         (role.permissions.includes("jobs-category-edit")) ? (
           <>
