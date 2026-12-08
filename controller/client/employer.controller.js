@@ -4,7 +4,7 @@ const md5 = require("md5");
 
 // [GET] /employer/register
 module.exports.register = async (req, res) => {
-    res.render("client/pages/employer/register", {
+    res.render("client/pages/employer/register.jsx", {
         pageTitle: "Đăng ký nhà tuyển dụng"
     });
 };
