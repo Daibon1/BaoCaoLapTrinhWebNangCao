@@ -108,10 +108,6 @@ const clientStyles = defineStyles([
   // mobile
 
   ["@media (max-width:600px)", [
-    [".container-header .nav-list", {
-      display: "none",
-    }],
-
     [".job-card", {
       flex: "0 0 100%",
     }],
@@ -230,19 +226,6 @@ const clientStyles = defineStyles([
     border: "none",
   }],
 
-  // .........header
-
-  // HEADER
-
-  [".client-header", {
-    background: "rgba(255, 255, 255, .96)",
-    backdropFilter: "blur(12px)",
-    borderBottom: "1px solid #E2E8F0",
-    position: "sticky",
-    top: "0",
-    zIndex: "999",
-  }],
-
   [".container", {
     maxWidth: "1200px",
     margin: "auto",
@@ -253,271 +236,6 @@ const clientStyles = defineStyles([
     justifyContent: "flex-start",
     alignItems: "center",
     gap: "20px",
-  }],
-
-  [".container-header", {
-    maxWidth: "1180px",
-    margin: "auto",
-    padding: "12px 18px",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: "18px",
-  }],
-
-  // LEFT
-
-  [".left", {
-    display: "flex",
-    alignItems: "center",
-    gap: "32px",
-    minWidth: "0",
-  }],
-
-  // LOGO
-
-  [".logo", {
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    textDecoration: "none",
-  }],
-
-  [".logo-icon", {
-    width: "46px",
-    height: "46px",
-    background: "#e9f2ff",
-    color: "#fff",
-    borderRadius: "10px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    fontWeight: "700",
-    overflow: "hidden",
-  }],
-
-  [".logo-icon img", {
-    width: "100%",
-    height: "100%",
-    objectFit: "contain",
-  }],
-
-  [".logo-text", {
-    fontSize: "19px",
-    fontWeight: "700",
-    color: "#0d6efd",
-    lineHeight: "1",
-  }],
-
-  // NAV
-
-  [".nav-list", {
-    display: "flex",
-    listStyle: "none",
-    gap: "16px",
-    margin: "0",
-    padding: "0",
-  }],
-
-  [".nav-list > li", {
-    position: "relative",
-  }],
-
-  [".nav-item", {
-    textDecoration: "none",
-    color: "#475569",
-    fontWeight: "500",
-    padding: "10px 0",
-    display: "block",
-    fontSize: "14px",
-    lineHeight: "1.35",
-  }],
-
-  [".nav-item:hover", {
-    color: "#0d6efd",
-  }],
-
-  // ===== DROPDOWN LEVEL 1 =====
-
-  [".submenu", {
-    position: "absolute",
-    top: "100%",
-    left: "0",
-    background: "#fff",
-    border: "1px solid #E2E8F0",
-    borderRadius: "10px",
-    minWidth: "200px",
-    listStyle: "none",
-    padding: "8px 0",
-    margin: "0",
-    opacity: "0",
-    visibility: "hidden",
-    transform: "translateY(8px)",
-    transition: ".2s",
-    boxShadow: "0 10px 25px rgba(0,0,0,.08)",
-  }],
-
-  // show dropdown
-
-  [".nav-list > li:hover > .submenu", {
-    opacity: "1",
-    visibility: "visible",
-    transform: "translateY(0)",
-  }],
-
-  // submenu item
-
-  [".submenu li", {
-    position: "relative",
-  }],
-
-  [".submenu a", {
-    display: "block",
-    padding: "8px 14px",
-    textDecoration: "none",
-    color: "#334155",
-    fontSize: "14px",
-    fontWeight: "500",
-  }],
-
-  [".submenu a:hover", {
-    background: "#F1F5F9",
-    color: "#6366F1",
-  }],
-
-  // ===== DROPDOWN LEVEL 2 =====
-
-  [".submenu .submenu", {
-    top: "0",
-    left: "100%",
-    marginLeft: "6px",
-    opacity: "0",
-    visibility: "hidden",
-  }],
-
-  [".submenu li:hover > .submenu", {
-    opacity: "1",
-    visibility: "visible",
-  }],
-
-  // RIGHT
-
-  [".right", {
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    minWidth: "0",
-  }],
-
-  // SEARCH
-
-  [".search", {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    background: "#F8FAFC",
-    border: "1px solid #E2E8F0",
-    padding: "7px 10px",
-    borderRadius: "8px",
-  }],
-
-  [".search input", {
-    border: "none",
-    outline: "none",
-    background: "transparent",
-    width: "180px",
-    color: "#172033",
-    fontSize: "14px",
-    fontFamily: "inherit",
-  }],
-
-  // AUTH
-
-  [".login", {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: "8px 10px",
-    borderRadius: "8px",
-    textDecoration: "none",
-    fontWeight: "500",
-    color: "#0d6efd",
-    transition: "transform .2s ease, box-shadow .2s ease, background-color .2s ease",
-  }],
-
-  [".login:hover", {
-    background: "#EFF6FF",
-    color: "#0d6efd",
-    transform: "translateY(-3px)",
-    boxShadow: "0 10px 24px rgba(13, 110, 253, .14)",
-  }],
-
-  [".register", {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    background: "#0d6efd",
-    color: "#fff",
-    padding: "8px 16px",
-    borderRadius: "8px",
-    textDecoration: "none",
-    fontWeight: "600",
-    fontSize: "14px",
-    transition: "transform .2s ease, box-shadow .2s ease, background-color .2s ease",
-  }],
-
-  [".register:hover", {
-    background: "#0B5ED7",
-    color: "#fff",
-    transform: "translateY(-3px)",
-    boxShadow: "0 10px 24px rgba(13, 110, 253, .24)",
-  }],
-
-  [".logout", {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    background: "#EF4444",
-    color: "#fff",
-    padding: "8px 16px",
-    borderRadius: "8px",
-    textDecoration: "none",
-    fontWeight: "600",
-    fontSize: "14px",
-    transition: "transform .2s ease, box-shadow .2s ease, background-color .2s ease",
-  }],
-
-  [".logout:hover", {
-    background: "#DC2626",
-    color: "#fff",
-    transform: "translateY(-3px)",
-    boxShadow: "0 10px 24px rgba(239, 68, 68, .28)",
-  }],
-
-  [".save-job-header a", {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "6px",
-    padding: "8px 10px",
-    borderRadius: "8px",
-    background: "#fff7f7",
-    color: "#334155",
-    fontSize: "13px",
-    fontWeight: "500",
-    textDecoration: "none",
-    transition: "transform .2s ease, box-shadow .2s ease, background-color .2s ease",
-  }],
-
-  [".save-job-header a:hover", {
-    background: "#fff1f2",
-    color: "#334155",
-    transform: "translateY(-3px)",
-    boxShadow: "0 10px 24px rgba(239, 68, 68, .14)",
-  }],
-
-  [".save-job-header a i", {
-    color: "#EF4444",
-    fontSize: "18px",
   }],
 
   // BOX header
@@ -532,26 +250,6 @@ const clientStyles = defineStyles([
     fontSize: "22px",
     fontWeight: "700",
     color: "#5E5DEE",
-  }],
-
-  // avatar profile
-
-  [".avatar-profile", {
-    width: "40px",
-    height: "40px",
-    borderRadius: "50%",
-    // làm tròn avatar
-    objectFit: "cover",
-    // ảnh không méo
-    cursor: "pointer",
-    border: "2px solid #fff",
-    boxShadow: "0 2px 6px rgba(0,0,0,0.2)",
-    transition: "0.3s",
-  }],
-
-  [".avatar-profile:hover", {
-    transform: "scale(1.08)",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
   }],
 
   // ABOUT
@@ -980,19 +678,6 @@ const clientStyles = defineStyles([
   }],
 
   ["@media (max-width: 992px)", [
-    [".container-header,\n  .left,\n  .right", {
-      alignItems: "stretch",
-      flexDirection: "column",
-    }],
-
-    [".container-header", {
-      alignItems: "stretch",
-    }],
-
-    [".nav-list,\n  .right", {
-      flexWrap: "wrap",
-    }],
-
     [".about-hero,\n  .about-band,\n  .client-footer__inner", {
       gridTemplateColumns: "1fr",
     }],
