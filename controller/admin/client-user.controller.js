@@ -45,7 +45,7 @@ module.exports.index = async (req, res) => {
             .skip(objectPagination.skipItem)
             .select("-password -tokenUser");
 
-        res.render("admin/pages/client-user/index", {
+        res.render("admin/pages/client-user/index.tsx", {
             title: "Quản lý tài khoản user",
             currentUrl: req.originalUrl,
             users: users,
