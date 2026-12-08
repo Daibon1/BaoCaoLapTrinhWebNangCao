@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import companyStyles from "./styles";
 import type { AdminViewProps, FlashMessages } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -12,7 +14,7 @@ function CompanyCreatePage({ title, user, role, prefixAdmin, currentUrl, message
       {() => (
         (!user.company_id) ? (
           <>
-            <link rel="stylesheet" href="/admin/css/company.css" />
+            <StyleSheet styles={companyStyles} />
             <AlertSuccess time={2000} messages={messages} />
             <AlertError time={2000} messages={messages} />
             <div className="company-create-page">

@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import companyStyles from "./styles";
 import type { AdminViewProps, Company, FlashMessages } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -12,7 +14,7 @@ function CompanyEditPage({ title, user, role, prefixAdmin, currentUrl, messages,
     <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl}>
       {() => (
         <>
-          <link rel="stylesheet" href="/admin/css/company.css" />
+          <StyleSheet styles={companyStyles} />
           <AlertSuccess time={2000} messages={messages} />
           <AlertError time={2000} messages={messages} />
           <div className="company-edit">

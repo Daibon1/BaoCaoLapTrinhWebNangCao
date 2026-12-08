@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import companyStyles from "./styles";
 import type { AdminViewProps, Company } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 
@@ -10,7 +12,7 @@ function CompanyPage({ title, user, role, prefixAdmin, currentUrl, company }: Co
     <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl}>
       {() => (
         <>
-          <link rel="stylesheet" href="/admin/css/company.css" />
+          <StyleSheet styles={companyStyles} />
           <div className="my-company">
             {company ? (
               <>
