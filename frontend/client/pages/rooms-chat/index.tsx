@@ -1,8 +1,13 @@
-const ClientLayout = require("../../layouts/ClientLayout.jsx");
-const BoxHead = require("../../mixins/box-head.jsx");
-const { Fragment } = require("react");
+import type { ChatRoom, ClientViewProps } from "../../../view-types";
+import ClientLayout from "../../layouts/ClientLayout";
+import BoxHead from "../../mixins/box-head";
+import { Fragment } from "react";
 
-function RoomsChatPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, rooms }) {
+type RoomsChatPageProps = ClientViewProps & {
+  rooms: ChatRoom[];
+};
+
+function RoomsChatPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, rooms }: RoomsChatPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/rooms-chat.css" />)}>
       <div className="room-chat-page">
@@ -64,4 +69,4 @@ function RoomsChatPage({ pageTitle, user, keyword, layoutProductsCategory, miniS
   );
 }
 
-module.exports = RoomsChatPage;
+export default RoomsChatPage;

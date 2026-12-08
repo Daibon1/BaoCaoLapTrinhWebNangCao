@@ -10,7 +10,7 @@ module.exports.index = async (req, res) => {
         updatedAt: "desc"
     });
 
-    res.render("client/pages/rooms-chat/index.jsx", {
+    res.render("client/pages/rooms-chat/index.tsx", {
         pageTitle: "Danh sách phòng chat",
         rooms: rooms
     });
@@ -24,7 +24,7 @@ module.exports.create = async (req, res) => {
         friend.infoFriend = infoFriend;
     }
     // console.log(friendList);
-    res.render("client/pages/rooms-chat/create.jsx", {
+    res.render("client/pages/rooms-chat/create.tsx", {
         pageTitle: "Chat App",
         friendList: friendList
     });
