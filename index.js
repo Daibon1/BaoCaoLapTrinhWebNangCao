@@ -60,10 +60,11 @@ app.use(methodOverride('_method'));
 // Biến toàn cục
 app.locals.prefixAdmin = 'admin';
 app.locals.moment = moment;
-app.locals.renderReact = require('./frontend/render-react');
-//Dùng pug
+const renderReact = require('./frontend/render-react');
+app.locals.renderReact = renderReact;
+app.engine('jsx', renderReact.engine);
 app.set('view engine', 'pug');
-app.set('views', `${__dirname}/views`);
+app.set('views', [path.join(__dirname, 'frontend'), path.join(__dirname, 'views')]);
 //Dùng file tĩnh
 // console.log(__dirname);
 app.use(express.static(`${__dirname}/public`));

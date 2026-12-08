@@ -10,3 +10,14 @@ module.exports = (view, props, exportName) => {
     const Component = exportName ? components[exportName] : components;
     return renderToStaticMarkup(createElement(Component, props));
 };
+
+module.exports.engine = (filename, props, callback) => {
+    let markup;
+    try {
+        const Page = require(filename);
+        markup = renderToStaticMarkup(createElement(Page, props));
+    } catch (error) {
+        return callback(error);
+    }
+    callback(null, "<!DOCTYPE html>" + markup);
+};
