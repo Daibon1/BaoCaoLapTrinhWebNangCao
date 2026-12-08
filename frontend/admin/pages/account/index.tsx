@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import accountStyles from "./styles";
 import type { Account, AdminViewProps, FlashMessages, PaginationState, StatusFilter } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -26,7 +28,7 @@ function AccountPage({
   pagination,
 }: AccountPageProps) {
   return (
-    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/account.css" />)}>
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={<StyleSheet styles={accountStyles} />}>
       {() => (
         (role.permissions.includes("accounts-view")) ? (
           <>

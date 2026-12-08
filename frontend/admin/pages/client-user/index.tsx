@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import accountStyles from "../account/styles";
 import type { AdminViewProps, FlashMessages, PaginationState, StatusFilter, User } from "../../../view-types";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AlertSuccess, AlertError } from "../../../client/mixins/alert";
@@ -15,7 +17,7 @@ type ClientUserPageProps = AdminViewProps & {
 
 function ClientUserPage({ title, user, role, prefixAdmin, currentUrl, messages, filterStatus, keyword, users, pagination }: ClientUserPageProps) {
   return (
-    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={(<link rel="stylesheet" href="/admin/css/account.css" />)}>
+    <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl} styles={<StyleSheet styles={accountStyles} />}>
       {() => {
         const canViewClientUsers = role.permissions.includes("client-users-view");
         const canEditClientUsers = role.permissions.includes("client-users-edit");
