@@ -1,7 +1,7 @@
 import { defineStyles } from "./StyleSheet";
 
 const jobDisplayStyles = defineStyles([
-  [".salary-value", { color: "#000" }],
+  [".salary-value", { color: "#b42343" }],
   ["a.detail-action", {
     display: "inline-flex",
     alignItems: "center",
