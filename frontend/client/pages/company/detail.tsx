@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import companyStyles from "./styles";
 import type { ClientViewProps, Company, Job } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import { Fragment } from "react";
@@ -9,7 +11,7 @@ type CompanyDetailPageProps = ClientViewProps & {
 
 function CompanyDetailPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, company, jobs }: CompanyDetailPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/company.css" />)}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={companyStyles} />}>
       <div className="company-detail">
         <section className="company-detail__hero">
           <div className="company-detail__logo">
