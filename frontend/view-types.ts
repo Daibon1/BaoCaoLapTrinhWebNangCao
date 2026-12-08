@@ -1,3 +1,8 @@
+import type { Types } from "mongoose";
+
+
+type ObjectId = string | Types.ObjectId;
+
 export interface Role {
   id: string;
   title: string;
@@ -8,7 +13,7 @@ export interface Role {
 }
 
 export interface Company {
-  _id: string;
+  _id: ObjectId;
   id: string;
   slug: string;
   name: string;
@@ -21,19 +26,28 @@ export interface Company {
   website?: string;
 }
 
-export interface User {
+interface Person {
   id: string;
   fullName: string;
   email: string;
   phone?: string;
   avatar?: string;
   status: string;
+  createdAt?: Date;
+}
+
+export interface User extends Person {
   statusOnline?: string;
   cvFile?: string;
-  acceptFriends: unknown[];
+  acceptFriends: string[];
+}
+
+export interface FriendUser extends User {
   inforFriend: { room_chat_id: string };
+}
+
+export interface Account extends Person {
   company_id?: Company | null;
-  createdAt?: Date;
   role_id?: string;
   role?: Role | null;
 }
@@ -53,7 +67,7 @@ export interface Category {
 }
 
 export interface Job {
-  _id: string;
+  _id: ObjectId;
   id: string;
   slug: string;
   title: string;
@@ -80,7 +94,7 @@ export interface Job {
 }
 
 export interface Application {
-  _id: string;
+  _id: ObjectId;
   jobId?: Job | null;
   userId?: User | null;
   status: string;
@@ -122,7 +136,7 @@ export interface ClientViewProps {
 
 export interface AdminViewProps {
   title?: string;
-  user: User;
+  user: Account;
   role: Role;
   prefixAdmin: string;
   currentUrl?: string;
