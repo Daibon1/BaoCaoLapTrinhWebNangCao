@@ -209,6 +209,7 @@ const homeStyles = defineStyles([
   }],
   [".career-job__save:hover i, .career-job__save:focus-visible i, .career-job__save[aria-pressed='true'] i", {
     color: "#bf4154",
+    fontWeight: "900",
   }],
   [".career-job h3", {
     margin: "14px 0 8px",

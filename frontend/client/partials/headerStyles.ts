@@ -62,6 +62,11 @@ const headerStyles = defineStyles([
     whiteSpace: "nowrap",
   }],
   [".site-header__saved, .site-menu summary", { border: "1px solid #dbe3f0" }],
+  [".site-header .site-header__saved:is(:hover, :focus-visible)", {
+    backgroundColor: "#CFEDFF",
+    borderColor: "#66a4d2",
+    color: "#163654",
+  }],
   [".site-header__saved:is(:hover, :focus-visible) .fa-bookmark", { color: "#bf4154", fontWeight: "900" }],
   [".site-menu summary:hover, .site-menu[open] summary", { background: "#edf1ff", color: "#2348d4" }],
   [".site-header__count", {
