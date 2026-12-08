@@ -1,4 +1,10 @@
-function AuthLayout({ children, title }) {
+import type { ReactNode } from "react";
+type AuthLayoutProps = {
+  children: ReactNode;
+  title?: string;
+};
+
+function AuthLayout({ children, title }: AuthLayoutProps) {
   return (
     <html lang="vi">
       <head>
@@ -29,4 +35,4 @@ function AuthLayout({ children, title }) {
   );
 }
 
-module.exports = AuthLayout;
+export default AuthLayout;

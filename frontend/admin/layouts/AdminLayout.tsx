@@ -1,7 +1,14 @@
-const Header = require("../partials/header.jsx");
-const Sidebar = require("../partials/sidebar.jsx");
+import type { AdminViewProps } from "../../view-types";
+import type { ReactNode } from "react";
+import Header from "../partials/header";
+import Sidebar from "../partials/sidebar";
 
-function AdminLayout({ children, title, styles, user, role, prefixAdmin, currentUrl }) {
+type AdminLayoutProps = AdminViewProps & {
+  children: () => ReactNode;
+  styles?: ReactNode;
+};
+
+function AdminLayout({ children, title, styles, user, role, prefixAdmin, currentUrl }: AdminLayoutProps) {
   const canAccessAdmin = role?.permissions?.length > 0;
 
   return (
@@ -41,4 +48,4 @@ function AdminLayout({ children, title, styles, user, role, prefixAdmin, current
   );
 }
 
-module.exports = AdminLayout;
+export default AdminLayout;
