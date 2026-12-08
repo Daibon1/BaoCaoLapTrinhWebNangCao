@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import userStyles from "../users/styles";
 import type { ChatMessage, ClientViewProps, User } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import ListBtnUsers from "../../partials/list-btn-users";
@@ -11,7 +13,7 @@ type ChatsPageProps = ClientViewProps & {
 function ChatsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, chats }: ChatsPageProps) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<>
-      <link rel="stylesheet" href="/css/users.css" />
+      <StyleSheet styles={userStyles} />
       <link rel="stylesheet" href="/css/chat.css" />
     </>)} scripts={(<>
       <script type="module" src="/js/chat.js" />

@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import userStyles from "./styles";
 import type { ClientViewProps, User } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import ListBtnUsers from "../../partials/list-btn-users";
@@ -11,7 +13,7 @@ type UsersNotFriendPageProps = ClientViewProps & {
 
 function UsersNotFriendPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, users }: UsersNotFriendPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/users.css" />)} scripts={(<script src="/js/users.js" />)}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={userStyles} />} scripts={(<script src="/js/users.js" />)}>
       <div className="container my-3 users-page">
         <ListBtnUsers user={user} />
         <div className="row">
