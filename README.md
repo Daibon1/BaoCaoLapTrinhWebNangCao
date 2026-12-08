@@ -1,6 +1,6 @@
 # 💼 Website Tìm Kiếm Việc Làm
 
-Dự án môn học xây dựng website tìm kiếm việc làm fullstack với **Node.js, Express, MongoDB và Pug**. Hệ thống cung cấp các chức năng cho **Ứng viên** (tìm việc, lưu việc, nộp CV, quản lý hồ sơ, theo dõi ứng tuyển), **Nhà tuyển dụng** (đăng ký tài khoản, tạo hồ sơ công ty, đăng tin, duyệt hồ sơ ứng tuyển) và **Quản trị viên** (quản lý tài khoản, phân quyền, danh mục, công việc, người dùng và thống kê).
+Dự án môn học xây dựng website tìm kiếm việc làm fullstack với **Node.js, Express, MongoDB, React và TypeScript**. Hệ thống cung cấp các chức năng cho **Ứng viên** (tìm việc, lưu việc, nộp CV, quản lý hồ sơ, theo dõi ứng tuyển), **Nhà tuyển dụng** (đăng ký tài khoản, tạo hồ sơ công ty, đăng tin, duyệt hồ sơ ứng tuyển) và **Quản trị viên** (quản lý tài khoản, phân quyền, danh mục, công việc, người dùng và thống kê).
 
 ---
 
@@ -47,12 +47,12 @@ Trang chủ, tìm kiếm việc làm, xem chi tiết tin tuyển dụng, lưu vi
 | Thành phần     | Công nghệ                                       | Lý do lựa chọn                                                                                           |
 | -------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Backend        | Node.js, Express 5                              | Xây dựng web server theo mô hình route/controller rõ ràng, dễ mở rộng chức năng client, admin và API.    |
-| View engine    | Pug                                             | Render giao diện server-side gọn, tái sử dụng layout, partial và mixin cho client/admin.                 |
+| Render         | React DOM Server                                | Express truyền dữ liệu từ controller vào các trang React và trả HTML từ máy chủ.                        |
 | Database       | MongoDB, Mongoose                               | Lưu dữ liệu linh hoạt cho job, user, company, application; hỗ trợ schema, populate, timestamps và index. |
 | Authentication | Cookie token, express-session, Passport         | Phù hợp với luồng web server-rendered; hỗ trợ đăng nhập thường, Google OAuth và Facebook OAuth.          |
 | Upload         | Multer memory, Cloudinary, streamifier          | Upload avatar, logo, thumbnail và CV PDF trực tiếp lên Cloudinary, không phụ thuộc lưu file local.       |
 | Email          | Brevo Transactional Email API                   | Gửi OTP quên mật khẩu và email thông báo trạng thái hồ sơ ứng tuyển qua HTTP API, phù hợp khi deploy.    |
-| Frontend       | HTML/Pug, CSS, JavaScript, FontAwesome          | Xây dựng giao diện client/admin, form động và icon.                                                       |
+| Frontend       | React, TypeScript, CSS, JavaScript, FontAwesome | Trang TSX trong `frontend/` kết hợp với tài nguyên tĩnh trong `public/`.                                  |
 | Editor         | TinyMCE                                         | Soạn thảo nội dung mô tả công việc với trình soạn thảo rich text.                                        |
 | Test           | Jest, Supertest, mongodb-memory-server          | Kiểm thử validator, helper, model và integration mà không cần database thật.                             |
 | Deploy         | Railway, Render                                | Deploy chính trên Railway; Render là website phụ/dự phòng.                                               |
@@ -292,7 +292,10 @@ webnc2/
 │   ├── createTree.js                   # Tạo cây danh mục
 │   └── checkNumber.js                  # Kiểm tra số
 │
-├── views/                              # Giao diện Pug
+├── frontend/                           # Giao diện React và TypeScript
+│   ├── render-react.js                 # Tích hợp render React với Express
+│   ├── view-types.ts                   # Kiểu dữ liệu truyền vào các trang
+│   ├── tsconfig.json                   # Cấu hình kiểm tra kiểu
 │   ├── client/
 │   │   ├── layouts/
 │   │   ├── partials/
@@ -540,6 +543,7 @@ npm start
 ### Lệnh kiểm thử
 
 ```bash
+npm run typecheck
 npm test
 npm run test:watch
 npm run test:coverage

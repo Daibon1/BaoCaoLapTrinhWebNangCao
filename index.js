@@ -9,7 +9,6 @@ require('dotenv').config();
 const cookieParser = require('cookie-parser');
 const session = require('express-session');
 const flash = require('express-flash');
-const moment = require('moment');
 const {Server} = require('socket.io');
 const http = require('http');
 const passport = require("passport");
@@ -59,13 +58,9 @@ const methodOverride = require('method-override');
 app.use(methodOverride('_method'));
 // Biến toàn cục
 app.locals.prefixAdmin = 'admin';
-app.locals.moment = moment;
-const renderReact = require('./frontend/render-react');
-app.locals.renderReact = renderReact;
-app.engine('jsx', renderReact.engine);
-app.engine('tsx', renderReact.engine);
-app.set('view engine', 'pug');
-app.set('views', [path.join(__dirname, 'frontend'), path.join(__dirname, 'views')]);
+app.engine('tsx', require('./frontend/render-react'));
+app.set('view engine', 'tsx');
+app.set('views', path.join(__dirname, 'frontend'));
 //Dùng file tĩnh
 // console.log(__dirname);
 app.use(express.static(`${__dirname}/public`));
