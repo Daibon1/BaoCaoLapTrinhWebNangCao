@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import profileStyles from "./styles";
 import type { ClientViewProps, FlashMessages, User } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import { AlertSuccess, AlertError } from "../../mixins/alert";
@@ -13,7 +15,7 @@ function UserInfoPage({ pageTitle, user, keyword, layoutProductsCategory, miniSa
       <>
         <AlertSuccess time={2000} messages={messages} />
         <AlertError time={2000} messages={messages} />
-        <link rel="stylesheet" href="/css/user-info.css" />
+        <StyleSheet styles={profileStyles} />
         <div className="profile-container">
           <div className="profile-card">
             <div className="profile-header">

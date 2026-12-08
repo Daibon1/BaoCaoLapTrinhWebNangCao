@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import profileStyles from "./styles";
 import type { ClientViewProps, User } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 
@@ -9,7 +11,7 @@ function UserEditPage({ pageTitle, user, keyword, layoutProductsCategory, miniSa
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs}>
       <>
-        <link rel="stylesheet" href="/css/user-info.css" />
+        <StyleSheet styles={profileStyles} />
         <div className="profile-edit-page">
           <h1 className="page-title">Chỉnh sửa hồ sơ cá nhân</h1>
           <form method="POST" action={`/user/info/edit?_method=PATCH`} encType="multipart/form-data">

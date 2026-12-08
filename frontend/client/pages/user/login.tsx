@@ -1,3 +1,5 @@
+import StyleSheet from "../../../styles/StyleSheet";
+import authStyles from "./authStyles";
 import type { ClientViewProps, FlashMessages } from "../../../view-types";
 import ClientLayout from "../../layouts/ClientLayout";
 import { AlertSuccess, AlertError } from "../../mixins/alert";
@@ -8,7 +10,7 @@ type UserLoginPageProps = ClientViewProps & {
 
 function UserLoginPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, messages }: UserLoginPageProps) {
   return (
-    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<link rel="stylesheet" href="/css/client-auth.css" />)}>
+    <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<StyleSheet styles={authStyles} />}>
       <>
         <AlertSuccess time={2000} messages={messages} />
         <AlertError time={2000} messages={messages} />
