@@ -21,7 +21,7 @@ function FilterStatus({ filterStatus, currentUrl }: FilterStatusProps) {
             key={item.status}
             className={item.class ? `btn ${item.class}` : "btn"}
             href={url.pathname + url.search}
-            button-{...{ status: item.status }}
+            button-status={item.status}
           >
             {item.name}
           </a>
