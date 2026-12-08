@@ -14,7 +14,7 @@ module.exports.index = async (req, res) => {
         chat.userInfo = userInfo;
     }
     // console.log(chats);
-    res.render("client/pages/chats/index", {
+    res.render("client/pages/chats/index.jsx", {
         pageTitle: "Chat App",
         chats: chats
     });
