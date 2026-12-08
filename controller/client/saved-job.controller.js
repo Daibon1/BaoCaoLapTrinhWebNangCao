@@ -56,7 +56,7 @@ module.exports.index = async (req, res) => {
         deleted: false
     }).populate("company_id");
 
-    res.render("client/pages/saved-jobs/index", {
+    res.render("client/pages/saved-jobs/index.jsx", {
         pageTitle: "Việc làm đã lưu",
         savedJobs: jobs
     });
