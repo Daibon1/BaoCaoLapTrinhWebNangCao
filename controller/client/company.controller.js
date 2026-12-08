@@ -25,7 +25,7 @@ module.exports.index = async (req, res) => {
         createdAt: "desc"
     });
 
-    res.render("client/pages/company/index", {
+    res.render("client/pages/company/index.jsx", {
         pageTitle: "Công ty",
         companies: companies,
         keyword: keyword
@@ -52,7 +52,7 @@ module.exports.detail = async (req, res) => {
         position: "desc"
     }).limit(4);
 
-    res.render("client/pages/company/detail", {
+    res.render("client/pages/company/detail.jsx", {
         pageTitle: company.name,
         company: company,
         jobs: jobs
