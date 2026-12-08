@@ -161,8 +161,8 @@ const homeStyles = defineStyles([
   }],
   ["@media (hover: hover) and (pointer: fine)", [
     [".career-job:hover", {
-      borderColor: "#8095c2",
-      boxShadow: "inset 0 0 0 1px #8095c2, 0 12px 26px rgba(20, 34, 62, .12)",
+      borderColor: "#a1d9ae",
+      boxShadow: "inset 0 0 0 1px #a1d9ae, 0 12px 26px rgba(20, 34, 62, .12)",
     }],
   ]],
   ["@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", [
@@ -204,12 +204,11 @@ const homeStyles = defineStyles([
     height: "40px",
     border: "0",
     borderRadius: "10px",
-    background: "#fff1f3",
-    color: "#b44b5e",
+    background: "transparent",
+    color: "var(--career-muted)",
   }],
-  [".career-job__save:hover, .career-job__save:focus-visible, .career-job__save[aria-pressed='true']", {
-    background: "#fbe1e7",
-    color: "#a1384d",
+  [".career-job__save:hover i, .career-job__save:focus-visible i, .career-job__save[aria-pressed='true'] i", {
+    color: "#bf4154",
   }],
   [".career-job h3", {
     margin: "14px 0 8px",
@@ -235,7 +234,7 @@ const homeStyles = defineStyles([
     borderTop: "1px solid #e8edf7",
     paddingTop: "12px",
   }],
-  [".career-job__salary", { color: "#14624c", fontWeight: "700" }],
+  [".career-job__salary", { color: "#1476b5", fontWeight: "700" }],
   [".career-empty", {
     margin: "0",
     padding: "20px",
