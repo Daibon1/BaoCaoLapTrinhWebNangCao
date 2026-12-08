@@ -1,3 +1,4 @@
+import chatStyles from "./styles";
 import StyleSheet from "../../../styles/StyleSheet";
 import userStyles from "../users/styles";
 import type { ChatMessage, ClientViewProps, User } from "../../../view-types";
@@ -14,7 +15,7 @@ function ChatsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSaved
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={(<>
       <StyleSheet styles={userStyles} />
-      <link rel="stylesheet" href="/css/chat.css" />
+      <StyleSheet styles={chatStyles} />
     </>)} scripts={(<>
       <script type="module" src="/js/chat.js" />
       <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js" />
