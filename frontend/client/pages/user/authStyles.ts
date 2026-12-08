@@ -285,6 +285,12 @@ const authStyles = defineStyles([
     textDecoration: "none",
   }],
 
+  [".client-auth__socials img", {
+    display: "block",
+    flex: "0 0 20px",
+    objectFit: "contain",
+  }],
+
   [".client-auth__register", {
     margin: "18px 0 0",
     color: "#64748b",

@@ -57,15 +57,15 @@ function UserLoginPage({ pageTitle, user, keyword, layoutProductsCategory, miniS
               </div>
               <div className="client-auth__socials">
                 <a href="/user/google">
-                  <i className="fa-brands fa-google" />
+                  <img src="/images/auth/google.svg" alt="" width="20" height="20" />
                   <span>Google</span>
                 </a>
                 <a href="/user/facebook">
-                  <i className="fa-brands fa-facebook-f" />
+                  <img src="/images/auth/facebook.svg" alt="" width="20" height="20" />
                   <span>Facebook</span>
                 </a>
                 <a href="/user/github">
-                  <i className="fa-brands fa-github" />
+                  <img src="/images/auth/github.svg" alt="" width="20" height="20" />
                   <span>GitHub</span>
                 </a>
               </div>
