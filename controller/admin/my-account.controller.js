@@ -6,7 +6,7 @@ module.exports.index = async (req, res) => {
         _id: res.locals.user._id
     })
     const role = res.locals.role;
-    res.render("admin/pages/my-account/index", {
+    res.render("admin/pages/my-account/index.tsx", {
         title: "Trang tài khoản của tôi",
         account: account,
         currentUrl: req.originalUrl,
@@ -15,7 +15,7 @@ module.exports.index = async (req, res) => {
 }
 // [GET] /admin/my-account/edit
 module.exports.edit = async (req, res) => {
-    res.render("admin/pages/my-account/edit", {
+    res.render("admin/pages/my-account/edit.tsx", {
         title: "Chỉnh sửa thông tin cá nhân",
         user: res.locals.user
     })
