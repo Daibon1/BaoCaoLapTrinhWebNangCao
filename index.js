@@ -63,6 +63,7 @@ app.locals.moment = moment;
 const renderReact = require('./frontend/render-react');
 app.locals.renderReact = renderReact;
 app.engine('jsx', renderReact.engine);
+app.engine('tsx', renderReact.engine);
 app.set('view engine', 'pug');
 app.set('views', [path.join(__dirname, 'frontend'), path.join(__dirname, 'views')]);
 //Dùng file tĩnh
