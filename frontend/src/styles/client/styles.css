@@ -288,6 +288,10 @@ body {
 
 .about-band {
   grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.about-band,
+.about-cta {
   border: 1px solid #e2e8f0;
   background: #fff;
   box-shadow: 0 12px 32px rgba(15, 23, 42, .06);
@@ -304,14 +308,6 @@ body {
 .about-step span {
   @apply tw:inline-flex tw:items-center tw:justify-center tw:w-10 tw:h-10 tw:rounded-[8px] tw:text-[#047857] tw:font-bold;
   background: #ecfdf5;
-}
-
-.about-cta {
-  background: #0f172a;
-}
-
-.about-cta h2 {
-  @apply tw:text-white;
 }
 
 .client-footer {
