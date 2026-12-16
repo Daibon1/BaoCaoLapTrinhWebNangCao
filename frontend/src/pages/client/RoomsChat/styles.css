@@ -1,0 +1,294 @@
+@reference "../../../styles/index.css";
+
+.room-chat-page {
+  width: min(1180px, calc(100% - 36px));
+  padding: 28px 0 44px;
+}
+
+.rooms-chat-title .box-head {
+  @apply tw:justify-start;
+}
+
+.rooms-chat-title .box-title {
+  @apply tw:text-ink tw:text-[28px] tw:leading-[1.25];
+}
+
+.rooms-chat-title p {
+  @apply tw:max-w-155 tw:text-muted tw:text-[14px] tw:leading-[1.7];
+  margin: 8px 0 0;
+}
+
+.rooms-create-btn {
+  border: 0;
+  background: #0d6efd;
+  box-shadow: 0 12px 24px rgba(13, 110, 253, .22);
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.rooms-create-btn:hover {
+  @apply tw:text-white;
+  background: #0b5ed7;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px rgba(13, 110, 253, .28);
+}
+
+.rooms-chat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.room-chat-page .box-room {
+  @apply tw:flex tw:items-center tw:gap-3.5 tw:min-h-28 tw:p-4 tw:rounded-[8px] tw:no-underline;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: inherit;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.room-chat-page .box-room:hover {
+  border-color: #bfdbfe;
+  color: inherit;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, .1);
+}
+
+.room-chat-page .box-room .inner-avatar {
+  @apply tw:w-14.5 tw:h-14.5 tw:overflow-hidden tw:bg-[#eef2f7];
+  flex: 0 0 58px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #e2e8f0;
+}
+
+.room-chat-page .box-room .inner-avatar img {
+  @apply tw:w-full tw:h-full tw:object-cover;
+}
+
+.room-chat-page .box-room .inner-info {
+  @apply tw:flex-1 tw:min-w-0;
+}
+
+.room-chat-page .box-room .inner-info .inner-name {
+  @apply tw:mb-1.5 tw:overflow-hidden tw:text-ink tw:text-[16px] tw:font-bold tw:leading-[1.35] tw:text-ellipsis tw:whitespace-nowrap;
+}
+
+.room-chat-page .box-room .inner-meta,
+.room-chat-page .box-room .inner-status {
+  @apply tw:flex tw:items-center tw:gap-[7px] tw:text-muted tw:text-[13px] tw:leading-[1.45];
+}
+
+.room-chat-page .box-room .inner-meta {
+  @apply tw:mb-[5px];
+}
+
+.room-chat-page .box-room .inner-meta i {
+  @apply tw:text-brand tw:text-[12px];
+}
+
+.status-dot {
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, .14);
+}
+
+.room-chat-page .box-room .inner-action {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:w-10 tw:h-10 tw:rounded-[8px] tw:text-brand;
+  flex: 0 0 40px;
+  background: #e9f2ff;
+}
+
+.rooms-empty {
+  border: 1px dashed #cbd5e1;
+  background: #fff;
+}
+
+.rooms-empty-icon {
+  border-radius: 50%;
+  background: #e9f2ff;
+}
+
+.rooms-empty h2 {
+  @apply tw:text-ink tw:text-[24px] tw:font-bold tw:leading-[1.35];
+  margin: 18px 0 0;
+}
+
+.rooms-empty p {
+  @apply tw:max-w-105 tw:text-muted tw:text-[14px] tw:leading-[1.7];
+  margin: 8px 0 20px;
+}
+
+.room-chat-create {
+  margin: 0 auto 40px;
+}
+
+.room-chat-create .create-header {
+  @apply tw:flex tw:items-center tw:justify-between tw:gap-4 tw:mb-5.5;
+}
+
+.room-chat-create .create-header .btn {
+  @apply tw:inline-flex tw:items-center tw:gap-2 tw:whitespace-nowrap;
+}
+
+.create-room-form {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.create-room-form .form-group {
+  @apply tw:mb-6;
+}
+
+.create-room-form .form-label {
+  @apply tw:text-[#111827] tw:text-[15px] tw:font-semibold tw:mb-2.5;
+}
+
+.create-room-form .form-control {
+  @apply tw:rounded-[8px] tw:text-[#111827] tw:text-[15px] tw:min-h-11.5 tw:py-2.5 tw:px-3.5;
+  border: 1px solid #d1d5db;
+}
+
+.create-room-form .form-control:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.14);
+}
+
+.friends-heading .form-label {
+  @apply tw:mb-0;
+}
+
+.friends-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.friend-option input {
+  @apply tw:absolute tw:pointer-events-none;
+  opacity: 0;
+}
+
+.friend-card {
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.friend-option:hover .friend-card {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.friend-option input:focus-visible + .friend-card {
+  outline: 3px solid rgba(34, 197, 94, 0.24);
+  outline-offset: 2px;
+}
+
+.friend-option input:checked + .friend-card {
+  border-color: #22c55e;
+  background: #ecfdf5;
+  box-shadow: inset 0 0 0 1px #22c55e;
+}
+
+.friend-avatar {
+  flex: 0 0 48px;
+  border-radius: 50%;
+  background: #e5e7eb;
+}
+
+.friend-avatar img {
+  @apply tw:w-full tw:h-full tw:object-cover;
+}
+
+.friend-check {
+  flex: 0 0 24px;
+  border: 1px solid #d1d5db;
+  border-radius: 50%;
+  color: transparent;
+  background: #fff;
+}
+
+.friend-option input:checked + .friend-card .friend-check {
+  @apply tw:text-white;
+  border-color: #16a34a;
+  background: #16a34a;
+}
+
+.form-actions {
+  @apply tw:flex tw:items-center tw:justify-end tw:gap-2.5 tw:pt-1;
+}
+
+.form-actions .btn {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-10 tw:min-w-27 tw:font-semibold;
+}
+
+@media (max-width:1199.98px) {
+  .room-chat-page {
+    width: min(100% - 28px, 940px);
+  }
+
+  .rooms-chat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .room-chat-page {
+    @apply tw:pt-5;
+    width: min(100% - 20px, 560px);
+  }
+
+  .rooms-chat-header {
+    @apply tw:items-stretch tw:flex-col;
+  }
+
+  .rooms-chat-title .box-title {
+    @apply tw:text-[24px];
+  }
+
+  .rooms-create-btn {
+    @apply tw:w-full;
+  }
+
+  .rooms-chat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .room-chat-create .create-header {
+    @apply tw:items-start tw:flex-col;
+  }
+
+  .create-room-form {
+    @apply tw:p-4.5;
+  }
+
+  .friends-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .room-chat-create {
+    @apply tw:mb-7;
+  }
+
+  .room-chat-page .box-room {
+    @apply tw:items-start tw:min-h-26 tw:p-3.5;
+  }
+
+  .room-chat-page .box-room .inner-avatar {
+    @apply tw:w-13 tw:h-13;
+    flex-basis: 52px;
+  }
+
+  .room-chat-page .box-room .inner-action {
+    @apply tw:w-9 tw:h-9;
+    flex-basis: 36px;
+  }
+
+  .friends-heading,
+    .form-actions {
+    @apply tw:items-stretch tw:flex-col;
+  }
+
+  .form-actions .btn {
+    @apply tw:w-full;
+  }
+}

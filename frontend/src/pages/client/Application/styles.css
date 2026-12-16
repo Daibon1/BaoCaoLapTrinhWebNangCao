@@ -1,0 +1,297 @@
+@reference "../../../styles/index.css";
+
+.apply-page {
+  background: #f5f7fb;
+}
+
+.apply-page .apply-container {
+  @apply tw:max-w-225 tw:m-auto;
+}
+
+.apply-page .apply-job-card {
+  @apply tw:flex tw:gap-5 tw:p-[25px] tw:rounded-[12px] tw:mb-7.5;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+.apply-page .job-logo {
+  @apply tw:w-22.5 tw:h-22.5 tw:object-cover tw:rounded-[10px];
+}
+
+.apply-page .job-title {
+  @apply tw:m-0 tw:text-[22px] tw:font-semibold;
+}
+
+.apply-page .job-company {
+  @apply tw:text-[#666] tw:mt-[5px];
+}
+
+.apply-page .job-meta {
+  @apply tw:text-[#444];
+}
+
+.apply-page .job-meta span {
+  @apply tw:mr-[15px];
+}
+
+.apply-page .apply-form {
+  @apply tw:p-7.5 tw:rounded-[12px];
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+.apply-page .form-group {
+  @apply tw:mb-5;
+}
+
+.apply-page label {
+  @apply tw:block tw:mb-2 tw:font-medium;
+}
+
+.apply-page input[type="file"],
+.apply-page textarea {
+  @apply tw:w-full tw:p-2.5 tw:rounded-[8px] tw:text-[15px];
+  border: 1px solid #ddd;
+}
+
+.apply-page textarea {
+  resize: vertical;
+}
+
+.apply-page .apply-btn {
+  @apply tw:text-white tw:py-3 tw:px-[25px] tw:rounded-[8px] tw:text-[16px] tw:cursor-pointer;
+  background: #2563eb;
+  border: none;
+  transition: .3s;
+}
+
+.apply-page .apply-btn:hover {
+  background: #1e4fd6;
+}
+
+.applied {
+  @apply tw:max-w-295 tw:my-0 tw:mx-auto;
+  padding: 22px 18px 46px;
+}
+
+.applied__hero {
+  @apply tw:grid tw:gap-6 tw:items-center tw:p-8 tw:rounded-[8px];
+  grid-template-columns: minmax(0, 1fr) 180px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
+    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 40%),
+    #fff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+}
+
+.applied__eyebrow {
+  @apply tw:inline-flex tw:items-center tw:min-h-7 tw:py-[5px] tw:px-2.5 tw:rounded-[8px] tw:text-[#047857] tw:text-[12px] tw:font-semibold;
+  background: #ecfdf5;
+}
+
+.applied__hero h1 {
+  @apply tw:text-ink tw:text-[32px] tw:leading-[1.25] tw:font-bold;
+  margin: 12px 0 0;
+}
+
+.applied__hero p {
+  @apply tw:max-w-155 tw:text-muted tw:text-[15px] tw:leading-[1.7];
+  margin: 10px 0 0;
+}
+
+.applied__summary {
+  @apply tw:flex tw:min-h-30 tw:flex-col tw:items-center tw:justify-center tw:rounded-[8px];
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.applied__summary strong {
+  @apply tw:text-ink tw:text-[34px] tw:leading-[1] tw:font-bold;
+}
+
+.applied__summary span {
+  @apply tw:mt-2 tw:text-muted tw:text-[13px] tw:font-semibold;
+}
+
+.applied__section {
+  @apply tw:mt-7;
+}
+
+.applied__head {
+  @apply tw:flex tw:items-end tw:justify-between tw:gap-4 tw:mb-4;
+}
+
+.applied__count {
+  @apply tw:text-[#047857] tw:text-[13px] tw:font-semibold;
+}
+
+.applied__head h2 {
+  @apply tw:text-ink tw:text-[23px] tw:leading-[1.35] tw:font-bold;
+  margin: 6px 0 0;
+}
+
+.applied__browse,
+.applied__view,
+.applied__empty a {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[7px] tw:min-h-10 tw:py-0 tw:px-3.5 tw:rounded-[8px] tw:text-white tw:text-[14px] tw:font-semibold tw:no-underline;
+  background: #0d6efd;
+}
+
+.applied__remove {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[7px] tw:min-h-9.5 tw:py-0 tw:px-[13px] tw:rounded-[8px] tw:text-[#b91c1c] tw:text-[14px] tw:font-semibold tw:no-underline;
+  border: 1px solid #fecaca;
+  background: #fff;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.applied__remove:hover {
+  @apply tw:text-[#991b1b];
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.applied__list {
+  @apply tw:grid tw:gap-3.5;
+}
+
+.applied__job {
+  @apply tw:grid tw:gap-4 tw:items-center tw:p-4.5 tw:rounded-[8px];
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.applied__job:hover {
+  transform: translateY(-2px);
+  border-color: #b9d6ff;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, .1);
+}
+
+.applied__logo {
+  @apply tw:w-18 tw:h-18 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px];
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.applied__logo img {
+  @apply tw:w-13.5 tw:h-13.5 tw:object-contain;
+}
+
+.applied__info {
+  @apply tw:min-w-0;
+}
+
+.applied__jobTitle {
+  @apply tw:m-0 tw:text-ink tw:text-[17px] tw:leading-[1.35] tw:font-bold tw:no-underline;
+}
+
+.applied__jobTitle:hover {
+  @apply tw:text-brand;
+}
+
+.applied__company {
+  @apply tw:flex tw:items-center tw:gap-[7px] tw:text-muted tw:text-[14px];
+  margin: 8px 0 0;
+}
+
+.applied__company i,
+.applied__meta i {
+  @apply tw:text-brand;
+}
+
+.applied__meta {
+  @apply tw:flex tw:flex-wrap tw:gap-2.5 tw:mt-3 tw:text-muted;
+}
+
+.applied__meta span {
+  @apply tw:inline-flex tw:items-center tw:gap-1.5 tw:text-[13px];
+}
+
+.applied__right {
+  @apply tw:flex tw:flex-col tw:items-end tw:gap-2.5;
+}
+
+.applied__status {
+  @apply tw:inline-flex tw:items-center tw:min-h-7.5 tw:py-0 tw:px-2.5 tw:rounded-[8px] tw:text-[13px] tw:font-semibold;
+}
+
+.applied__status--pending {
+  @apply tw:text-[#c2410c];
+  background: #fff7ed;
+}
+
+.applied__status--reviewing {
+  @apply tw:text-[#0369a1];
+  background: #e0f2fe;
+}
+
+.applied__status--interview {
+  @apply tw:text-[#4f46e5];
+  background: #eef2ff;
+}
+
+.applied__status--accepted {
+  @apply tw:text-[#047857];
+  background: #ecfdf5;
+}
+
+.applied__status--rejected {
+  @apply tw:text-[#b91c1c];
+  background: #fef2f2;
+}
+
+.applied__empty {
+  @apply tw:flex tw:min-h-70 tw:flex-col tw:items-center tw:justify-center tw:py-8.5 tw:px-4.5 tw:rounded-[8px] tw:text-center;
+  border: 1px dashed #cbd5e1;
+  background: #fff;
+}
+
+.applied__empty > i {
+  @apply tw:w-12 tw:h-12 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand tw:text-[18px];
+  background: #e9f2ff;
+}
+
+.applied__empty h2 {
+  @apply tw:text-ink tw:text-[22px] tw:font-bold;
+  margin: 14px 0 0;
+}
+
+.applied__empty p {
+  @apply tw:max-w-107.5 tw:text-muted tw:text-[14px] tw:leading-[1.65];
+  margin: 8px 0 18px;
+}
+
+@media (max-width: 860px) {
+  .applied__hero,
+  .applied__job {
+    grid-template-columns: 1fr;
+  }
+
+  .applied__summary {
+    @apply tw:items-start tw:p-4.5;
+  }
+
+  .applied__right {
+    @apply tw:items-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .applied {
+    padding: 16px 10px 34px;
+  }
+
+  .applied__hero {
+    @apply tw:p-4.5;
+  }
+
+  .applied__hero h1 {
+    @apply tw:text-[27px];
+  }
+
+  .applied__head {
+    @apply tw:items-stretch tw:flex-col;
+  }
+}

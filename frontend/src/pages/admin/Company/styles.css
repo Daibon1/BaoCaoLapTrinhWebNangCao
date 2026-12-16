@@ -1,0 +1,160 @@
+@reference "../../../styles/index.css";
+
+.company-create-page {
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.company-create-page .company-container {
+  @apply tw:max-w-225 tw:m-auto tw:p-10 tw:rounded-[16px];
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,.06);
+}
+
+.company-create-page .company-header {
+  @apply tw:mb-7.5;
+}
+
+.company-create-page h2 {
+  @apply tw:text-[26px] tw:mb-1.5;
+}
+
+.company-create-page p {
+  @apply tw:text-[#777];
+}
+
+.company-create-page .form-grid {
+  @apply tw:grid tw:gap-5;
+  grid-template-columns: 1fr 1fr;
+}
+
+.company-create-page .form-group {
+  @apply tw:flex tw:flex-col;
+}
+
+.company-create-page .form-group.full {
+  grid-column: 1 / -1;
+}
+
+.company-create-page label {
+  @apply tw:font-semibold tw:mb-1.5;
+}
+
+.company-create-page input,
+.company-create-page select,
+.company-create-page textarea {
+  @apply tw:p-3 tw:rounded-[10px] tw:text-[15px];
+  border: 1px solid #ddd;
+  transition: .2s;
+}
+
+.company-create-page input:focus,
+.company-create-page select:focus,
+.company-create-page textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37,99,235,.15);
+}
+
+.company-create-page .form-actions {
+  @apply tw:mt-7.5 tw:text-right;
+}
+
+.company-create-page .btn-create {
+  @apply tw:text-white tw:py-3.5 tw:px-7 tw:rounded-[10px] tw:font-semibold tw:cursor-pointer;
+  background: #2563eb;
+  border: none;
+  transition: .25s;
+}
+
+.company-create-page .btn-create:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+@media (max-width:768px) {
+  .company-create-page .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.my-company__header {
+  background: white;
+}
+
+.my-company__logo {
+  border: 1px solid #ddd;
+}
+
+.my-company__info h1 {
+  @apply tw:mb-1.5;
+}
+
+.btn-edit {
+  @apply tw:inline-block tw:mt-2.5 tw:py-2 tw:px-3.5 tw:rounded-[6px] tw:no-underline;
+  background: #1677ff;
+  color: white;
+}
+
+.company-box {
+  @apply tw:p-4.5 tw:rounded-[10px] tw:mb-[15px];
+  background: white;
+}
+
+.company-box h3 {
+  @apply tw:mb-2.5;
+}
+
+.no-company {
+  background: white;
+}
+
+.create-btn {
+  background: #52c41a;
+  color: white;
+}
+
+.company-edit h1 {
+  @apply tw:mb-5;
+}
+
+.company-edit form {
+  @apply tw:p-[25px] tw:rounded-[10px];
+  background: white;
+}
+
+.company-edit .form-group {
+  @apply tw:mb-4 tw:flex tw:flex-col;
+}
+
+.company-edit label {
+  @apply tw:font-semibold tw:mb-1.5;
+}
+
+.company-edit input,
+.company-edit select,
+.company-edit textarea {
+  @apply tw:p-2.5 tw:rounded-[6px] tw:text-[14px];
+  border: 1px solid #ddd;
+}
+
+.company-edit textarea {
+  @apply tw:min-h-30;
+  resize: vertical;
+}
+
+.company-edit .preview {
+  @apply tw:w-22.5 tw:mt-2.5 tw:rounded-[6px];
+  border: 1px solid #eee;
+}
+
+.company-edit .save-btn {
+  @apply tw:p-3 tw:rounded-[6px] tw:font-semibold tw:cursor-pointer;
+  background: #1677ff;
+  color: white;
+  border: none;
+}
+
+.company-edit .save-btn:hover {
+  background: #0958d9;
+}

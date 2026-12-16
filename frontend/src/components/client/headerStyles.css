@@ -1,0 +1,193 @@
+@reference "../../styles/index.css";
+
+.site-header {
+  z-index: 999;
+  background: #fff;
+  border-bottom: 1px solid #dbe3f0;
+}
+
+.site-header a, .site-menu summary {
+  @apply tw:no-underline;
+  color: inherit;
+}
+
+.site-header__brand, .site-header__links, .site-header__actions, .site-header__account, .site-header__saved {
+  @apply tw:flex tw:items-center;
+}
+
+.site-header__brand {
+  font-size: 1.32rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.site-header__mark {
+  background: #edf1ff;
+}
+
+.site-header__mark img {
+  @apply tw:object-contain;
+}
+
+.site-header__links {
+  gap: clamp(12px, 1.8vw, 24px);
+  margin-left: clamp(4px, 2vw, 24px);
+}
+
+.site-header__actions, .site-header__account {
+  @apply tw:gap-2 tw:shrink-0;
+}
+
+.site-header__links a:hover, .site-header__login:hover {
+  @apply tw:text-[#2348d4];
+}
+
+.site-header__saved, .site-header__login, .site-header__register, .site-menu summary {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[7px] tw:min-h-10.5 tw:py-0 tw:px-2.5 tw:rounded-[9px] tw:whitespace-nowrap;
+  font-weight: 650;
+}
+
+.site-header__saved, .site-menu summary {
+  border: 1px solid #dbe3f0;
+}
+
+.site-header .site-header__saved:is(:hover, :focus-visible) {
+  @apply tw:bg-[#CFEDFF] tw:text-[#163654];
+  border-color: #66a4d2;
+}
+
+.site-header__saved:is(:hover, :focus-visible) .fa-bookmark {
+  @apply tw:text-[#bf4154] tw:font-black;
+}
+
+.site-menu summary:hover, .site-menu[open] summary {
+  @apply tw:text-[#2348d4];
+  background: #edf1ff;
+}
+
+.site-header__count {
+  background: #edf1ff;
+  font-size: .8rem;
+}
+
+.site-header .site-header__register {
+  @apply tw:text-[#163654];
+  padding-inline: 14px;
+  background: #CFEDFF;
+}
+
+.site-header .site-header__register:hover {
+  @apply tw:text-[#163654];
+  background: #B9E3FF;
+}
+
+.site-header__profile {
+  border-radius: 50%;
+  border: 1px solid #dbe3f0;
+}
+
+.site-header__profile img {
+  @apply tw:object-cover;
+  border-radius: 50%;
+}
+
+.site-menu summary {
+  @apply tw:cursor-pointer tw:list-none;
+}
+
+.site-menu summary::-webkit-details-marker {
+  @apply tw:hidden;
+}
+
+.site-menu__panel {
+  inset-inline-end: 0;
+  top: calc(100% + 9px);
+  width: min(320px, calc(100vw - 30px));
+  max-height: min(470px, 73dvh);
+  background: #fff;
+  border: 1px solid #dbe3f0;
+  box-shadow: 0 12px 28px rgba(25, 44, 89, .15);
+}
+
+.site-menu__search {
+  border: 1px solid #c9d5f0;
+}
+
+.site-menu__search input {
+  @apply tw:flex-1 tw:min-w-0 tw:min-h-9.5 tw:py-0 tw:px-2 tw:text-[#14223e];
+  border: 0;
+  background: transparent;
+}
+
+.site-menu__search button {
+  @apply tw:min-w-10 tw:min-h-9.5 tw:py-0 tw:px-2 tw:rounded-[7px] tw:text-[#2348d4];
+  border: 0;
+  background: #edf1ff;
+}
+
+.site-menu__links a {
+  @apply tw:block tw:py-2 tw:px-2.5 tw:rounded-[7px] tw:leading-[1.4];
+  overflow-wrap: anywhere;
+}
+
+.site-menu__links a:hover {
+  @apply tw:text-[#2348d4];
+  background: #edf1ff;
+}
+
+.site-header :is(a, button, input, summary):focus-visible {
+  outline: 2px solid #5a75ea;
+  outline-offset: 3px;
+}
+
+.site-menu__primary, .site-menu__links .site-menu__mobile-account {
+  @apply tw:hidden;
+}
+
+.site-menu__categories {
+  margin: 0 0 6px;
+  border-bottom: 1px solid #e3e9f5;
+}
+
+.site-menu__categories > span {
+  @apply tw:block tw:text-[#53617a];
+  padding: 8px 10px 2px;
+  font-weight: 650;
+}
+
+.site-menu .submenu {
+  @apply tw:list-none tw:p-0 tw:m-0;
+}
+
+.site-menu .submenu .submenu {
+  @apply tw:ml-2.5;
+  border-left: 1px solid #dbe3f0;
+}
+
+@media (max-width: 920px) {
+  .site-header__links {
+    @apply tw:hidden;
+  }
+
+  .site-menu__primary {
+    @apply tw:block;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header__inner {
+    @apply tw:py-0 tw:px-[15px] tw:min-h-15 tw:gap-2;
+  }
+
+  .site-header__account, .site-header__saved-text, .site-menu summary span {
+    @apply tw:hidden;
+  }
+
+  .site-menu__links .site-menu__mobile-account {
+    @apply tw:block;
+  }
+
+  .site-menu summary {
+    @apply tw:w-11 tw:p-0;
+  }
+}

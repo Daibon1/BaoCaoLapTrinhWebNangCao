@@ -1,0 +1,159 @@
+@reference "../../../styles/index.css";
+
+.saved-page {
+  padding: 22px 18px 46px;
+}
+
+.saved-hero {
+  grid-template-columns: minmax(0, 1fr) 180px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
+    linear-gradient(315deg, rgba(244, 63, 94, .10), transparent 40%),
+    #fff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+}
+
+.saved-hero__eyebrow {
+  background: #fff1f2;
+}
+
+.saved-hero h1 {
+  @apply tw:text-ink tw:text-[32px] tw:leading-[1.25] tw:font-bold;
+  margin: 12px 0 0;
+}
+
+.saved-hero p {
+  @apply tw:max-w-155 tw:text-muted tw:text-[15px] tw:leading-[1.7];
+  margin: 10px 0 0;
+}
+
+.saved-hero__summary {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.saved-hero__summary strong {
+  @apply tw:text-ink tw:text-[34px] tw:leading-[1] tw:font-bold;
+}
+
+.saved-hero__summary span {
+  @apply tw:mt-2 tw:text-muted tw:text-[13px] tw:font-semibold;
+}
+
+.saved-section__head h2 {
+  @apply tw:text-ink tw:text-[23px] tw:leading-[1.35] tw:font-bold;
+  margin: 6px 0 0;
+}
+
+.saved-section__browse,
+.saved-empty a,
+.saved-card__apply,
+.saved-card__remove {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[7px] tw:min-h-10 tw:py-0 tw:px-3.5 tw:rounded-[8px] tw:text-[14px] tw:font-semibold tw:no-underline;
+}
+
+.saved-section__browse,
+.saved-empty a,
+.saved-card__apply {
+  @apply tw:text-white;
+  background: #0d6efd;
+}
+
+.saved-card {
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.saved-card:hover {
+  transform: translateY(-2px);
+  border-color: #b9d6ff;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, .1);
+}
+
+.saved-card__logo {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.saved-card__logo img {
+  @apply tw:w-13.5 tw:h-13.5 tw:object-contain;
+}
+
+.saved-card__title:hover {
+  @apply tw:text-brand;
+}
+
+.saved-card__company {
+  margin: 8px 0 0;
+}
+
+.saved-card__company i,
+.saved-card__meta i {
+  @apply tw:text-brand;
+}
+
+.saved-card__meta span {
+  @apply tw:inline-flex tw:items-center tw:gap-1.5 tw:text-[13px];
+}
+
+.saved-card__remove {
+  border: 1px solid #fecdd3;
+  background: #fff7f7;
+}
+
+.saved-empty {
+  border: 1px dashed #cbd5e1;
+  background: #fff;
+}
+
+.saved-empty > i {
+  @apply tw:w-12 tw:h-12 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-[#be123c] tw:text-[18px];
+  background: #fff1f2;
+}
+
+.saved-empty h2 {
+  @apply tw:text-ink tw:text-[22px] tw:font-bold;
+  margin: 14px 0 0;
+}
+
+.saved-empty p {
+  @apply tw:max-w-107.5 tw:text-muted tw:text-[14px] tw:leading-[1.65];
+  margin: 8px 0 18px;
+}
+
+@media (max-width: 860px) {
+  .saved-hero,
+  .saved-card {
+    grid-template-columns: 1fr;
+  }
+
+  .saved-hero__summary {
+    @apply tw:items-start tw:p-4.5;
+  }
+
+  .saved-card__actions {
+    @apply tw:items-start tw:flex-row;
+  }
+}
+
+@media (max-width: 600px) {
+  .saved-page {
+    padding: 16px 10px 34px;
+  }
+
+  .saved-hero {
+    @apply tw:p-4.5;
+  }
+
+  .saved-hero h1 {
+    @apply tw:text-[27px];
+  }
+
+  .saved-section__head,
+  .saved-card__actions {
+    @apply tw:items-stretch tw:flex-col;
+  }
+}

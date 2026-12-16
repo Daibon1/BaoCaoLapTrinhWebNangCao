@@ -1,0 +1,259 @@
+@reference "../../../styles/index.css";
+
+.jobpro-page {
+  @apply tw:max-w-295 tw:my-0 tw:mx-auto;
+  padding: 22px 18px 46px;
+}
+
+.jobpro-hero {
+  @apply tw:grid tw:gap-6 tw:items-center tw:p-8 tw:rounded-[8px];
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
+    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 40%),
+    #fff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+}
+
+.jobpro-hero__eyebrow {
+  @apply tw:inline-flex tw:items-center tw:min-h-7 tw:py-[5px] tw:px-2.5 tw:rounded-[8px] tw:text-[#047857] tw:text-[12px] tw:font-semibold;
+  background: #ecfdf5;
+}
+
+.jobpro-hero h1 {
+  @apply tw:text-ink tw:text-[32px] tw:leading-[1.25] tw:font-bold;
+  margin: 12px 0 0;
+}
+
+.jobpro-hero p {
+  @apply tw:max-w-155 tw:text-muted tw:text-[15px] tw:leading-[1.7];
+  margin: 10px 0 0;
+}
+
+.jobpro-search {
+  @apply tw:flex tw:items-center tw:gap-2.5 tw:p-2 tw:rounded-[8px];
+  border: 1px solid #d7dde8;
+  background: #fff;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, .08);
+}
+
+.jobpro-search__field {
+  @apply tw:relative tw:flex-1 tw:min-w-0;
+}
+
+.jobpro-search__field i {
+  @apply tw:absolute tw:left-[13px] tw:text-subtle;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.jobpro-search input {
+  @apply tw:w-full tw:h-11 tw:text-ink tw:text-[14px];
+  padding: 0 12px 0 40px;
+  border: 0;
+  outline: 0;
+  font-family: inherit;
+}
+
+.jobpro-search button {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-12.5 tw:py-0 tw:px-5.5 tw:rounded-[8px] tw:text-white tw:text-[15px] tw:font-bold;
+  border: 0;
+  background: #3b82f6;
+  font-family: inherit;
+  box-shadow: 0 14px 28px rgba(59, 130, 246, .28);
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.jobpro-search button:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(37, 99, 235, .34);
+}
+
+.jobpro-wrapper {
+  @apply tw:grid tw:gap-5.5 tw:mt-6;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+}
+
+.jobpro-filter {
+  @apply tw:sticky tw:top-22 tw:p-5 tw:rounded-[8px];
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+}
+
+.jobpro-filter__head {
+  @apply tw:flex tw:items-center tw:gap-2.5 tw:mb-4;
+}
+
+.jobpro-filter__head i {
+  @apply tw:w-9 tw:h-9 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand;
+  background: #e9f2ff;
+}
+
+.jobpro-filter__head h2 {
+  @apply tw:m-0 tw:text-ink tw:text-[18px] tw:font-bold;
+}
+
+.jobpro-filter label {
+  @apply tw:block tw:text-secondary tw:text-[13px] tw:font-semibold;
+  margin: 14px 0 7px;
+}
+
+.jobpro-filter select,
+.jobpro-sort select {
+  @apply tw:w-full tw:h-10.5 tw:py-0 tw:px-3 tw:rounded-[8px] tw:text-ink tw:text-[14px];
+  border: 1px solid #d7dde8;
+  background: #fff;
+  font-family: inherit;
+  outline: none;
+}
+
+.jobpro-filter__actions {
+  @apply tw:grid tw:gap-2.5 tw:mt-4.5;
+  grid-template-columns: 1fr;
+}
+
+.jobpro-filter__actions button {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-10 tw:rounded-[8px] tw:text-[14px] tw:font-semibold;
+  border: 0;
+  font-family: inherit;
+}
+
+.jobpro-filter__actions button[type="submit"] {
+  @apply tw:text-white;
+  background: #0d6efd;
+}
+
+.jobpro-filter__actions button[type="reset"] {
+  @apply tw:text-secondary;
+  background: #f1f5f9;
+}
+
+.jobpro-content {
+  @apply tw:min-w-0;
+}
+
+.jobpro-toolbar {
+  @apply tw:flex tw:items-end tw:justify-between tw:gap-4 tw:mb-4;
+}
+
+.jobpro-result-count {
+  @apply tw:text-[#047857] tw:text-[13px] tw:font-semibold;
+}
+
+.jobpro-toolbar h2 {
+  @apply tw:text-ink tw:text-[23px] tw:leading-[1.35] tw:font-bold;
+  margin: 6px 0 0;
+}
+
+.jobpro-sort {
+  @apply tw:flex tw:items-center tw:gap-2;
+}
+
+.jobpro-sort select {
+  @apply tw:min-w-42.5;
+}
+
+.jobpro-sort button {
+  @apply tw:w-10.5 tw:h-10.5 tw:rounded-[8px] tw:text-muted;
+  border: 1px solid #d7dde8;
+  background: #fff;
+}
+
+.jobpro-content .container {
+  @apply tw:m-0 tw:p-0 tw:grid tw:gap-4.5;
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jobpro-content .job-card {
+  @apply tw:w-auto tw:min-w-0 tw:flex-none tw:rounded-[8px];
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+}
+
+.jobpro-content .pagination {
+  @apply tw:flex tw:flex-wrap tw:gap-2 tw:p-0;
+  margin: 24px 0 0;
+}
+
+.jobpro-content .page-link {
+  @apply tw:rounded-[8px] tw:text-secondary tw:text-[14px] tw:font-semibold;
+  border: 1px solid #d7dde8;
+}
+
+.jobpro-content .page-link.active,
+.jobpro-content .page-link:hover {
+  @apply tw:text-white;
+  background: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.jobpro-empty {
+  @apply tw:flex tw:min-h-65 tw:flex-col tw:items-center tw:justify-center tw:py-8.5 tw:px-4.5 tw:rounded-[8px] tw:text-center;
+  border: 1px dashed #cbd5e1;
+  background: #fff;
+}
+
+.jobpro-empty i {
+  @apply tw:w-12 tw:h-12 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand tw:text-[18px];
+  background: #e9f2ff;
+}
+
+.jobpro-empty h2 {
+  @apply tw:text-ink tw:text-[22px] tw:font-bold;
+  margin: 14px 0 0;
+}
+
+.jobpro-empty p {
+  @apply tw:max-w-105 tw:text-muted tw:text-[14px] tw:leading-[1.65];
+  margin: 8px 0 18px;
+}
+
+.jobpro-empty a {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:min-h-10 tw:py-0 tw:px-3.5 tw:rounded-[8px] tw:text-white tw:text-[14px] tw:font-semibold tw:no-underline;
+  background: #0d6efd;
+}
+
+@media (max-width: 1050px) {
+  .jobpro-wrapper,
+  .jobpro-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .jobpro-filter {
+    @apply tw:static;
+  }
+}
+
+@media (max-width: 760px) {
+  .jobpro-content .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .jobpro-page {
+    padding: 16px 10px 34px;
+  }
+
+  .jobpro-hero {
+    @apply tw:p-4.5;
+  }
+
+  .jobpro-hero h1 {
+    @apply tw:text-[27px];
+  }
+
+  .jobpro-search,
+  .jobpro-toolbar {
+    @apply tw:items-stretch tw:flex-col;
+  }
+
+  .jobpro-search button,
+  .jobpro-sort,
+  .jobpro-sort select {
+    @apply tw:w-full;
+  }
+}

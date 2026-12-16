@@ -1,0 +1,150 @@
+@reference "../../../styles/index.css";
+
+.roles-page__icon {
+  flex: 0 0 44px;
+  background: #ecfdf5;
+}
+
+.roles-page__title h1 {
+  @apply tw:m-0 tw:text-[24px] tw:leading-[1.2] tw:font-bold;
+}
+
+.roles-page__title p {
+  @apply tw:text-muted tw:text-[13px];
+  margin: 3px 0 0;
+}
+
+.roles-page__create {
+  @apply tw:inline-flex tw:items-center tw:gap-2 tw:min-h-10 tw:py-[9px] tw:px-3.5 tw:rounded-[8px] tw:whitespace-nowrap;
+}
+
+.roles-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.roles-summary__card {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
+}
+
+.roles-summary__icon {
+  flex: 0 0 42px;
+  background: #e9f2ff;
+}
+
+.roles-summary__card:nth-child(2) .roles-summary__icon {
+  @apply tw:text-[#198754];
+  background: #eaf7ef;
+}
+
+.roles-summary__card:nth-child(3) .roles-summary__icon {
+  @apply tw:text-[#f97316];
+  background: #fff7ed;
+}
+
+.roles-summary__content span {
+  @apply tw:text-secondary tw:text-[13px] tw:font-semibold;
+}
+
+.roles-summary__content strong {
+  @apply tw:text-ink tw:text-[26px] tw:leading-[1.15] tw:font-bold;
+}
+
+.roles-shell {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
+}
+
+.roles-shell__top {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.roles-shell__top h2 {
+  @apply tw:m-0 tw:text-[17px] tw:font-bold;
+}
+
+.roles-shell__meta {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.roles-table {
+  @apply tw:w-full;
+  table-layout: fixed;
+}
+
+.roles-table thead th:nth-child(1),
+.roles-table tbody td:nth-child(1) {
+  @apply tw:w-14.5;
+}
+
+.roles-table thead th:nth-child(2),
+.roles-table tbody td:nth-child(2) {
+  @apply tw:w-55;
+}
+
+.roles-table thead th:nth-child(4),
+.roles-table tbody td:nth-child(4) {
+  @apply tw:w-52.5;
+}
+
+.roles-table thead th {
+  @apply tw:py-[11px] tw:px-3 tw:text-secondary tw:text-[11px] tw:font-bold tw:uppercase;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.roles-table tbody td {
+  @apply tw:p-3 tw:text-body tw:text-[13px];
+  border-bottom: 1px solid #edf2f7;
+  vertical-align: middle;
+}
+
+.roles-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.roles-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.roles-name i {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:w-7 tw:h-7 tw:rounded-[8px] tw:text-[#059669] tw:text-[12px];
+  flex: 0 0 28px;
+  background: #ecfdf5;
+}
+
+.roles-actions .btn {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[5px] tw:min-h-7.5 tw:py-[5px] tw:px-[9px] tw:rounded-[7px] tw:text-[12px];
+}
+
+.roles-empty i {
+  @apply tw:mb-2.5 tw:text-subtle tw:text-[34px];
+}
+
+.roles-empty h3 {
+  @apply tw:m-0 tw:text-ink tw:text-[18px];
+}
+
+@media (max-width: 992px) {
+  .roles-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .roles-shell__top,
+  .roles-page__header {
+    @apply tw:items-stretch tw:flex-col;
+  }
+}
+
+@media (max-width: 768px) {
+  .roles-page {
+    @apply tw:p-3;
+  }
+
+  .roles-table {
+    @apply tw:min-w-190;
+  }
+}

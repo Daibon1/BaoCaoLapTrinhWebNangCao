@@ -1,0 +1,20 @@
+@reference "./index.css";
+
+.salary-value {
+  @apply tw:text-[#b42343];
+}
+
+a.detail-action {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-1.5 tw:py-1 tw:px-2.5 tw:rounded-[9px] tw:bg-[#CFEDFF] tw:text-[#163654] tw:no-underline tw:whitespace-nowrap;
+  border: 1px solid transparent;
+  font-weight: 650;
+}
+
+a.detail-action:is(:hover, :focus-visible) {
+  @apply tw:bg-[#B9E3FF];
+}
+
+a.detail-action:focus-visible {
+  outline: 2px solid #5a75ea;
+  outline-offset: 2px;
+}

@@ -1,0 +1,439 @@
+@reference "../index.css";
+
+body {
+  @apply tw:pt-14;
+  background: #f6f8fb;
+}
+
+.admin-layout {
+  min-height: 100vh;
+}
+
+.sidebar {
+  @apply tw:w-62;
+  min-height: calc(100vh - 48px);
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  flex: 0 0 248px;
+}
+
+.sidebar-inner {
+  height: calc(100vh - 56px);
+}
+
+.sidebar-profile {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.sidebar-profile__avatar {
+  flex: 0 0 40px;
+  background: #e9f2ff;
+}
+
+.sidebar-profile__avatar img {
+  @apply tw:w-full tw:h-full tw:object-cover;
+}
+
+.sidebar-profile__meta strong {
+  @apply tw:text-ink tw:text-[14px] tw:leading-[1.2] tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
+}
+
+.sidebar-profile__meta span {
+  @apply tw:text-muted tw:text-[12px] tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
+}
+
+.sidebar-section__label {
+  margin: 0 10px 6px;
+  letter-spacing: .04em;
+}
+
+.sidebar-item {
+  @apply tw:flex tw:items-center tw:gap-2.5 tw:min-h-10 tw:py-[9px] tw:px-2.5 tw:text-body tw:no-underline tw:rounded-[8px] tw:my-1 tw:mx-0 tw:text-[14px] tw:font-semibold;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.sidebar-item i {
+  @apply tw:w-4.5 tw:text-muted tw:text-center;
+  flex: 0 0 18px;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.sidebar-item span {
+  @apply tw:min-w-0 tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
+}
+
+.sidebar-item:hover {
+  @apply tw:text-brand;
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(13, 110, 253, .12);
+}
+
+.sidebar-item:hover i {
+  @apply tw:text-brand;
+  transform: scale(1.08);
+}
+
+.sidebar-item.active {
+  @apply tw:text-white tw:font-bold;
+  background: linear-gradient(135deg, #0d6efd 0%, #2563eb 100%);
+  box-shadow: 0 12px 24px rgba(13, 110, 253, .26);
+}
+
+.sidebar-item.active:hover {
+  @apply tw:text-white;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(13, 110, 253, .32);
+}
+
+.sidebar-item.active i {
+  @apply tw:text-white;
+}
+
+.sidebar-item.active:hover i {
+  @apply tw:text-white;
+}
+
+.sidebar-footer {
+  border-top: 1px solid #e2e8f0;
+}
+
+.sidebar-footer__link:hover {
+  @apply tw:text-[#0f172a];
+  background: #f1f5f9;
+}
+
+.main {
+  @apply tw:flex-1 tw:pt-5 tw:pl-4 tw:pr-4 tw:min-w-0;
+}
+
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+  z-index: 1030;
+}
+
+.header-logo {
+  letter-spacing: -0.5px;
+  transition: opacity .2s ease;
+}
+
+.header-logo__image {
+  background: #e9f2ff;
+}
+
+.header-logo:hover {
+  @apply tw:text-brand;
+  opacity: .85;
+}
+
+.header-btn {
+  @apply tw:inline-flex tw:items-center tw:gap-2 tw:h-9.5 tw:py-0 tw:px-3.5 tw:rounded-[8px] tw:text-[13px] tw:font-semibold tw:no-underline tw:whitespace-nowrap;
+  transition: background .2s ease, color .2s ease;
+  border: 1px solid transparent;
+}
+
+.header-btn--company {
+  @apply tw:text-[#4f46e5];
+  background: #eef2ff;
+  border-color: #dbe4ff;
+}
+
+.header-btn--company:hover {
+  @apply tw:text-[#4338ca];
+  background: #e0e7ff;
+}
+
+.header-btn--account {
+  @apply tw:text-body tw:gap-2.5 tw:pl-2.5;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.header-btn--account:hover {
+  @apply tw:text-[#0f172a];
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.header-avatar {
+  @apply tw:w-7 tw:h-7 tw:object-cover;
+  border-radius: 50%;
+  border: 2px solid #e2e8f0;
+}
+
+.header-avatar--fallback {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:w-7 tw:h-7 tw:text-muted tw:text-[12px];
+  border-radius: 50%;
+  background: #e2e8f0;
+  border: 2px solid #e2e8f0;
+}
+
+.header-btn--logout {
+  @apply tw:text-[#dc2626] tw:w-9.5 tw:p-0 tw:justify-center;
+  background: #fff0f0;
+  border-color: #fecaca;
+}
+
+.header-btn--logout:hover {
+  @apply tw:text-[#b91c1c];
+  background: #fee2e2;
+}
+
+@media (max-width: 576px) {
+  .header-inner {
+    @apply tw:py-0 tw:px-3;
+  }
+
+  .header-logo span {
+    @apply tw:hidden;
+  }
+
+  .header-btn--company span,
+  .header-name {
+    @apply tw:hidden;
+  }
+
+  .header-btn {
+    @apply tw:py-0 tw:px-2.5;
+  }
+}
+
+.stat-card {
+  @apply tw:rounded-[14px] tw:p-5;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  transition: .2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card h2 {
+  @apply tw:font-bold tw:text-[#2563eb];
+}
+
+thead.sticky-top {
+  background: white;
+  z-index: 2;
+}
+
+.table tbody tr:hover {
+  background: #f8faff;
+}
+
+.badge {
+  @apply tw:text-[12px] tw:py-1.5 tw:px-2.5 tw:rounded-[20px];
+}
+
+.card {
+  @apply tw:rounded-[8px] tw:overflow-hidden;
+}
+
+.card-title a {
+  @apply tw:text-brand tw:font-semibold;
+}
+
+.card-title a:hover {
+  @apply tw:underline;
+}
+
+a.badge {
+  @apply tw:text-white tw:font-medium tw:rounded-[6px] tw:py-1.5 tw:px-4;
+  text-decoration: none !important;
+  transition: background 0.2s;
+}
+
+a.badge.bg-success:hover {
+  @apply tw:text-white;
+  background: #198754;
+}
+
+a.badge.bg-danger:hover {
+  @apply tw:text-white;
+  background: #dc3545;
+}
+
+[show-alert] {
+  @apply tw:fixed tw:top-[5px] tw:right-[15px];
+  z-index: 9999;
+}
+
+[show-alert].alert-hiden {
+  animation-name: alert-hiden;
+  animation-duration: 0.5s;
+  animation-fill-mode: both;
+}
+
+@keyframes alert-hiden {
+  from {
+    right: 15px;
+  }
+
+  to {
+    display: none;
+    right: -100%;
+  }
+}
+
+[show-alert] [close-alert] {
+  @apply tw:bg-white tw:inline-block tw:w-6 tw:h-6 tw:text-center tw:font-semibold tw:cursor-pointer;
+  line-height: 24px;
+  border-radius: 50%;
+}
+
+#img-preview {
+  @apply tw:block tw:w-100 tw:object-cover tw:mb-5;
+  border: 2px solid #0000;
+}
+
+.admin-profile {
+  background: #F8FAFC;
+  min-height: 100vh;
+}
+
+.profile-card {
+  @apply tw:max-w-200 tw:m-auto tw:rounded-[16px] tw:p-7;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.profile-header {
+  @apply tw:flex tw:items-center tw:gap-5;
+}
+
+.avatar img {
+  @apply tw:w-20 tw:h-20 tw:object-cover;
+  border-radius: 50%;
+}
+
+.name {
+  @apply tw:m-0 tw:text-[22px] tw:font-bold;
+}
+
+.role {
+  @apply tw:text-[#6366F1] tw:text-[13px] tw:my-[3px] tw:mx-0;
+}
+
+.email {
+  @apply tw:text-[13px] tw:text-muted;
+}
+
+.edit-btn {
+  background: #6366F1;
+  border: none;
+}
+
+.edit-btn:hover {
+  background: #9a97e4;
+}
+
+.divider {
+  @apply tw:my-5 tw:mx-0;
+  border: none;
+  border-top: 1px solid #E2E8F0;
+}
+
+.profile-body {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.info-group label {
+  @apply tw:text-[12px] tw:text-subtle tw:mb-1;
+}
+
+.info-group span {
+  @apply tw:font-medium tw:text-[#0F172A];
+}
+
+.status {
+  @apply tw:text-[#10B981] tw:font-semibold;
+}
+
+.admin-profile-edit {
+  background: #F8FAFC;
+  min-height: 100vh;
+}
+
+.edit-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.page-title {
+  @apply tw:mb-[25px] tw:text-[22px];
+}
+
+.preview {
+  @apply tw:w-25 tw:h-25 tw:object-cover tw:mb-2.5;
+  border-radius: 50%;
+  border: 3px solid #E2E8F0;
+}
+
+.admin-profile-edit .form-grid {
+  @apply tw:grid tw:gap-5;
+  grid-template-columns: repeat(2,1fr);
+}
+
+.admin-profile-edit .form-group {
+  @apply tw:flex tw:flex-col;
+}
+
+.admin-profile-edit .form-group.full {
+  grid-column: span 2;
+}
+
+.admin-profile-edit .form-group label {
+  @apply tw:text-[13px] tw:mb-[5px] tw:text-muted;
+}
+
+.admin-profile-edit .form-group input {
+  @apply tw:py-2.5 tw:px-3 tw:rounded-[8px];
+  border: 1px solid #CBD5E1;
+  outline: none;
+}
+
+.admin-profile-edit .form-group input:focus {
+  border-color: #6366F1;
+}
+
+.actions {
+  @apply tw:mt-[25px] tw:flex tw:justify-end tw:gap-2.5;
+}
+
+.cancel-btn {
+  background: #E2E8F0;
+}
+
+.save-btn {
+  @apply tw:text-white tw:py-2.5 tw:px-4.5 tw:rounded-[8px] tw:cursor-pointer;
+  background: #6366F1;
+  border: none;
+}
+
+.save-btn:hover {
+  background: #4F46E5;
+}
+
+.table-responsive::-webkit-scrollbar {
+  @apply tw:h-2;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  @apply tw:rounded-[4px];
+  background: #f1f5f9;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  @apply tw:rounded-[4px];
+  background: #cbd5e1;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

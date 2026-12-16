@@ -1,0 +1,205 @@
+@reference "../../../styles/index.css";
+
+.client-auth {
+  padding: 38px 18px 56px;
+}
+
+.client-auth__panel {
+  grid-template-columns: minmax(0, 1fr) 430px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
+    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 40%),
+    #fff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+}
+
+.client-auth__eyebrow {
+  background: #ecfdf5;
+}
+
+.client-auth__intro h1 {
+  @apply tw:max-w-155 tw:text-ink tw:text-[38px] tw:leading-[1.22] tw:font-bold;
+  margin: 14px 0 0;
+}
+
+.client-auth__intro p {
+  @apply tw:max-w-147.5 tw:text-muted tw:text-[15px] tw:leading-[1.7];
+  margin: 12px 0 0;
+}
+
+.client-auth__switch {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.client-auth__switch span {
+  @apply tw:text-muted tw:text-[14px] tw:font-medium;
+}
+
+.client-auth__switch a {
+  @apply tw:inline-flex tw:items-center tw:gap-[7px] tw:text-brand tw:text-[14px] tw:font-semibold tw:no-underline;
+}
+
+.client-auth__card {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+}
+
+.client-auth__field label {
+  @apply tw:block tw:mb-[7px] tw:text-secondary tw:text-[13px] tw:font-semibold;
+}
+
+.client-auth__input {
+  @apply tw:relative;
+}
+
+.client-auth__input i {
+  @apply tw:absolute tw:left-[13px] tw:text-subtle;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.client-auth__input input {
+  @apply tw:w-full tw:h-11 tw:rounded-[8px] tw:text-ink tw:text-[14px];
+  padding: 0 12px 0 40px;
+  border: 1px solid #d7dde8;
+  outline: 0;
+  font-family: inherit;
+}
+
+.client-auth__input--password input {
+  @apply tw:pr-12;
+}
+
+.client-auth__input input:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, .12);
+}
+
+.client-auth__password-toggle {
+  top: 50%;
+  border: 0;
+  background: transparent;
+  transform: translateY(-50%);
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.client-auth__password-toggle:hover {
+  @apply tw:text-brand;
+  background: #eff6ff;
+}
+
+.client-auth__password-toggle i {
+  @apply tw:static;
+  transform: none;
+  color: inherit;
+}
+
+.client-auth__hint {
+  margin: 7px 0 0;
+}
+
+.client-auth__options a,
+.client-auth__register a {
+  @apply tw:text-brand tw:text-[14px] tw:font-semibold tw:no-underline;
+}
+
+.client-auth__submit {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-11 tw:rounded-[8px] tw:text-white tw:text-[14px] tw:font-semibold;
+  border: 0;
+  background: #0d6efd;
+  font-family: inherit;
+}
+
+.client-auth__submit--register {
+  @apply tw:text-[#163654];
+  background: #CFEDFF;
+}
+
+.client-auth__submit--register:hover {
+  background: #B9E3FF;
+}
+
+.client-auth__terms label {
+  @apply tw:flex tw:items-start tw:gap-2.5 tw:m-0 tw:text-body tw:text-[14px] tw:leading-[1.55] tw:cursor-pointer;
+}
+
+.client-auth__terms input {
+  @apply tw:w-4.5 tw:h-4.5 tw:mt-0.5 tw:rounded-[4px] tw:cursor-pointer;
+  flex: 0 0 18px;
+  border: 1px solid #cbd5e1;
+  accent-color: #0d6efd;
+}
+
+.client-auth__terms span {
+  @apply tw:min-w-0;
+}
+
+.client-auth__notice {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+}
+
+.client-auth__notice i {
+  @apply tw:mt-[3px];
+}
+
+.client-auth__divider {
+  margin: 20px 0 14px;
+}
+
+.client-auth__divider::before,
+.client-auth__divider::after {
+  @apply tw:h-px tw:flex-1;
+  content: "";
+  background: #e2e8f0;
+}
+
+.client-auth__socials {
+  grid-template-columns: 1fr 1fr;
+}
+
+.client-auth__socials a {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-10.5 tw:rounded-[8px] tw:text-body tw:text-[14px] tw:font-semibold tw:no-underline;
+  border: 1px solid #d7dde8;
+  background: #fff;
+}
+
+.client-auth__socials img {
+  @apply tw:block tw:object-contain;
+  flex: 0 0 20px;
+}
+
+.client-auth__register {
+  margin: 18px 0 0;
+}
+
+.client-auth__register a {
+  @apply tw:ml-[5px];
+}
+
+@media (max-width: 900px) {
+  .client-auth__panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .client-auth {
+    padding: 16px 10px 34px;
+  }
+
+  .client-auth__panel,
+  .client-auth__card {
+    @apply tw:p-4.5;
+  }
+
+  .client-auth__intro h1 {
+    @apply tw:text-[29px];
+  }
+
+  .client-auth__socials {
+    grid-template-columns: 1fr;
+  }
+}

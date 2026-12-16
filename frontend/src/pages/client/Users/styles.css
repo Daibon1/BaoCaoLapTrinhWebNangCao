@@ -1,0 +1,194 @@
+@reference "../../../styles/index.css";
+
+.users-page {
+  @apply tw:items-stretch tw:gap-4 tw:pt-5.5 tw:pb-9;
+}
+
+.users-page > .row {
+  @apply tw:w-full;
+}
+
+.users-tabs {
+  @apply tw:m-0 tw:p-2.5 tw:rounded-[8px];
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+}
+
+.users-tabs__inner {
+  @apply tw:flex tw:flex-wrap tw:gap-2.5 tw:p-0;
+}
+
+.users-tabs__link {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:min-h-10 tw:py-[9px] tw:px-3.5 tw:rounded-[8px] tw:text-[#1d4ed8] tw:text-[14px] tw:font-semibold tw:leading-[1.35] tw:no-underline;
+  border: 1px solid transparent;
+  background: #eef6ff;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.users-tabs__link:hover {
+  @apply tw:text-white;
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, .18);
+}
+
+.users-page .box-head {
+  @apply tw:justify-start tw:w-full;
+  padding: 4px 0 0;
+}
+
+.users-page .box-title {
+  @apply tw:m-0 tw:text-ink tw:text-[26px] tw:leading-[1.3];
+}
+
+.users-page .row:has(.box-user) {
+  @apply tw:gap-y-4.5;
+}
+
+.box-user {
+  @apply tw:flex tw:items-center tw:gap-4 tw:h-full tw:p-4.5 tw:rounded-[8px];
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .07);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.box-user:hover {
+  border-color: #bfdbfe;
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, .1);
+}
+
+.box-user .inner-avatar {
+  @apply tw:w-19 tw:h-19 tw:overflow-hidden;
+  flex: 0 0 76px;
+  border: 3px solid #e9f2ff;
+  border-radius: 50%;
+  background: #f8fafc;
+}
+
+.box-user .inner-avatar img {
+  @apply tw:w-full tw:h-full tw:block tw:object-cover;
+}
+
+.box-user .inner-info {
+  @apply tw:flex-1 tw:min-w-0;
+}
+
+.box-user .inner-name {
+  @apply tw:mb-2.5 tw:overflow-hidden tw:text-ink tw:text-[17px] tw:font-bold tw:leading-[1.35] tw:text-ellipsis tw:whitespace-nowrap;
+}
+
+.box-user .inner-buttons {
+  @apply tw:flex tw:flex-wrap tw:gap-2;
+}
+
+.box-user .inner-buttons .btn {
+  @apply tw:min-h-9.5 tw:py-2 tw:px-[13px] tw:rounded-[8px] tw:text-[13px] tw:font-semibold tw:leading-[1.35];
+  margin: 0 !important;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.box-user .inner-buttons .btn:hover {
+  transform: translateY(-2px);
+}
+
+.box-user .inner-buttons .btn-primary {
+  background: #0d6efd;
+  box-shadow: 0 10px 22px rgba(13, 110, 253, .2);
+}
+
+.box-user .inner-buttons .btn-danger {
+  @apply tw:text-[#dc2626];
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.box-user .inner-buttons .btn-danger:hover {
+  @apply tw:text-white;
+  background: #dc2626;
+  border-color: #dc2626;
+  box-shadow: 0 10px 22px rgba(220, 38, 38, .18);
+}
+
+@media (max-width: 576px) {
+  .users-page {
+    padding: 16px 12px 30px;
+  }
+
+  .users-tabs__inner,
+  .box-user,
+  .box-user .inner-buttons {
+    @apply tw:items-stretch tw:flex-col;
+  }
+
+  .box-user {
+    @apply tw:text-center;
+  }
+
+  .box-user .inner-avatar {
+    @apply tw:my-0 tw:mx-auto;
+  }
+
+  .users-tabs__link,
+  .box-user .inner-buttons .btn {
+    @apply tw:w-full;
+  }
+}
+
+.box-user [btn-cancel-friend] {
+  @apply tw:hidden;
+}
+
+.box-user.add [btn-add-friend] {
+  @apply tw:hidden;
+}
+
+.box-user.add [btn-cancel-friend] {
+  @apply tw:inline-block;
+}
+
+.box-user [btn-deleted-friend] {
+  @apply tw:hidden;
+}
+
+.box-user.refuse [btn-accept-friend] {
+  @apply tw:hidden;
+}
+
+.box-user.refuse [btn-refuse-friend] {
+  @apply tw:hidden;
+}
+
+.box-user.refuse [btn-deleted-friend] {
+  @apply tw:inline-block;
+}
+
+.box-user [btn-accepted-friend] {
+  @apply tw:hidden;
+}
+
+.box-user.accepted [btn-accept-friend] {
+  @apply tw:hidden;
+}
+
+.box-user.accepted [btn-refuse-friend] {
+  @apply tw:hidden;
+}
+
+.box-user.accepted [btn-accepted-friend] {
+  @apply tw:inline-block;
+}
+
+.inner-status {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:w-5 tw:h-5 tw:text-[#00d800] tw:text-[16px] tw:font-semibold tw:leading-[1.35] tw:text-center;
+  border-radius: 50%;
+  background: #f1f5f9;
+  opacity: 0;
+}
+
+.inner-status[status="online"] {
+  animation: status-online 1s ease-in-out infinite;
+  opacity: 1;
+}

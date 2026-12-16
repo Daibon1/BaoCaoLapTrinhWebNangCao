@@ -1,0 +1,14 @@
+/* Giữ reset của Bootstrap và tách tên utility của Tailwind bằng tiền tố tw. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw);
+
+@theme {
+  --color-ink: #172033;
+  --color-muted: #64748b;
+  --color-brand: #0d6efd;
+  --color-subtle: #94a3b8;
+  --color-body: #334155;
+  --color-secondary: #475569;
+  --color-surface: #f8fafc;
+  --color-line: #e2e8f0;
+}

@@ -1,0 +1,497 @@
+@reference "../../../styles/index.css";
+
+.account-page__icon {
+  flex: 0 0 44px;
+  background: #eef2ff;
+}
+
+.account-page__title h1 {
+  @apply tw:m-0 tw:text-[24px] tw:leading-[1.2] tw:font-bold;
+}
+
+.account-page__create {
+  @apply tw:inline-flex tw:items-center tw:gap-2 tw:whitespace-nowrap tw:rounded-[8px] tw:py-[9px] tw:px-3.5;
+}
+
+.account-toolbar {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .04);
+}
+
+.account-toolbar__status .filter-status {
+  @apply tw:flex tw:flex-wrap tw:gap-2;
+}
+
+.account-toolbar__status .filter-status .btn {
+  @apply tw:rounded-[8px] tw:text-body tw:text-[13px] tw:py-2 tw:px-3;
+  border: 1px solid #d7dde8;
+  background: #f8fafc;
+}
+
+.account-toolbar__status .filter-status .btn-success {
+  @apply tw:text-white;
+  border-color: #198754;
+  background: #198754;
+}
+
+.account-toolbar__search .btn {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[7px] tw:min-h-10 tw:rounded-[8px] tw:whitespace-nowrap;
+}
+
+.account-search i {
+  @apply tw:absolute tw:left-[13px] tw:text-subtle tw:text-[14px];
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.account-search .form-control {
+  @apply tw:h-10 tw:pl-9.5 tw:rounded-[8px];
+  border-color: #d7dde8;
+}
+
+.account-search .form-control:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
+}
+
+.account-table-shell {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
+}
+
+.account-table-shell__top {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.account-table-shell__top h2 {
+  @apply tw:m-0 tw:text-[17px] tw:font-bold;
+}
+
+.account-table-shell__meta {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.account-table {
+  @apply tw:w-full;
+  table-layout: fixed;
+}
+
+.account-table thead th:nth-child(1),
+.account-table tbody td:nth-child(1) {
+  @apply tw:w-11.5;
+}
+
+.account-table thead th:nth-child(2),
+.account-table tbody td:nth-child(2) {
+  @apply tw:w-42.5;
+}
+
+.account-table thead th:nth-child(3),
+.account-table tbody td:nth-child(3) {
+  @apply tw:w-42.5;
+}
+
+.account-table thead th:nth-child(4),
+.account-table tbody td:nth-child(4) {
+  @apply tw:w-25;
+}
+
+.account-table thead th:nth-child(5),
+.account-table tbody td:nth-child(5) {
+  @apply tw:w-27.5;
+}
+
+.account-table thead th:nth-child(6),
+.account-table tbody td:nth-child(6) {
+  @apply tw:w-27.5;
+}
+
+.account-table thead th:nth-child(7),
+.account-table tbody td:nth-child(7) {
+  @apply tw:w-27.5;
+}
+
+.account-table thead th {
+  @apply tw:text-secondary tw:text-[11px] tw:font-bold tw:uppercase tw:p-2.5;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.account-table tbody td {
+  @apply tw:py-2 tw:px-2.5 tw:text-[13px];
+  border-bottom: 1px solid #edf2f7;
+  vertical-align: middle;
+}
+
+.account-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.account-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.account-avatar {
+  flex: 0 0 38px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.account-avatar img {
+  @apply tw:w-full tw:h-full tw:object-cover;
+}
+
+.account-user__info strong,
+.account-email {
+  @apply tw:text-ink tw:text-[13px] tw:max-w-full tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
+}
+
+.account-user__info span {
+  @apply tw:text-subtle tw:text-[11px] tw:max-w-40 tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
+}
+
+.account-role {
+  @apply tw:inline-flex tw:items-center tw:min-h-7 tw:py-1 tw:px-2 tw:rounded-[8px] tw:text-[#4f46e5] tw:text-[12px] tw:font-semibold tw:whitespace-nowrap;
+  background: #eef2ff;
+}
+
+.account-role--empty {
+  @apply tw:text-muted;
+  background: #f1f5f9;
+}
+
+.account-status {
+  @apply tw:inline-flex tw:items-center tw:gap-[5px] tw:min-h-7 tw:py-1 tw:px-2 tw:rounded-[8px] tw:text-[12px] tw:font-semibold tw:no-underline tw:whitespace-nowrap;
+}
+
+.account-status--active {
+  @apply tw:text-[#146c43];
+  background: #eaf7ef;
+}
+
+.account-status--inactive {
+  @apply tw:text-[#b42318];
+  background: #fff0f0;
+}
+
+.account-status:hover {
+  @apply tw:no-underline;
+  filter: brightness(.97);
+}
+
+.account-actions .btn {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-1 tw:min-h-7 tw:py-1 tw:px-2 tw:rounded-[6px] tw:text-[12px];
+}
+
+.account-empty i {
+  @apply tw:text-[34px] tw:text-subtle tw:mb-2.5;
+}
+
+.account-empty h3 {
+  @apply tw:m-0 tw:text-ink tw:text-[18px];
+}
+
+.account-pagination {
+  padding: 14px 18px 18px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.account-pagination nav {
+  @apply tw:max-w-full;
+}
+
+.account-pagination .pagination {
+  @apply tw:items-center tw:flex-wrap tw:gap-1.5 tw:m-0 tw:p-1.5 tw:rounded-[8px];
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .06);
+}
+
+.account-pagination .page-item {
+  @apply tw:m-0;
+}
+
+.account-pagination .page-item:not(:first-child) .page-link {
+  @apply tw:ml-0;
+}
+
+.account-pagination .page-link {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:min-w-9.5 tw:min-h-9.5 tw:py-2 tw:px-[13px] tw:rounded-[7px] tw:text-body tw:text-[13px] tw:font-bold tw:leading-[1] tw:text-center tw:whitespace-nowrap;
+  border: 0;
+  background: transparent;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.account-pagination .page-link:hover {
+  @apply tw:text-brand;
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(13, 110, 253, .14);
+}
+
+.account-pagination .page-item.active .page-link {
+  @apply tw:text-white;
+  background: #0d6efd;
+  box-shadow: 0 10px 22px rgba(13, 110, 253, .28);
+}
+
+.account-pagination .page-item.disabled .page-link {
+  @apply tw:text-subtle tw:pointer-events-none;
+  background: #f1f5f9;
+  box-shadow: none;
+}
+
+.account-form__subtitle {
+  margin: 4px 0 0;
+}
+
+.account-form__back {
+  @apply tw:inline-flex tw:items-center tw:gap-2 tw:min-h-10 tw:rounded-[8px] tw:whitespace-nowrap;
+}
+
+.account-form {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+}
+
+.account-form__main,
+.account-form__side {
+  @apply tw:min-w-0;
+}
+
+.account-panel {
+  @apply tw:overflow-hidden tw:rounded-[8px];
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
+}
+
+.account-panel--sticky {
+  @apply tw:sticky tw:top-18;
+}
+
+.account-panel__head {
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.account-panel__icon {
+  flex: 0 0 38px;
+  background: #eef2ff;
+}
+
+.account-panel__head h2 {
+  @apply tw:m-0 tw:text-ink tw:text-[16px] tw:font-bold;
+}
+
+.account-panel__head p {
+  @apply tw:text-muted tw:text-[12px];
+  margin: 2px 0 0;
+}
+
+.account-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.account-form-field {
+  @apply tw:min-w-0;
+}
+
+.account-form-field--wide {
+  grid-column: 1 / -1;
+}
+
+.account-form-field .form-label {
+  @apply tw:mb-[7px] tw:text-body tw:text-[13px] tw:font-bold;
+}
+
+.account-form-field .form-control,
+.account-form-field .form-select {
+  @apply tw:min-h-10.5 tw:rounded-[8px] tw:text-ink tw:text-[14px];
+  border-color: #d7dde8;
+}
+
+.account-form-field .form-control::placeholder {
+  @apply tw:text-subtle;
+}
+
+.account-form-field .form-control:focus,
+.account-form-field .form-select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
+}
+
+.account-password .form-control {
+  @apply tw:pr-11;
+}
+
+.account-password__toggle {
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+}
+
+.account-password__toggle:hover {
+  @apply tw:text-ink;
+  background: #f1f5f9;
+}
+
+.account-choice-group {
+  @apply tw:flex tw:flex-wrap tw:gap-2;
+}
+
+.account-choice-group--stack {
+  @apply tw:flex-col;
+}
+
+.account-choice {
+  border: 1px solid #d7dde8;
+  background: #f8fafc;
+}
+
+.account-choice .form-check-input {
+  @apply tw:m-0;
+}
+
+.account-upload {
+  margin: 0 18px 16px;
+  border: 1px dashed #a7b4c8;
+  background: #f8fafc;
+}
+
+.account-upload img {
+  @apply tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-cover;
+  opacity: 0;
+  z-index: 1;
+}
+
+#preview-img.account-upload #img-preview {
+  @apply tw:w-full tw:h-full tw:m-0;
+  border: 0;
+}
+
+.account-upload img[src]:not([src=""]) {
+  opacity: 1;
+}
+
+.account-upload:has(img[src]:not([src=""])) .account-upload__content {
+  opacity: 0;
+}
+
+.account-upload__content {
+  z-index: 2;
+}
+
+.account-upload__content i {
+  @apply tw:text-[#4f46e5] tw:text-[28px];
+}
+
+.account-upload__content span {
+  @apply tw:text-body tw:text-[14px] tw:font-bold;
+}
+
+.account-upload__content small {
+  @apply tw:text-[12px];
+}
+
+.account-upload__input {
+  z-index: 3;
+  opacity: 0;
+}
+
+.account-form__side .account-form-field:not(:first-child) {
+  padding: 0 18px 16px;
+}
+
+.account-form-actions {
+  padding: 0 18px 18px;
+}
+
+.account-form-actions .btn {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-10.5 tw:rounded-[8px] tw:font-bold;
+}
+
+@media (max-width: 992px) {
+  .account-page__header,
+  .account-toolbar,
+  .account-toolbar__search {
+    @apply tw:items-stretch tw:flex-col;
+  }
+
+  .account-toolbar__search,
+  .account-search {
+    @apply tw:min-w-0 tw:w-full;
+    max-width: none;
+  }
+
+  .account-page__create {
+    @apply tw:justify-center;
+  }
+
+  .account-form {
+    grid-template-columns: 1fr;
+  }
+
+  .account-panel--sticky {
+    @apply tw:static;
+  }
+}
+
+@media (max-width: 576px) {
+  .account-page {
+    padding: 16px 10px 24px;
+  }
+
+  .account-toolbar,
+  .account-table-shell__top {
+    @apply tw:p-3;
+  }
+
+  .account-toolbar__search .btn {
+    @apply tw:w-full;
+  }
+
+  .account-pagination {
+    @apply tw:justify-center tw:p-3;
+  }
+
+  .account-pagination nav,
+  .account-pagination .pagination {
+    @apply tw:w-full;
+  }
+
+  .account-pagination .pagination {
+    @apply tw:justify-center;
+  }
+
+  .account-pagination .page-link {
+    @apply tw:min-w-9 tw:min-h-9 tw:py-2 tw:px-2.5 tw:text-[12px];
+  }
+
+  .account-form-grid {
+    @apply tw:p-3.5;
+    grid-template-columns: 1fr;
+  }
+
+  .account-panel__head {
+    @apply tw:p-3.5;
+  }
+
+  .account-upload {
+    margin: 0 14px 14px;
+  }
+
+  .account-form__side .account-form-field:not(:first-child),
+  .account-form-actions {
+    @apply tw:pl-3.5 tw:pr-3.5;
+  }
+
+  .account-form__back {
+    @apply tw:justify-center;
+  }
+}

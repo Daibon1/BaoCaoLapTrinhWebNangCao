@@ -1,0 +1,111 @@
+@reference "../index.css";
+
+.auth-body {
+  @apply tw:m-0 tw:p-0 tw:text-ink;
+  min-height: 100vh;
+  background: linear-gradient(135deg, rgba(13, 110, 253, .12), transparent 38%),
+    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 36%),
+    #f6f8fb;
+}
+
+.auth-page {
+  min-height: 100vh;
+}
+
+.auth-panel {
+  width: min(100%, 440px);
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .14);
+}
+
+.auth-brand {
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.auth-brand__mark {
+  flex: 0 0 44px;
+  background: #e9f2ff;
+}
+
+.auth-brand__text span {
+  @apply tw:text-muted tw:text-[12px] tw:font-bold tw:uppercase;
+}
+
+.auth-brand__text strong {
+  @apply tw:text-ink tw:text-[18px] tw:leading-[1.2];
+}
+
+.auth-content {
+  padding: 24px 22px 22px;
+}
+
+.auth-heading__eyebrow {
+  background: #ecfdf5;
+}
+
+.auth-heading h1 {
+  @apply tw:m-0 tw:text-ink tw:text-[26px] tw:leading-[1.2] tw:font-extrabold;
+}
+
+.auth-heading p {
+  @apply tw:text-muted tw:text-[14px] tw:leading-[1.55];
+  margin: 8px 0 0;
+}
+
+.auth-field .form-label {
+  @apply tw:mb-[7px] tw:text-body tw:text-[13px] tw:font-extrabold;
+}
+
+.auth-input > i {
+  @apply tw:absolute tw:left-[13px] tw:text-subtle tw:text-[14px];
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.auth-input .form-control {
+  @apply tw:min-h-11 tw:pl-10 tw:pr-11 tw:rounded-[8px] tw:text-ink tw:text-[14px];
+  border-color: #d7dde8;
+}
+
+.auth-input .form-control::placeholder {
+  @apply tw:text-subtle;
+}
+
+.auth-input .form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, .12);
+}
+
+.auth-password-toggle {
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+}
+
+.auth-password-toggle:hover {
+  @apply tw:text-ink;
+  background: #f1f5f9;
+}
+
+.auth-submit {
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-11 tw:mt-1 tw:rounded-[8px] tw:font-extrabold;
+}
+
+@media (max-width: 576px) {
+  .auth-page {
+    @apply tw:items-stretch tw:p-3.5;
+  }
+
+  .auth-panel {
+    @apply tw:my-auto tw:mx-0;
+  }
+
+  .auth-content {
+    padding: 20px 16px 18px;
+  }
+}
