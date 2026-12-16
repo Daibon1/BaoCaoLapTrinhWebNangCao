@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Role = require("../../models/role.model")
 const systemConfig = require("../../config/system.js");
 // [GET] /admin/roles
@@ -6,15 +7,14 @@ module.exports.index = async (req, res) => {
         deleted: false
     }
     const records = await Role.find(find);
-    res.render("admin/pages/roles/index.tsx", {
+    sendPageData(res, {
         title: "Nhóm quyền",
-        currentUrl: req.originalUrl,
         records: records
     });
 }
 // [GET] /admin/roles/create
 module.exports.create = async (req, res) => {
-    res.render("admin/pages/roles/create.tsx", {
+    sendPageData(res, {
         title: "Thêm nhóm quyền"
     });
 }
@@ -38,7 +38,7 @@ module.exports.edit = async (req, res) => {
             _id: id,
             deleted: false
         });
-        res.render(`admin/pages/roles/edit.tsx`, {
+        sendPageData(res, {
             title: "Cập nhật nhóm quyền",
             record: record
         });
@@ -77,7 +77,7 @@ module.exports.detail = async (req, res) => {
             return res.redirect(`${systemConfig.prefixAdmin}/roles`);
         }
 
-        res.render("admin/pages/roles/detail.tsx", {
+        sendPageData(res, {
             title: "Chi tiết nhóm quyền",
             record: record
         });
@@ -109,9 +109,8 @@ module.exports.permissions = async (req, res) => {
         deleted: false
     }
     const records = await Role.find(find);
-    res.render("admin/pages/roles/permissions.tsx", {
+    sendPageData(res, {
         title: "Phân quyền",
-        currentUrl: req.originalUrl,
         records: records
     })
 }

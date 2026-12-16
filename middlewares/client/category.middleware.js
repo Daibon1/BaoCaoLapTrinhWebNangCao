@@ -5,7 +5,7 @@ module.exports.category = async (req, res, next) => {
         deleted: false,
         status: "active"
     };
-    const records = await JobCategory.find(find);
+    const records = await JobCategory.find(find).select("title slug parent_id").lean();
     const newRecords = createTreeHelper.tree(records);
     res.locals.layoutProductsCategory = newRecords;
     next();

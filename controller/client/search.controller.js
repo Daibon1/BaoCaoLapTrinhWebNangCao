@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Job = require("../../models/jobs.model");
 const Company = require("../../models/company.model");
 
@@ -43,7 +44,7 @@ module.exports.index = async (req, res) => {
         position: "desc"
     }).populate("company_id");
 
-    res.render("client/pages/search/index.tsx", {
+    sendPageData(res, {
         pageTitle: "Kết quả tìm kiếm",
         keyword: keyword,
         jobs: jobs

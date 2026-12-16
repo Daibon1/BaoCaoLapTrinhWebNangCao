@@ -1,9 +1,10 @@
+const sendPageData = require("../../helpers/pageData");
 const systemConfig = require("../../config/system.js");
 const Account = require("../../models/account.model");
 const md5 = require('md5');
 // [GET] /admin/auth/login
 module.exports.login = (req, res) => {
-    res.render("admin/pages/auth/login.tsx", {
+    sendPageData(res, {
         title: "Đăng nhập"
     })
 }

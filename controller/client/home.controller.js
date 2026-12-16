@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Job = require("../../models/jobs.model");
 const SavedJob = require("../../models/saved-jobs.model");
 module.exports.index = async (req, res) => {
@@ -32,7 +33,7 @@ module.exports.index = async (req, res) => {
     //     });
     // }
     // console.log(jobsSaved.map(job => job._id));
-    res.render('client/pages/home/index.tsx', {
+    sendPageData(res, {
         pageTitle: "Trang chủ",
         jobsFeatured: jobsFeatured,
         jobsNew: jobsNew,

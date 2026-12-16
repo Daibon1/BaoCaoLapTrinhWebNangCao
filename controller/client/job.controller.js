@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Job = require("../../models/jobs.model");
 const Category = require("../../models/jobs-category.model");
 const Company = require("../../models/company.model");
@@ -52,7 +53,7 @@ module.exports.index = async (req, res) => {
         .skip(objectPagination.skipItem)
         .populate("company_id");
 
-    res.render("client/pages/jobs/index.tsx", {
+    sendPageData(res, {
         pageTitle: "Danh sách công việc",
         jobs: jobs,
         filterLocation: filterLocation,
@@ -96,7 +97,6 @@ module.exports.detail = async (req, res) => {
         }
 
         const savedJob = await SavedJob.findOne(query);
-        job.savedJob = !!savedJob;
 
         const jobCategory = await Job.find({
             _id: {
@@ -113,9 +113,9 @@ module.exports.detail = async (req, res) => {
             status: "active"
         });
 
-        res.render("client/pages/jobs/detail.tsx", {
+        sendPageData(res, {
             pageTitle: job.title,
-            job: job,
+            job: { ...job.toObject(), savedJob: !!savedJob },
             category: category,
             company: company,
             jobCategory: jobCategory
@@ -191,7 +191,7 @@ module.exports.category = async (req, res) => {
         ...categoryFilter
     }).sort(sort).limit(objectPagination.limitItem).skip(objectPagination.skipItem).populate("company_id");
 
-    res.render("client/pages/jobs/index.tsx", {
+    sendPageData(res, {
         pageTitle: category.title,
         jobs: jobs,
         filterLocation: filterLocation,

@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Account = require("../../models/account.model");
 const Role = require("../../models/role.model");
 const systemConfig = require("../../config/system.js");
@@ -41,7 +42,7 @@ module.exports.index = async (req, res) => {
         // end pagination
         const accounts = await Account.find(find)
             .limit(objectPagination.limitItem)
-            .skip(objectPagination.skipItem).select("-password -token");
+            .skip(objectPagination.skipItem).select("-password -token").lean();
         // res.json(jobs);
         for (const item of accounts) {
             item.role = null;
@@ -54,13 +55,12 @@ module.exports.index = async (req, res) => {
                 item.role = role;
             }
         }
-        res.render("admin/pages/account/index.tsx", {
+        sendPageData(res, {
             accounts: accounts,
             title: "Danh sách tài khoản",
             pagination: objectPagination,
             filterStatus: filterStatus,
             keyword: keyword,
-            currentUrl: req.originalUrl
         })
     } catch (error) {
         console.error(error);
@@ -112,9 +112,8 @@ module.exports.create = async (req, res) => {
     const roles = await Role.find({
         deleted: false
     });
-    res.render("admin/pages/account/create.tsx", {
+    sendPageData(res, {
         title: "Tạo tài khoản",
-        currentUrl: req.originalUrl,
         roles: roles
     })
 }
@@ -151,13 +150,12 @@ module.exports.edit = async (req, res) => {
         const account = await Account.findOne({
             _id: id,
             deleted: false
-        });
+        }).select("-password -token");
         const roles = await Role.find({
             deleted: false
         });
-        res.render("admin/pages/account/edit.tsx", {
+        sendPageData(res, {
             title: "Chỉnh sửa tài khoản",
-            currentUrl: req.originalUrl,
             account: account,
             roles: roles
         })

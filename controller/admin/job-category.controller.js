@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const systemConfig = require("../../config/system.js");
 const JobCategory = require("../../models/jobs-category.model.js");
 const paginationHelper = require("../../helpers/pagination.js")
@@ -34,9 +35,8 @@ module.exports.index = async (req, res) => {
             position: "asc"
         }).limit(objectPagination.limitItem)
         .skip(objectPagination.skipItem);;
-    res.render("admin/pages/job-category/index.tsx", {
+    sendPageData(res, {
         title: "Danh mục việc làm",
-        currentUrl: req.originalUrl,
         records: records,
         filterStatus: filterStatus,
         keyword: keyword,
@@ -91,9 +91,8 @@ module.exports.create = async (req, res) => {
 
     const records = await JobCategory.find(find);
     const newRecords = createTreeHelper.tree(records);
-    res.render(`admin/pages/job-category/create.tsx`, {
+    sendPageData(res, {
         title: "Thêm danh mục việc làm",
-        currentUrl: req.originalUrl,
         records: newRecords
     });
 }
@@ -132,9 +131,8 @@ module.exports.edit = async (req, res) => {
         const data = await JobCategory.findOne({
             _id: id
         });
-        res.render("admin/pages/job-category/edit.tsx", {
+        sendPageData(res, {
             title: "Sửa danh mục việc làm",
-            currentUrl: req.originalUrl,
             data: data,
             records: newRecords
         })
@@ -184,9 +182,8 @@ module.exports.detail = async (req, res) => {
             });
         }
 
-        res.render("admin/pages/job-category/detail.tsx", {
+        sendPageData(res, {
             title: "Chi tiết danh mục việc làm",
-            currentUrl: req.originalUrl,
             data: data,
             parent: parent
         });

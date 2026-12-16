@@ -1,10 +1,11 @@
+const sendPageData = require("../../helpers/pageData");
 const Account = require("../../models/account.model");
 const Role = require("../../models/role.model");
 const md5 = require("md5");
 
 // [GET] /employer/register
 module.exports.register = async (req, res) => {
-    res.render("client/pages/employer/register.tsx", {
+    sendPageData(res, {
         pageTitle: "Đăng ký nhà tuyển dụng"
     });
 };

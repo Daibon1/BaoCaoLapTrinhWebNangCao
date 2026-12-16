@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const User = require("../../models/user.model");
 const usersSocket = require("../../sockets/client/users.socket");
 module.exports.notFriend = async (req, res) => {
@@ -37,7 +38,7 @@ module.exports.notFriend = async (req, res) => {
         deleted: false
     }).select("id fullName avatar");
     // console.log(users);
-    res.render("client/pages/users/not-friend.tsx", {
+    sendPageData(res, {
         pageTitle: "Danh sách người dùng",
         users: users
     })
@@ -59,7 +60,7 @@ module.exports.request = async (req, res) => {
         deleted: false
     }).select("id fullName avatar");
     // console.log(users);
-    res.render("client/pages/users/request.tsx", {
+    sendPageData(res, {
         pageTitle: "Lời mời đã gửi",
         users: users
     })
@@ -81,7 +82,7 @@ module.exports.accept = async (req, res) => {
         deleted: false
     }).select("id fullName avatar");
     // console.log(users);
-    res.render("client/pages/users/accept.tsx", {
+    sendPageData(res, {
         pageTitle: "Lời mời đã gửi",
         users: users
     })
@@ -101,15 +102,15 @@ module.exports.friends = async (req, res) => {
         },
         status: "active",
         deleted: false
-    }).select("id fullName avatar statusOnline");
-    for (user of users){
-        const friend = friends.find(friend=>friend.user_id==user.id);
+    }).select("fullName avatar statusOnline").lean();
+    for (const user of users){
+        const friend = friends.find(friend=>friend.user_id==user._id);
         if(friend){
             user.inforFriend = friend;
         }
     }
     // console.log(users);
-    res.render("client/pages/users/friends.tsx", {
+    sendPageData(res, {
         pageTitle: "Danh sách bạn bè",
         users: users
     })

@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const User = require("../../models/user.model");
 const systemConfig = require("../../config/system.js");
 const paginationHelper = require("../../helpers/pagination.js");
@@ -43,11 +44,10 @@ module.exports.index = async (req, res) => {
             .sort({ createdAt: "desc" })
             .limit(objectPagination.limitItem)
             .skip(objectPagination.skipItem)
-            .select("-password -tokenUser");
+            .select("fullName email avatar phone status cvFile");
 
-        res.render("admin/pages/client-user/index.tsx", {
+        sendPageData(res, {
             title: "Quản lý tài khoản user",
-            currentUrl: req.originalUrl,
             users: users,
             filterStatus: filterStatus,
             keyword: keyword,

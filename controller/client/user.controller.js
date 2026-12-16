@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const User = require("../../models/user.model");
 const md5 = require("md5");
 const SaveJob = require("../../models/saved-jobs.model");
@@ -18,7 +19,7 @@ const authCookieOptions = {
 };
 // [GET] /user/register
 module.exports.register = async (req, res) => {
-    res.render("client/pages/user/register.tsx", {
+    sendPageData(res, {
         pageTitle: "Đăng ký tài khoản"
     });
 }
@@ -51,7 +52,7 @@ module.exports.registerPost = async (req, res) => {
 }
 // [GET] /user/login
 module.exports.login = async (req, res) => {
-    res.render("client/pages/user/login.tsx", {
+    sendPageData(res, {
         pageTitle: "Đăng nhập"
     });
 }
@@ -238,7 +239,7 @@ module.exports.logout = async (req, res) => {
 }
 // [GET] /user/password/forgot
 module.exports.forgotPassword = async (req, res) => {
-    res.render("client/pages/user/forgot-password.tsx", {
+    sendPageData(res, {
         pageTitle: "Lấy lại mật khẩu"
     });
 }
@@ -274,7 +275,7 @@ module.exports.forgotPasswordPost = async (req, res) => {
 // [GET] /user/password/otp
 module.exports.otpPassword = async (req, res) => {
     const email = req.query.email;
-    res.render("client/pages/user/otp-password.tsx", {
+    sendPageData(res, {
         pageTitle: "Mã OTP",
         email: email
     });
@@ -301,7 +302,7 @@ module.exports.otpPasswordPost = async (req, res) => {
 }
 // [GET] /user/password/reset
 module.exports.resetPassword = async (req, res) => {
-    res.render("client/pages/user/reset-password.tsx", {
+    sendPageData(res, {
         pageTitle: "Đặt lại mật khẩu"
     });
 }
@@ -319,13 +320,13 @@ module.exports.resetPasswordPost = async (req, res) => {
 }
 // [GET] /user/info
 module.exports.info = async (req, res) => {
-    res.render("client/pages/user/info.tsx", {
+    sendPageData(res, {
         pageTitle: "Thông tin tài khoản"
     });
 }
 // [GET] /user/info/edit
 module.exports.edit = async (req, res) => {
-    res.render("client/pages/user/edit.tsx", {
+    sendPageData(res, {
         pageTitle: "Chỉnh sửa thông tin tài khoản"
     });
 }

@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Job = require("../../models/jobs.model");
 const Company = require("../../models/company.model");
 
@@ -13,7 +14,7 @@ module.exports.index = async (req, res) => {
         })
     ]);
 
-    res.render("client/pages/about/index.tsx", {
+    sendPageData(res, {
         pageTitle: "Giới thiệu",
         activeJobs: activeJobs,
         activeCompanies: activeCompanies

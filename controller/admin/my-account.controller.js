@@ -1,23 +1,22 @@
+const sendPageData = require("../../helpers/pageData");
 const Account = require("../../models/account.model.js");
 const systemConfig = require("../../config/system.js");
 // [GET] /admin/my-account
 module.exports.index = async (req, res) => {
     const account = await Account.findOne({
         _id: res.locals.user._id
-    })
+    }).select("fullName email phone avatar status createdAt");
     const role = res.locals.role;
-    res.render("admin/pages/my-account/index.tsx", {
+    sendPageData(res, {
         title: "Trang tài khoản của tôi",
         account: account,
-        currentUrl: req.originalUrl,
         role: role
     })
 }
 // [GET] /admin/my-account/edit
 module.exports.edit = async (req, res) => {
-    res.render("admin/pages/my-account/edit.tsx", {
+    sendPageData(res, {
         title: "Chỉnh sửa thông tin cá nhân",
-        user: res.locals.user
     })
 }
 // [PATCH] /admin/my-account/edit

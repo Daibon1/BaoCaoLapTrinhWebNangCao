@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Company = require("../../models/company.model");
 const Job = require("../../models/jobs.model");
 
@@ -25,7 +26,7 @@ module.exports.index = async (req, res) => {
         createdAt: "desc"
     });
 
-    res.render("client/pages/company/index.tsx", {
+    sendPageData(res, {
         pageTitle: "Công ty",
         companies: companies,
         keyword: keyword
@@ -52,7 +53,7 @@ module.exports.detail = async (req, res) => {
         position: "desc"
     }).limit(4);
 
-    res.render("client/pages/company/detail.tsx", {
+    sendPageData(res, {
         pageTitle: company.name,
         company: company,
         jobs: jobs

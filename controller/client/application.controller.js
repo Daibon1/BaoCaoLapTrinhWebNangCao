@@ -1,10 +1,11 @@
+const sendPageData = require("../../helpers/pageData");
 const Job = require("../../models/jobs.model");
 const Application = require("../../models/application.model");
 
 // [GET] /applications
 module.exports.index = async (req, res) => {
     if (!res.locals.user) {
-        return res.render("client/pages/application/index.tsx", {
+        return sendPageData(res, {
             pageTitle: "Công việc đã ứng tuyển",
             applications: []
         });
@@ -25,7 +26,7 @@ module.exports.index = async (req, res) => {
             }
         });
 
-        res.render("client/pages/application/index.tsx", {
+        sendPageData(res, {
             pageTitle: "Công việc đã ứng tuyển",
             applications: applications
         });
@@ -53,7 +54,7 @@ module.exports.add = async (req, res) => {
 
     if (application) {
         req.flash("error", "Bạn đã ứng tuyển công việc này rồi!");
-        return res.redirect(req.get("Referrer") || "/applications");
+        return res.redirect("/applications");
     }
 
     const job = await Job.findOne({
@@ -62,7 +63,7 @@ module.exports.add = async (req, res) => {
         status: "active"
     });
 
-    res.render("client/pages/application/add.tsx", {
+    sendPageData(res, {
         pageTitle: "Ứng tuyển công việc",
         job: job
     });

@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Job = require("../../models/jobs.model")
 const JobCategory = require("../../models/jobs-category.model.js");
 const Account = require("../../models/account.model.js");
@@ -67,15 +68,16 @@ module.exports.index = async (req, res) => {
     // end pagination
 
     // console.log(find);
-    const jobs = await Job.find(find)
+    const records = await Job.find(find)
         .sort(sort)
         .limit(objectPagination.limitItem)
         .skip(objectPagination.skipItem);
     // res.json(jobs);
+    const jobs = records.map(job => job.toObject());
     for (const job of jobs) {
         //Lấy ra tên người tạo
         const user = await Account.findOne({
-            _id: job.createdBy.account_id
+            _id: job.createdBy?.account_id
         });
         if (user) {
             job.accountFullName = user.fullName;
@@ -91,10 +93,8 @@ module.exports.index = async (req, res) => {
             }
         }
     }
-    res.render("admin/pages/job/index.tsx", {
+    sendPageData(res, {
         title: "Trang quản lý công việc",
-        message: 'Hello, world!',
-        currentUrl: req.originalUrl,
         jobs: jobs,
         filterStatus: filterStatus,
         keyword: keyword,
@@ -171,6 +171,8 @@ module.exports.changeMulti = async (req, res) => {
         return res.redirect(req.get("Referrer") || "/admin/job");
     }
 
+    const permission = type === "delete-all" ? "jobs-delete" : "jobs-edit";
+    if (!res.locals.role.permissions.includes(permission)) return res.sendStatus(403);
     ids = ids.split(", ");
     // console.log(ids);
     const updatedBy = {
@@ -301,9 +303,8 @@ module.exports.create = async (req, res) => {
         deleted: false
     });
     const newCategories = createTreeHelper.tree(categories);
-    res.render("admin/pages/job/create.tsx", {
+    sendPageData(res, {
         title: "Trang tạo công việc",
-        currentUrl: req.originalUrl,
         categories: newCategories
     })}
     else{
@@ -375,9 +376,8 @@ module.exports.edit = async (req, res) => {
             deleted: false
         });
         const newCategories = createTreeHelper.tree(categories);
-        res.render("admin/pages/job/edit.tsx", {
+        sendPageData(res, {
             title: "Cập nhật công việc",
-            currentUrl: req.originalUrl,
             job: job,
             categories: newCategories
         })
@@ -460,9 +460,8 @@ module.exports.detail = async (req, res) => {
         const category = await JobCategory.findOne({
             _id: job.category
         })
-        res.render("admin/pages/job/detail.tsx", {
+        sendPageData(res, {
             title: "Chi tiết công việc",
-            currentUrl: req.originalUrl,
             job: job,
             category: category
         })

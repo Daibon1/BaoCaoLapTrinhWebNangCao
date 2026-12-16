@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Application = require("../../models/application.model");
 const User = require("../../models/user.model");
 const Job = require("../../models/jobs.model");
@@ -68,6 +69,7 @@ module.exports.index = async (req, res) => {
     const keyword = req.query.keyword ? req.query.keyword.trim() : "";
 
     if (selectedJobId) {
+        if (!jobIds.some(id => String(id) === selectedJobId)) return res.sendStatus(403);
         baseFilter.jobId = selectedJobId;
     }
 
@@ -102,15 +104,14 @@ module.exports.index = async (req, res) => {
             .limit(objectPagination.limitItem)
             .skip(objectPagination.skipItem)
             .populate("jobId")
-            .populate("userId"),
+            .populate("userId", "fullName avatar email phone"),
         Application.countDocuments(baseFilter),
         Application.countDocuments({ ...baseFilter, status: "pending" }),
         Application.countDocuments({ ...baseFilter, status: "accepted" })
     ]);
     // console.log(applications);
-    res.render("admin/pages/user-approval/index.tsx", {
+    sendPageData(res, {
         pagetitle: "Duyệt ứng tuyển",
-        currentUrl: req.originalUrl,
         applications: applications,
         jobs: jobs,
         selectedJobId: selectedJobId,

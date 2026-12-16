@@ -1,61 +1,4 @@
-// const Job=require("../../models/jobs.model");
-// const Account = require("../../models/account.model");
-// const Job = require("../../models/jobs.model");
-// const JobCategory = require("../../models/jobs-category.model");
-// const Account = require("../../models/account.model");
-
-// module.exports.dashboard = async (req, res) => {
-
-//   const totalJob = await Job.countDocuments();
-
-//   const activeJob = await Job.countDocuments({
-//     status:"active"
-//   });
-
-//   const inactiveJob = await Job.countDocuments({
-//     status:"inactive"
-//   });
-
-//   const totalCategory = await JobCategory.countDocuments();
-
-//   const totalAccount = await Account.countDocuments();
-
-//   res.render("admin/pages/dashboard/index.tsx", {
-//     title: "Trang Dashboard",
-//     totalJob,
-//     activeJob,
-//     inactiveJob,
-//     totalCategory,
-//     totalAccount
-//   });
-// };
-// module.exports.dashboard = async (req,res)=>{
-
-//   const totalAccounts = await Account.countDocuments();
-//   const totalJobs = await Job.countDocuments();
-
-//   res.render("dashboard",{
-//     stats:{
-//       accounts: totalAccounts,
-//       jobs: totalJobs
-//     }
-//   });
-// };
-// module.exports.dashboard =async (req, res) => {
-//    const sumJob = await Job.countDocuments({deleted:false});
-//    const activeJob = await Job.countDocuments({deleted:false,status:'active'});
-//    const inactiveJob = await Job.countDocuments({deleted:false,status:'inactive'});
-//    res.render("admin/pages/dashboard/index.tsx", {
-//       title: "Trang Dashboard",
-//       message: 'Hello, world!',
-//       active:"active",
-//       activeJob:activeJob,
-//       inactiveJob:inactiveJob,
-//       sumJob:sumJob,
-//       currentUrl: req.originalUrl
-//    })
-//    // console.log(req.originalUrl);
-// }
+const sendPageData = require("../../helpers/pageData");
 const Job = require("../../models/jobs.model");
 const JobCategory = require("../../models/jobs-category.model");
 const Account = require("../../models/account.model");
@@ -160,9 +103,8 @@ module.exports.dashboard = async (req, res) => {
         RENDER
     ========================== */
 
-    res.render("admin/pages/dashboard/index.tsx", {
+    sendPageData(res, {
       title: "Trang Dashboard",
-      currentUrl: req.originalUrl,
       totalJob,
       activeJob,
       inactiveJob,

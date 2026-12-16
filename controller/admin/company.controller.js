@@ -1,3 +1,4 @@
+const sendPageData = require("../../helpers/pageData");
 const Company = require("../../models/company.model");
 const Account = require("../../models/account.model");
 // [GET] /admin/company/my-company
@@ -5,7 +6,7 @@ module.exports.index = async (req, res) => {
     const company = await Company.findOne({
         _id: res.locals.user.company_id
     });
-    res.render("admin/pages/company/index.tsx", {
+    sendPageData(res, {
         title: "Công ty",
         company: company
     })
@@ -16,7 +17,7 @@ module.exports.edit = async (req, res) => {
     const company = await Company.findOne({
         _id: id
     });
-    res.render("admin/pages/company/edit.tsx", {
+    sendPageData(res, {
         title: "Cập nhật công ty",
         company: company
     })
@@ -38,7 +39,7 @@ module.exports.editPatch = async (req, res) => {
 }
 // [GET] /admin/company/create
 module.exports.create = async (req, res) => {
-    res.render("admin/pages/company/create.tsx", {
+    sendPageData(res, {
         title: "Tạo công ty"
     })
 }

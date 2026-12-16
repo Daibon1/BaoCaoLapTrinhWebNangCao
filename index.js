@@ -56,16 +56,24 @@ app.use(express.json());
 //ghi đè method của form
 const methodOverride = require('method-override');
 app.use(methodOverride('_method'));
-// Biến toàn cục
-app.locals.prefixAdmin = 'admin';
-app.engine('tsx', require('./frontend/render-react'));
-app.set('view engine', 'tsx');
-app.set('views', path.join(__dirname, 'frontend'));
-//Dùng file tĩnh
-// console.log(__dirname);
-app.use(express.static(`${__dirname}/public`));
-route(app);
-routeAdmin(app);
+const apiMiddleware = require("./middlewares/api");
+app.set("json replacer", apiMiddleware.serialize);
+app.use(express.static(path.join(__dirname, "public")));
+
+const api = express.Router();
+api.use(apiMiddleware.pageRequest);
+route(api);
+routeAdmin(api);
+api.use((req, res) => res.status(404).json({ message: "Không tìm thấy API." }));
+api.use((error, req, res, next) => {
+  console.error(error);
+  res.status(500).json({ message: "Không tải được dữ liệu." });
+});
+app.use("/api", api);
+
+// Giữ URL callback đã đăng ký với các nhà cung cấp OAuth.
+app.get(/^\/user\/(google|github|facebook)(\/callback)?$/, api);
+
 server.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 })
