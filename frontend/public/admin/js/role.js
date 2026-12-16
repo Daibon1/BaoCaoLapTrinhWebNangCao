@@ -61,9 +61,9 @@ if (dataRecords) {
     records.forEach((record, index) => {
         const permissions = record.permissions;
         permissions.forEach(permission => {
-            const row = tablePermissions.querySelector(`[data-name="${permission}"]`);
-            const input = row.querySelectorAll("input")[index];
-            input.checked = true;
+            const row = tablePermissions.querySelector(`[data-name="${CSS.escape(permission)}"]`);
+            const input = row?.querySelectorAll("input")[index];
+            if (input) input.checked = true;
         });
     })
 }
