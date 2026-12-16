@@ -1,6 +1,6 @@
 # 💼 Website Tìm Kiếm Việc Làm
 
-Dự án môn học xây dựng website tìm kiếm việc làm fullstack với **Node.js, Express, MongoDB, React và TypeScript**. Hệ thống cung cấp các chức năng cho **Ứng viên** (tìm việc, lưu việc, nộp CV, quản lý hồ sơ, theo dõi ứng tuyển), **Nhà tuyển dụng** (đăng ký tài khoản, tạo hồ sơ công ty, đăng tin, duyệt hồ sơ ứng tuyển) và **Quản trị viên** (quản lý tài khoản, phân quyền, danh mục, công việc, người dùng và thống kê).
+Dự án môn học xây dựng website tìm kiếm việc làm fullstack với **Node.js, Express, MongoDB và React JavaScript**. Hệ thống cung cấp các chức năng cho **Ứng viên** (tìm việc, lưu việc, nộp CV, quản lý hồ sơ, theo dõi ứng tuyển), **Nhà tuyển dụng** (đăng ký tài khoản, tạo hồ sơ công ty, đăng tin, duyệt hồ sơ ứng tuyển) và **Quản trị viên** (quản lý tài khoản, phân quyền, danh mục, công việc, người dùng và thống kê).
 
 ---
 
@@ -47,12 +47,12 @@ Trang chủ, tìm kiếm việc làm, xem chi tiết tin tuyển dụng, lưu vi
 | Thành phần     | Công nghệ                                       | Lý do lựa chọn                                                                                           |
 | -------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Backend        | Node.js, Express 5                              | Xây dựng web server theo mô hình route/controller rõ ràng, dễ mở rộng chức năng client, admin và API.    |
-| Render         | React DOM Server                                | Express truyền dữ liệu từ controller vào các trang React và trả HTML từ máy chủ.                        |
+| Hiển thị | React DOM, React Router | Trình duyệt tải dữ liệu JSON từ Express qua `/api` và hiển thị trang theo URL. |
 | Database       | MongoDB, Mongoose                               | Lưu dữ liệu linh hoạt cho job, user, company, application; hỗ trợ schema, populate, timestamps và index. |
-| Authentication | Cookie token, express-session, Passport         | Phù hợp với luồng web server-rendered; hỗ trợ đăng nhập thường, Google OAuth và Facebook OAuth.          |
+| Authentication | Cookie token, express-session, Passport         | Dùng cookie cùng nguồn cho đăng nhập thường và OAuth.          |
 | Upload         | Multer memory, Cloudinary, streamifier          | Upload avatar, logo, thumbnail và CV PDF trực tiếp lên Cloudinary, không phụ thuộc lưu file local.       |
 | Email          | Brevo Transactional Email API                   | Gửi OTP quên mật khẩu và email thông báo trạng thái hồ sơ ứng tuyển qua HTTP API, phù hợp khi deploy.    |
-| Frontend       | React, TypeScript, CSS-in-JS, FontAwesome        | Trang TSX và mô-đun định kiểu TypeScript trong `frontend/`.                                                   |
+| Frontend | React, JavaScript, Vite, Tailwind CSS 4, FontAwesome | Mã JSX trong `frontend/src/` và tài nguyên tĩnh trong `frontend/public/`. |
 | Editor         | TinyMCE                                         | Soạn thảo nội dung mô tả công việc với trình soạn thảo rich text.                                        |
 | Test           | Jest, Supertest, mongodb-memory-server          | Kiểm thử validator, helper, model và integration mà không cần database thật.                             |
 | Deploy         | Railway, Render                                | Deploy chính trên Railway; Render là website phụ/dự phòng.                                               |
@@ -81,9 +81,11 @@ Link đăng nhập admin/employer:
 
 ### Nền tảng triển khai
 
-Dự án ưu tiên deploy trên **Railway** vì đây là ứng dụng Express server-rendered chạy liên tục với MongoDB Atlas, session, cookie, OAuth và upload Cloudinary. Railway được dùng làm môi trường chính để demo và kiểm thử các luồng client/admin.
+Backend Express chạy trên **Railway** với MongoDB Atlas, session, cookie, OAuth và upload Cloudinary. Các lệnh dưới đây áp dụng cho backend.
 
 Dự án cũng được deploy phụ trên **Render** để dự phòng và đối chiếu khi demo. Railway vẫn là môi trường chính; Render là link phụ.
+
+Frontend được triển khai riêng. Chạy `npm ci` rồi `npm run build` trong `frontend/` và phục vụ thư mục `frontend/dist/`. Cấu hình reverse proxy trên cùng tên miền để chuyển `/api/`, `/socket.io/` (kèm WebSocket), `/uploads/`, `/tinymce/` và các đường dẫn OAuth `/user/google`, `/user/github`, `/user/facebook` cùng callback về Express. Với các URL trang React, trả về `index.html` khi tải lại trực tiếp. Đặt `BASE_URL` thành địa chỉ công khai của frontend và đăng ký callback tương ứng.
 
 **Cấu hình Railway chính:**
 
@@ -292,35 +294,31 @@ webnc2/
 │   ├── createTree.js                   # Tạo cây danh mục
 │   └── checkNumber.js                  # Kiểm tra số
 │
-├── frontend/                           # Giao diện React và TypeScript
-│   ├── render-react.js                 # Tích hợp render React với Express
-│   ├── view-types.ts                   # Kiểu dữ liệu truyền vào các trang
-│   ├── tsconfig.json                   # Cấu hình kiểm tra kiểu
-│   ├── styles/                         # Component StyleSheet và font dùng chung
-│   ├── client/
-│   │   ├── layouts/
-│   │   ├── partials/
-│   │   ├── mixins/
-│   │   └── pages/
-│   │
-│   └── admin/
-│       ├── layouts/
-│       ├── partials/
-│       ├── mixins/
-│       └── pages/
+├── frontend/                           # Ứng dụng React JavaScript và Tailwind CSS
+│   ├── public/                         # Font, ảnh và script cần URL cố định
+│   ├── src/
+│   │   ├── assets/                     # Tài nguyên được Vite đóng gói
+│   │   ├── components/                 # common, client và admin
+│   │   ├── layouts/                    # ClientLayout, AdminLayout và AuthLayout
+│   │   ├── pages/                      # Các trang client và admin
+│   │   ├── features/                   # auth, chat, jobs và savedJobs
+│   │   ├── routes/                     # React Router và kiểm tra quyền hiển thị
+│   │   ├── services/                   # Yêu cầu JSON và địa chỉ gửi biểu mẫu
+│   │   ├── hooks/                      # Đăng nhập, lọc việc và xem trước ảnh
+│   │   ├── stores/                     # SessionContext từ dữ liệu Express
+│   │   ├── utils/                      # Định dạng ngày và lương
+│   │   ├── constants/                  # Liên kết điều hướng
+│   │   ├── styles/                     # Tailwind và CSS dùng chung
+│   │   ├── App.jsx                     # RouterProvider
+│   │   └── main.jsx                    # Khởi tạo React
+│   ├── .env.example                    # Mẫu cấu hình API_TARGET
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js                  # Tailwind và proxy tới Express
 │
-├── public/                             # Static assets
-│   ├── js/                             # JS client
-│   ├── admin/
-│   │   └── js/                         # JS admin
-│   ├── fonts/                          # Tệp font và giấy phép
-│   ├── images/                         # Ảnh/logo hệ thống
-│   └── uploads/                        # File upload local cũ/nội bộ
+├── public/uploads/                     # Tệp tải lên do Express phục vụ
 │
-├── tests/                              # Kiểm thử
-│   ├── setup.js                        # MongoMemoryServer setup
-│   ├── unit/                           # Unit test
-│   └── integration/                    # Integration test
+├── tests/page-api.test.js              # Kiểm tra dữ liệu JSON, chuyển trang và quyền
 │
 └── documents/                          # Tài liệu README/SRS
     ├── README.md
@@ -474,7 +472,7 @@ webnc2/
 
 ### Yêu cầu hệ thống
 
-- Node.js và npm
+- Node.js 22.12 trở lên và npm
 - MongoDB local hoặc MongoDB Atlas
 - Tài khoản Cloudinary để upload ảnh/CV
 - Tài khoản Brevo và API key để gửi email OTP/thông báo
@@ -492,7 +490,8 @@ cd webnc2
 **2. Cài dependencies Node.js:**
 
 ```bash
-npm install
+npm ci
+npm --prefix frontend ci
 ```
 
 **3. Tạo file `.env` tại thư mục gốc:**
@@ -501,7 +500,7 @@ npm install
 PORT=3000
 MONGO_URL=mongodb://127.0.0.1:27017/webnc2
 SESSION_SECRET=your_session_secret
-BASE_URL=http://localhost:3000
+BASE_URL=http://localhost:5173
 
 CLOUD_NAME=your_cloud_name
 CLOUD_KEY=your_cloud_key
@@ -520,30 +519,50 @@ FACEBOOK_APP_SECRET=your_facebook_app_secret
 
 **4. Khởi động MongoDB nếu dùng local.**
 
-**5. Chạy server:**
+**5. Chạy hai tiến trình từ thư mục gốc**
+
+Trong terminal thứ nhất, khởi động API Express trên cổng 3000.
 
 ```bash
 npm start
 ```
 
+Trong terminal thứ hai, khởi động React trên cổng 5173.
+
+```bash
+npm --prefix frontend run dev
+```
+
+Vite mặc định chuyển yêu cầu đến `http://127.0.0.1:3000`. Nếu backend dùng cổng khác, sao chép `frontend/.env.example` thành `frontend/.env` và sửa `API_TARGET`, hoặc đặt biến môi trường `API_TARGET` trước khi chạy Vite. Ví dụ trong PowerShell, dùng `$env:API_TARGET="http://127.0.0.1:4000"`.
+
+React Router tải trang bằng `GET /api/<đường-dẫn-trang>` và giữ nguyên query string. Ví dụ `/search?keyword=React` lấy dữ liệu từ `/api/search?keyword=React`. Các biểu mẫu ghi dữ liệu gửi tới `/api/` và sử dụng chuyển hướng HTTP để giữ cookie, thông báo và tải tệp.
+
 **6. Truy cập website:**
 
 | Trang                       | URL                                       |
 | --------------------------- | ----------------------------------------- |
-| 🌐 Trang chủ                | `http://localhost:3000/`                  |
-| 🔎 Danh sách việc làm       | `http://localhost:3000/jobs`              |
-| 🏢 Danh sách công ty        | `http://localhost:3000/company`           |
-| 👤 Đăng nhập ứng viên       | `http://localhost:3000/user/login`        |
-| 📝 Đăng ký ứng viên         | `http://localhost:3000/user/register`     |
-| 🏢 Đăng ký nhà tuyển dụng   | `http://localhost:3000/employer/register` |
-| 🔐 Đăng nhập admin/employer | `http://localhost:3000/admin/auth/login`  |
-| 📊 Dashboard admin          | `http://localhost:3000/admin/dashboard`   |
-| 🔌 API job admin            | `http://localhost:3000/admin/api/job`     |
+| 🌐 Trang chủ                | `http://localhost:5173/`                  |
+| 🔎 Danh sách việc làm       | `http://localhost:5173/jobs`              |
+| 🏢 Danh sách công ty        | `http://localhost:5173/company`           |
+| 👤 Đăng nhập ứng viên       | `http://localhost:5173/user/login`        |
+| 📝 Đăng ký ứng viên         | `http://localhost:5173/user/register`     |
+| 🏢 Đăng ký nhà tuyển dụng   | `http://localhost:5173/employer/register` |
+| 🔐 Đăng nhập admin/employer | `http://localhost:5173/admin/auth/login`  |
+| 📊 Dashboard admin          | `http://localhost:5173/admin/dashboard`   |
+| 🔌 API job admin            | `http://localhost:5173/api/admin/job`     |
+
+Để thêm trang, tạo component trong `frontend/src/pages/client/` hoặc `frontend/src/pages/admin/`, khai báo đường dẫn và import động trong `routes/clientRoutes.js` hoặc `routes/adminRoutes.js`. Loader trong `services/api.js` lấy JSON theo URL. Express kiểm tra quyền trước khi trả dữ liệu. `ProtectedRoute` chỉ kiểm soát phần hiển thị của trang quản trị.
+
+### Viết giao diện với React và Tailwind CSS
+
+Trong JSX, đặt các lớp Tailwind vào `className`, ví dụ `className="tw:flex tw:items-center tw:gap-2"`. Tiền tố `tw:` giúp phân biệt với Bootstrap. Dự án giữ phần reset của Bootstrap và không bật Tailwind Preflight.
+
+Khai báo màu dùng chung trong `frontend/src/styles/index.css`. Các tệp CSS theo trang dùng `@reference` để truy cập theme và `@apply` để dùng lại utility. Vite biên dịch CSS trước khi React nạp kiểu của từng trang qua `?inline`.
 
 ### Lệnh kiểm thử
 
 ```bash
-npm run typecheck
+npm --prefix frontend run build
 npm test
 npm run test:watch
 npm run test:coverage
