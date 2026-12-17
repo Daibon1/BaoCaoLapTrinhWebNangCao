@@ -20,7 +20,7 @@ function DashboardPage({
     <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl}>
       {() => (
         <div className="dashboard-page tw:p-4 tw:text-ink">
-          <div className="dashboard-hero tw:flex tw:items-stretch tw:justify-between tw:gap-5 tw:p-6 tw:mb-4.5 tw:rounded-[16px] tw:text-white">
+          <div className={`dashboard-hero tw:flex tw:items-stretch tw:justify-between tw:gap-5 tw:p-6 tw:mb-4.5 tw:rounded-[16px] ${isEmployer ? "dashboard-hero--employer" : "tw:text-white"}`}>
             <div className="dashboard-hero__content">
               <span className="dashboard-hero__badge tw:inline-flex tw:items-center tw:gap-2 tw:py-[7px] tw:px-2.5 tw:rounded-[999px] tw:text-[13px] tw:font-semibold">
                 <i className="fa-solid fa-chart-line" />
