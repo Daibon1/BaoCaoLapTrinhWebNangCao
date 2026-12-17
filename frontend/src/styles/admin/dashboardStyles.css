@@ -47,6 +47,7 @@
 
 .dashboard-hero--employer {
   @apply tw:text-ink;
+  background-color: #cfedff;
 }
 
 .dashboard-hero--employer .dashboard-hero__content p,
