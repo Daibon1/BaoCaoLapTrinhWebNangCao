@@ -1,9 +1,20 @@
 @reference "../../styles/index.css";
 
+.skip-content:focus {
+  position: fixed;
+  z-index: 1000;
+  inset: 8px auto auto 8px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  color: white;
+  background: var(--dds-blue);
+}
+
 .site-header {
   z-index: 999;
-  background: #fff;
-  border-bottom: 1px solid #dbe3f0;
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--dds-line);
 }
 
 .site-header a, .site-menu summary {
@@ -16,13 +27,14 @@
 }
 
 .site-header__brand {
+  min-height: 44px;
   font-size: 1.32rem;
   font-weight: 750;
   letter-spacing: -0.02em;
 }
 
 .site-header__mark {
-  background: #edf1ff;
+  background: var(--dds-sky);
 }
 
 .site-header__mark img {
@@ -38,12 +50,12 @@
   @apply tw:gap-2 tw:shrink-0;
 }
 
-.site-header__links a:hover, .site-header__login:hover {
-  @apply tw:text-[#2348d4];
+.site-header__links a[aria-current], .site-menu__links a[aria-current], .site-header__links a:hover, .site-header__login:hover {
+  @apply tw:text-brand;
 }
 
 .site-header__saved, .site-header__login, .site-header__register, .site-menu summary {
-  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[7px] tw:min-h-10.5 tw:py-0 tw:px-2.5 tw:rounded-[9px] tw:whitespace-nowrap;
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[7px] tw:min-h-11 tw:py-0 tw:px-2.5 tw:rounded-[9px] tw:whitespace-nowrap;
   font-weight: 650;
 }
 
@@ -61,12 +73,12 @@
 }
 
 .site-menu summary:hover, .site-menu[open] summary {
-  @apply tw:text-[#2348d4];
-  background: #edf1ff;
+  @apply tw:text-brand;
+  background: var(--dds-sky);
 }
 
 .site-header__count {
-  background: #edf1ff;
+  background: var(--dds-sky);
   font-size: .8rem;
 }
 
@@ -120,9 +132,9 @@
 }
 
 .site-menu__search button {
-  @apply tw:min-w-11 tw:min-h-11 tw:py-0 tw:px-2 tw:rounded-[7px] tw:text-[#2348d4];
+  @apply tw:min-w-11 tw:min-h-11 tw:py-0 tw:px-2 tw:rounded-[7px] tw:text-brand;
   border: 0;
-  background: #edf1ff;
+  background: var(--dds-sky);
 }
 
 .site-menu__links a {
@@ -131,8 +143,8 @@
 }
 
 .site-menu__links a:hover {
-  @apply tw:text-[#2348d4];
-  background: #edf1ff;
+  @apply tw:text-brand;
+  background: var(--dds-sky);
 }
 
 .site-header :is(a, button, input, summary):focus-visible {
@@ -189,5 +201,36 @@
 
   .site-menu summary {
     @apply tw:w-11 tw:p-0;
+  }
+}
+
+.site-header__links a {
+  position: relative;
+  padding: 12px 0;
+}
+
+.site-header__links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s var(--dds-ease);
+}
+
+.site-header__links a:is([aria-current], :hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 620px) {
+  .site-menu__panel {
+    position: fixed;
+    inset: 60px 0 auto;
+    width: 100%;
+    max-height: calc(100dvh - 60px);
+    border-radius: 0 0 18px 18px;
+    padding: 16px;
   }
 }

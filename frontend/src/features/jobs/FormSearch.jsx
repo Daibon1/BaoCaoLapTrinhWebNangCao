@@ -3,7 +3,13 @@ import JobGrid from "./JobLayout";
 import Pagination from "../../components/client/Pagination";
 
 function FormSearch({ miniSavedJobs, keyword, jobs, filterLocation, filterType, pagination }) {
-  const { query, submit, clearFilters, sort, sortBy, goToPage } = useJobFilters();
+  const { query, submit, clearFilters, removeFilter, sort, sortBy, goToPage } = useJobFilters();
+  const activeFilters = [
+    ["keyword", keyword],
+    ["location", filterLocation.find(item => item.selected)?.name],
+    ["type", filterType.find(item => item.selected)?.name],
+  ].filter(([, value]) => value);
+
   return (
     <div key={query} className="jobpro-page">
       <section className="jobpro-hero">
@@ -57,6 +63,15 @@ function FormSearch({ miniSavedJobs, keyword, jobs, filterLocation, filterType, 
               <button type="button" onClick={() => sortBy("")} title="Xóa sắp xếp"><i className="fa-solid fa-xmark" /></button>
             </div>
           </div>
+          {activeFilters.length > 0 && (
+            <div className="jobpro-chips" aria-label="Điều kiện tìm kiếm">
+              {activeFilters.map(([key, label]) => (
+                <button type="button" key={key} onClick={() => removeFilter(key)} aria-label={`Bỏ lọc ${label}`}>
+                  {label} <i className="fa-solid fa-xmark" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          )}
           {jobs?.length ? (
             <><JobGrid miniSavedJobs={miniSavedJobs} jobs={jobs} /><Pagination onPageChange={goToPage} pagination={pagination} /></>
           ) : (

@@ -48,12 +48,11 @@ function Footer({ user }) {
           </div>
           <div className="client-footer__group tw:flex tw:flex-col tw:gap-2">
             <h3>Liên hệ</h3>
-            <span>support@ddsjobs.vn</span>
-            <span>024 1234 5678</span>
+            <a href="mailto:support@ddsjobs.vn">support@ddsjobs.vn</a>
           </div>
         </div>
       </div>
-      <div className="client-footer__bottom tw:max-w-306 tw:my-0 tw:mx-auto tw:flex tw:justify-between tw:gap-3 tw:text-subtle tw:text-[13px]">
+      <div className="client-footer__bottom tw:max-w-306 tw:my-0 tw:mx-auto tw:flex tw:justify-between tw:gap-3 tw:text-[#b9c9dd] tw:text-[14px]">
         <span>© 2026 DDS Jobs. All rights reserved.</span>
         <span>Nền tảng tuyển dụng trực tuyến</span>
       </div>

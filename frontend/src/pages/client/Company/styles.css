@@ -1,80 +1,18 @@
 @reference "../../../styles/index.css";
 
-.client-company-page {
-  padding: 22px 18px 46px;
-}
-
-.company-hero {
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
-  border: 1px solid #e2e8f0;
-  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
-    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 40%),
-    #fff;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
-}
-
-.company-hero__eyebrow {
-  background: #ecfdf5;
-}
-
-.company-hero h1 {
-  @apply tw:text-ink tw:text-[32px] tw:leading-[1.25] tw:font-bold;
-  margin: 12px 0 0;
-}
-
-.company-hero p {
-  @apply tw:max-w-155 tw:text-muted tw:text-[15px] tw:leading-[1.7];
-  margin: 10px 0 0;
-}
-
-.company-search {
-  border: 1px solid #d7dde8;
-  background: #fff;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, .08);
-}
-
-.company-search__field i {
-  @apply tw:absolute tw:left-[13px] tw:text-subtle;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.company-search input {
-  @apply tw:w-full tw:h-11 tw:text-ink tw:text-[14px];
-  padding: 0 12px 0 40px;
-  border: 0;
-  outline: 0;
-  font-family: inherit;
-}
-
-.company-search button {
-  @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-12.5 tw:py-0 tw:px-5.5 tw:rounded-[8px] tw:text-white tw:text-[15px] tw:font-bold;
-  border: 0;
-  background: #3b82f6;
-  font-family: inherit;
-  box-shadow: 0 14px 28px rgba(59, 130, 246, .28);
-  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
-}
-
-.company-search button:hover {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 18px 34px rgba(37, 99, 235, .34);
-}
-
 .company-section__head h2 {
   @apply tw:text-ink tw:text-[23px] tw:leading-[1.35] tw:font-bold;
   margin: 6px 0 0;
 }
 
 .company-grid {
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
 }
 
 .company-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  box-shadow: var(--dds-shadow);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
@@ -86,7 +24,8 @@
 
 .company-card__logo-wrap {
   flex: 0 0 60px;
-  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
 }
 
@@ -113,7 +52,7 @@
 
 .company-card__meta span {
   @apply tw:inline-flex tw:items-center tw:gap-[7px] tw:min-h-7.5 tw:py-0 tw:px-2.5 tw:rounded-[8px] tw:text-brand tw:text-[13px] tw:font-semibold;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .company-card__meta > i {
@@ -127,7 +66,7 @@
 
 .company-empty > i {
   @apply tw:w-12 tw:h-12 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand tw:text-[18px];
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .company-empty h2 {
@@ -142,59 +81,32 @@
 
 .company-empty a {
   @apply tw:inline-flex tw:items-center tw:justify-center tw:min-h-10 tw:py-0 tw:px-3.5 tw:rounded-[8px] tw:text-white tw:text-[14px] tw:font-semibold tw:no-underline;
-  background: #0d6efd;
-}
-
-@media (max-width: 900px) {
-  .company-hero {
-    @apply tw:p-6;
-    grid-template-columns: 1fr;
-  }
+  background: var(--dds-blue);
 }
 
 @media (max-width: 600px) {
-  .client-company-page {
-    padding: 16px 10px 34px;
-  }
-
-  .company-hero {
-    @apply tw:p-4.5;
-  }
-
-  .company-hero h1 {
-    @apply tw:text-[27px];
-  }
-
-  .company-search,
   .company-section__head {
     @apply tw:items-stretch tw:flex-col;
-  }
-
-  .company-search button {
-    @apply tw:w-full;
   }
 }
 
 .company-detail {
-  padding: 22px 18px 46px;
+  padding: 28px var(--dds-gutter) 52px;
 }
 
 .company-detail__hero {
   grid-template-columns: 116px minmax(0, 1fr);
-  border: 1px solid #e2e8f0;
-  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
-    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 40%),
-    #fff;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+  border-radius: var(--dds-radius);
+  background: var(--dds-sky);
 }
 
 .company-detail__logo {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
 }
 
 .company-detail__logo img {
-  @apply tw:w-21 tw:h-21 tw:object-contain;
+  @apply tw:w-full tw:h-full tw:p-1 tw:object-contain;
 }
 
 .company-detail__name {
@@ -211,7 +123,7 @@
 
 .company-detail__meta span {
   @apply tw:inline-flex tw:items-center tw:gap-[7px] tw:min-h-8 tw:py-0 tw:px-[11px] tw:rounded-[8px] tw:text-brand tw:text-[13px] tw:font-semibold;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .company-detail__body {
@@ -221,9 +133,9 @@
 
 .company-box {
   @apply tw:p-5.5 tw:rounded-[8px];
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  box-shadow: var(--dds-shadow);
 }
 
 .company-box--sticky {
@@ -233,7 +145,7 @@
 .company-box__head i {
   @apply tw:w-9 tw:h-9 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand;
   flex: 0 0 36px;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .company-box__head h2 {
@@ -265,7 +177,7 @@
 }
 
 .company-detail-job {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
   transition: transform .2s ease, border-color .2s ease, background .2s ease;
 }
@@ -306,7 +218,7 @@
 
 @media (max-width: 600px) {
   .company-detail {
-    padding: 16px 10px 34px;
+    padding: 16px var(--dds-gutter) 34px;
   }
 
   .company-detail__hero {

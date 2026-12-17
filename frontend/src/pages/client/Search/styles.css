@@ -12,7 +12,7 @@
 
 .client-search-empty i {
   @apply tw:w-12 tw:h-12 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand tw:text-[18px];
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .client-search-empty h2 {
@@ -27,7 +27,7 @@
 
 .client-search-empty a {
   @apply tw:inline-flex tw:items-center tw:justify-center tw:min-h-10 tw:py-0 tw:px-3.5 tw:rounded-[8px] tw:text-white tw:text-[14px] tw:font-semibold tw:no-underline;
-  background: #0d6efd;
+  background: var(--dds-blue);
 }
 
 @media (max-width: 576px) {

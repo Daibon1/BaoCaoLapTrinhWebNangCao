@@ -22,8 +22,9 @@ function ClientLayout({ children, pageTitle, styles, scripts, user, keyword, lay
         {styles}
         <style>{jobDisplayStyles}</style>
       </>, document.head)}
+      <a className="skip-content visually-hidden-focusable" href="#main-content">Đến nội dung chính</a>
       <Header keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} />
-      <div className="main">{children}</div>
+      <div id="main-content" className="main" tabIndex={-1}>{children}</div>
       <Footer user={user} />
       <Script src="/socket.io/socket.io.js" />
       <Script src="/js/socket.js" />

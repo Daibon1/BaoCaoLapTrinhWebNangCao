@@ -5,7 +5,7 @@ import { Fragment } from "react";
 function CompanyDetailPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, company, jobs }) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<style>{companyStyles}</style>}>
-      <div className="company-detail tw:max-w-295 tw:my-0 tw:mx-auto">
+      <div className="company-detail tw:max-w-306 tw:my-0 tw:mx-auto">
         <section className="company-detail__hero tw:grid tw:gap-5.5 tw:items-center tw:p-8 tw:rounded-[8px]">
           <div className="company-detail__logo tw:w-29 tw:h-29 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px]">
             {company.logo ? (

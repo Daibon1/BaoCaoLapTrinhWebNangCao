@@ -27,6 +27,7 @@ export function useJobFilters() {
     submit,
     sortBy,
     sort: params.has("sortKey") ? [params.get("sortKey"), params.get("sortValue")].join("-") : "",
+    removeFilter: key => update({ [key]: "" }),
     clearFilters: () => update({ location: "", type: "" }),
     goToPage: page => update({ page }),
     query: params.toString(),

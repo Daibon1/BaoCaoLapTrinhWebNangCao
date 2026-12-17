@@ -5,17 +5,16 @@ import { Fragment } from "react";
 function CompanyPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, companies }) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<style>{companyStyles}</style>}>
-      <div className="client-company-page tw:max-w-295 tw:my-0 tw:mx-auto">
-        <section className="company-hero tw:grid tw:gap-6 tw:items-center tw:p-8 tw:rounded-[8px]">
-          <div className="company-hero__content">
-            <span className="company-hero__eyebrow tw:inline-flex tw:items-center tw:min-h-7 tw:py-[5px] tw:px-2.5 tw:rounded-[8px] tw:text-[#047857] tw:text-[12px] tw:font-semibold">Công ty tuyển dụng</span>
-            <h1>Khám phá các công ty đang tuyển dụng</h1>
-            <p>Tìm hiểu môi trường làm việc, quy mô công ty và các cơ hội đang mở trên DDS Jobs.</p>
+      <div className="client-company-page">
+        <section className="jobpro-hero">
+          <div className="jobpro-hero__content">
+            <h1>Công ty tuyển dụng</h1>
+            <p>Xem thông tin công ty và các vị trí đang tuyển.</p>
           </div>
-          <form className="company-search tw:flex tw:items-center tw:gap-2.5 tw:p-2 tw:rounded-[8px]" action="/company" method="GET">
-            <div className="company-search__field tw:relative tw:flex-1 tw:min-w-0">
+          <form className="jobpro-search" action="/company" method="GET">
+            <div className="jobpro-search__field">
               <i className="fa-solid fa-magnifying-glass" />
-              <input type="text" name="keyword" placeholder="Tìm theo tên công ty, địa điểm..." defaultValue={keyword} />
+              <input type="text" name="keyword" aria-label="Tên công ty hoặc địa điểm" placeholder="Tìm theo tên công ty, địa điểm..." defaultValue={keyword} />
             </div>
             <button type="submit">
               <span>Tìm kiếm</span>
@@ -44,9 +43,9 @@ function CompanyPage({ pageTitle, user, keyword, layoutProductsCategory, miniSav
                     <div className="company-card__top tw:flex tw:items-start tw:gap-3.5">
                       <div className="company-card__logo-wrap tw:w-15 tw:h-15 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px]">
                         {company.logo ? (
-                          <img className="company-card__logo tw:w-11.5 tw:h-11.5 tw:object-contain" src={company.logo || undefined} alt={company.name} />
+                          <img className="company-card__logo tw:w-full tw:h-full tw:object-contain" src={company.logo || undefined} alt={company.name} />
                         ) : (
-                          <img className="company-card__logo tw:w-11.5 tw:h-11.5 tw:object-contain" src="/images/dds_job_logo.svg" alt={company.name} />
+                          <img className="company-card__logo tw:w-full tw:h-full tw:object-contain" src="/images/dds_job_logo.svg" alt={company.name} />
                         )}
                       </div>
                       <div className="company-card__info tw:min-w-0">

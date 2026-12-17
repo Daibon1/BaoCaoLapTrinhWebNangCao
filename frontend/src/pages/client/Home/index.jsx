@@ -13,10 +13,11 @@ function HomePage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJ
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<style>{homeStyles}</style>}>
       <AlertSuccess time={2000} messages={messages} />
       <AlertError time={2000} messages={messages} />
-      <main className="career-home tw:max-w-306 tw:my-0 tw:mx-auto">
-        <section className="career-hero tw:grid tw:items-center tw:rounded-[26px]" aria-labelledby="career-title">
+      <main className="career-home">
+        <section className="career-hero" aria-labelledby="career-title">
           <div className="career-hero__content">
-            <h1 id="career-title">Tìm việc <span>phù hợp với bạn</span></h1>
+            <a className="career-jump" href="#career-recent">Việc làm mới nhất <i className="fa-solid fa-arrow-down" aria-hidden="true" /></a>
+            <h1 id="career-title">Tìm việc theo <span>kỹ năng của bạn</span></h1>
             <label className="career-search-label" htmlFor="career-keyword">Vị trí, kỹ năng hoặc công ty</label>
             <form className="career-search tw:flex tw:items-center tw:gap-2 tw:w-full tw:max-w-127.5 tw:rounded-[14px] tw:p-1.5" action="/search" method="GET" role="search" aria-label="Tìm kiếm việc làm">
               <div className="career-search__field tw:flex tw:items-center tw:flex-1 tw:min-w-0 tw:gap-2.5 tw:pl-3">
@@ -37,7 +38,7 @@ function HomePage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJ
               {cities.map(city => <a key={city} href={`/jobs?location=${encodeURIComponent(city)}`}>{city}</a>)}
             </nav>
           </div>
-          <div className="career-hero__photo tw:overflow-hidden tw:rounded-[18px] tw:bg-[#c6d2ed]">
+          <div className="career-hero__photo">
             <img src={teamPhoto} alt="" width="900" height="600" fetchPriority="high" />
           </div>
         </section>

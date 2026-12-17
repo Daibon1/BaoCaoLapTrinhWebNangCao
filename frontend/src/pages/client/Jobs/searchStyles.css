@@ -8,9 +8,9 @@
 
 .jobpro-filter {
   @apply tw:sticky tw:top-22 tw:p-5 tw:rounded-[8px];
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  box-shadow: var(--dds-shadow);
 }
 
 .jobpro-filter__head {
@@ -19,7 +19,7 @@
 
 .jobpro-filter__head i {
   @apply tw:w-9 tw:h-9 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .jobpro-filter__head h2 {
@@ -110,7 +110,7 @@
 .jobpro-content .page-link:hover {
   @apply tw:text-white;
   background: var(--career-blue);
-  border-color: #0d6efd;
+  border-color: var(--dds-blue);
 }
 
 .jobpro-empty {
@@ -121,7 +121,7 @@
 
 .jobpro-empty i {
   @apply tw:w-12 tw:h-12 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand tw:text-[18px];
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .jobpro-empty h2 {
@@ -178,4 +178,30 @@
   .jobpro-filter select {
     padding-inline: 5px;
   }
+}
+
+.jobpro-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.jobpro-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid #c3dafa;
+  border-radius: 24px;
+  background: var(--dds-sky);
+  color: #174185;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.jobpro-chips button:hover {
+  background: #d0e6ff;
 }

@@ -10,12 +10,12 @@ function AboutPage({ activeJobs, activeCompanies, ...layout }) {
 
 function AboutContent({ activeJobs, activeCompanies }) {
   return (
-    <div className="about-page tw:max-w-295 tw:my-0 tw:mx-auto">
+    <div className="about-page tw:max-w-306 tw:my-0 tw:mx-auto">
       <section className="about-hero tw:grid tw:gap-7 tw:items-stretch tw:p-9.5 tw:rounded-[8px]">
         <div className="about-hero__content tw:flex tw:flex-col tw:justify-center">
           <span className="about-eyebrow tw:inline-flex tw:items-center tw:min-h-7 tw:py-[5px] tw:px-2.5 tw:rounded-[8px] tw:text-[#047857] tw:text-[12px] tw:font-semibold tw:leading-[1.35]">DDS Jobs</span>
-          <h1>Kết nối ứng viên phù hợp với cơ hội việc làm đáng tin cậy</h1>
-          <p>DDS Jobs giúp ứng viên tìm kiếm, lưu và ứng tuyển công việc nhanh hơn; đồng thời hỗ trợ nhà tuyển dụng quản lý hồ sơ rõ ràng hơn trong một hệ thống thống nhất.</p>
+          <h1>Tìm việc và tuyển người trên DDS Jobs</h1>
+          <p>Ứng viên có thể xem tin, lưu việc và theo dõi hồ sơ đã gửi. Nhà tuyển dụng đăng tin và duyệt hồ sơ theo từng vị trí.</p>
           <div className="about-hero__actions tw:flex tw:flex-wrap tw:gap-2.5 tw:mt-6">
             <a className="about-btn about-btn--primary" href="/jobs">
               <i className="fa-solid fa-magnifying-glass" />
@@ -38,12 +38,12 @@ function AboutContent({ activeJobs, activeCompanies }) {
           <div className="about-mini-grid tw:grid tw:gap-3">
             <div className="about-mini-card tw:p-4">
               <i className="fa-solid fa-briefcase" />
-              <strong>{activeJobs}+</strong>
+              <strong>{activeJobs}</strong>
               <span>Việc làm đang mở</span>
             </div>
             <div className="about-mini-card tw:p-4">
               <i className="fa-solid fa-building" />
-              <strong>{activeCompanies}+</strong>
+              <strong>{activeCompanies}</strong>
               <span>Công ty hoạt động</span>
             </div>
           </div>

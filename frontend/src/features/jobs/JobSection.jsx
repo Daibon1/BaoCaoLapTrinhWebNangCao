@@ -4,8 +4,8 @@ export default function JobSection({ id, title, jobs, href, savedIds }) {
   const activeJobs = jobs.filter(job => job.status === "active" && job.deleted === false);
 
   return (
-    <section className="career-section tw:pt-10" aria-labelledby={id}>
-      <div className="career-section__heading tw:flex tw:justify-between tw:items-baseline tw:flex-wrap tw:pb-3.5 tw:mb-4.5">
+    <section className={`career-section ${id} tw:pt-10`} aria-labelledby={id}>
+      <div className="career-section__heading tw:flex tw:justify-between tw:items-baseline tw:flex-wrap tw:mb-4.5">
         <h2 id={id}>{title}</h2>
         <a href={href}>Xem tất cả <i className="fa-solid fa-chevron-right" aria-hidden="true" /></a>
       </div>

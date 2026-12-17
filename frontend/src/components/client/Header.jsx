@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router";
 import { authActions } from "../../services/authService";
 import { useAuth } from "../../hooks/useAuth";
 import SubMenu from "./SubMenu";
@@ -6,7 +8,34 @@ import { primaryLinks } from "../../constants/navigation";
 function Header({ layoutProductsCategory, keyword, miniSavedJobs }) {
   const { user } = useAuth();
   const savedCount = miniSavedJobs?.totalSavedJobs ?? 0;
-  const links = primaryLinks.map(link => <a href={link.href} key={link.href}>{link.label}</a>);
+  const { pathname } = useLocation();
+  const menu = useRef(null);
+  const links = primaryLinks.map(link => (
+    <a href={link.href} key={link.href} aria-current={pathname === link.href || pathname.startsWith(link.href + "/") ? "page" : undefined}>
+      {link.label}
+    </a>
+  ));
+
+  useEffect(() => {
+    const panel = menu.current;
+    function closeOutside(event) {
+      if (panel.open && !panel.contains(event.target)) panel.open = false;
+    }
+    function handleKey(event) {
+      if (event.key === "Escape" && panel.open) {
+        panel.open = false;
+        panel.querySelector("summary").focus();
+      }
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, []);
 
   return (
     <header className="site-header tw:sticky tw:top-0 tw:text-[#14223e]">
@@ -34,7 +63,7 @@ function Header({ layoutProductsCategory, keyword, miniSavedJobs }) {
               </>
             )}
           </div>
-          <details className="site-menu tw:relative">
+          <details ref={menu} className="site-menu tw:relative">
             <summary aria-label="Menu">
               <i className="fa-solid fa-bars" aria-hidden="true" />
               <span>Menu</span>

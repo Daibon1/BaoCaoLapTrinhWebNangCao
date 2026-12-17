@@ -1,8 +1,10 @@
+import { useRef } from "react";
 import SaveJobForm from "../savedJobs/SaveJobForm";
 import { formatSalary } from "../../utils/formatSalary";
 import { formatDate } from "../../utils/formatDate";
 
 export default function JobItem({ job, saved, showDetails }) {
+  const preview = useRef(null);
   const company = job.company_id;
   const logo = company?.logo || job.thumbnail;
   const companyName = company?.name || "Công ty chưa cập nhật";
@@ -20,17 +22,22 @@ export default function JobItem({ job, saved, showDetails }) {
           </span>
           <span>{companyName}</span>
         </div>
-        <SaveJobForm jobId={job._id}>
-          <button
-            className="career-job__save tw:grid tw:place-items-center tw:w-11 tw:h-11 tw:rounded-[10px]"
-            type="submit"
-            aria-pressed={saved}
-            aria-label={`${saved ? "Bỏ lưu" : "Lưu"} việc làm ${job.title}`}
-            title={saved ? "Bỏ lưu việc làm" : "Lưu việc làm"}
-          >
-            <i className={`fa-${saved ? "solid" : "regular"} fa-bookmark`} aria-hidden="true" />
+        <div className="career-job__tools">
+          <button type="button" className="career-job__preview" aria-haspopup="dialog" aria-label={`Xem nhanh ${job.title}`} title="Xem nhanh" onClick={() => preview.current.showModal()}>
+            <i className="fa-regular fa-eye" aria-hidden="true" />
           </button>
-        </SaveJobForm>
+          <SaveJobForm jobId={job._id}>
+            <button
+              className="career-job__save tw:grid tw:place-items-center tw:w-11 tw:h-11 tw:rounded-[10px]"
+              type="submit"
+              aria-pressed={saved}
+              aria-label={`${saved ? "Bỏ lưu" : "Lưu"} việc làm ${job.title}`}
+              title={saved ? "Bỏ lưu việc làm" : "Lưu việc làm"}
+            >
+              <i className={`fa-${saved ? "solid" : "regular"} fa-bookmark`} aria-hidden="true" />
+            </button>
+          </SaveJobForm>
+        </div>
       </div>
       <h3><a href={`/jobs/detail/${job.slug}`}>{job.title}</a></h3>
       {showDetails && (
@@ -48,6 +55,30 @@ export default function JobItem({ job, saved, showDetails }) {
         <span className="career-job__salary salary-value">{formatSalary(job)}</span>
         <a className="detail-action" href={`/jobs/detail/${job.slug}`} aria-label={`Xem chi tiết ${job.title}`}>Chi tiết</a>
       </div>
+      <dialog ref={preview} className="job-preview" aria-label={job.title} onClick={event => {
+        if (event.target === event.currentTarget) preview.current.close();
+      }}>
+        <div className="job-preview__body">
+          <div className="job-preview__header">
+            <strong>{companyName}</strong>
+            <button type="button" aria-label="Đóng xem nhanh" onClick={() => preview.current.close()}>
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
+          </div>
+          <h2>{job.title}</h2>
+          <dl>
+            <dt>Mức lương</dt><dd className="salary-value">{formatSalary(job)}</dd>
+            <dt>Địa điểm</dt><dd>{job.location || "Chưa cập nhật"}</dd>
+            <dt>Hình thức</dt><dd>{job.type || "Chưa cập nhật"}</dd>
+            {job.skill?.length > 0 && <><dt>Kỹ năng</dt><dd>{job.skill.join(", ")}</dd></>}
+            {job.createdAt && <><dt>Ngày đăng</dt><dd>{formatDate(job.createdAt)}</dd></>}
+          </dl>
+          <div className="job-preview__actions">
+            <a href={`/jobs/detail/${job.slug}`}>Xem chi tiết</a>
+            <a className="btn btn-primary" href={`/applications/add/${job._id}`}>Ứng tuyển ngay</a>
+          </div>
+        </div>
+      </dialog>
     </li>
   );
 }

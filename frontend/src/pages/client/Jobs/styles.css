@@ -1,25 +1,22 @@
 @reference "../../../styles/index.css";
 
 .client-job-detail {
-  padding: 22px 18px 46px;
+  padding: 28px var(--dds-gutter) 52px;
 }
 
 .job-detail-hero {
   grid-template-columns: 96px minmax(0, 1fr) auto;
-  border: 1px solid #e2e8f0;
-  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
-    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 40%),
-    #fff;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+  border-radius: var(--dds-radius);
+  background: var(--dds-sky);
 }
 
 .job-detail-hero__logo {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
 }
 
 .job-detail-hero__logo img {
-  @apply tw:w-17.5 tw:h-17.5 tw:object-contain;
+  @apply tw:w-full tw:h-full tw:p-1 tw:object-contain;
 }
 
 .job-detail-hero__back,
@@ -28,7 +25,8 @@
 }
 
 .job-detail-hero h1 {
-  @apply tw:text-ink tw:text-[34px] tw:leading-[1.25] tw:font-bold;
+  @apply tw:text-ink tw:leading-[1.2] tw:font-bold;
+  font-size: var(--dds-title);
   margin: 12px 0 0;
 }
 
@@ -39,7 +37,7 @@
 
 .job-detail-meta span {
   @apply tw:inline-flex tw:items-center tw:gap-[7px] tw:min-h-8 tw:py-0 tw:px-[11px] tw:rounded-[8px] tw:text-[13px] tw:font-semibold;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .job-detail-apply,
@@ -51,7 +49,7 @@
 .job-detail-apply {
   @apply tw:text-white;
   border: 0;
-  background: #0d6efd;
+  background: var(--dds-blue);
 }
 
 .job-detail-save {
@@ -77,9 +75,9 @@
 
 .job-detail-box {
   @apply tw:p-5.5 tw:rounded-[8px];
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  box-shadow: var(--dds-shadow);
 }
 
 .job-detail-box--sticky {
@@ -89,7 +87,7 @@
 .job-detail-box__head i {
   @apply tw:w-9 tw:h-9 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand;
   flex: 0 0 36px;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .job-detail-box__head h2 {
@@ -116,8 +114,8 @@
 }
 
 .job-detail-skills span {
-  @apply tw:inline-flex tw:items-center tw:min-h-7.5 tw:py-0 tw:px-2.5 tw:rounded-[8px] tw:text-[#4f46e5] tw:text-[13px] tw:font-semibold;
-  background: #eef2ff;
+  @apply tw:inline-flex tw:items-center tw:min-h-7.5 tw:py-0 tw:px-2.5 tw:rounded-[8px] tw:text-brand tw:text-[13px] tw:font-semibold;
+  background: var(--dds-sky);
 }
 
 .job-detail-empty {
@@ -151,7 +149,7 @@
 }
 
 .job-related-item {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
   transition: transform .2s ease, border-color .2s ease, background .2s ease;
 }
@@ -191,7 +189,7 @@
 
 @media (max-width: 600px) {
   .client-job-detail {
-    padding: 16px 10px 34px;
+    padding: 16px var(--dds-gutter) 34px;
   }
 
   .job-detail-hero {
@@ -266,4 +264,30 @@
   @apply tw:w-12 tw:h-12 tw:flex tw:items-center tw:justify-center tw:text-[#ff4d4f] tw:text-[22px] tw:no-underline;
   border-radius: 50%;
   background: #fff0f0;
+}
+
+.job-detail-description {
+  overflow-wrap: anywhere;
+}
+
+.job-detail-description :is(img, video, iframe) {
+  max-width: 100%;
+  height: auto;
+}
+
+.job-detail-description table {
+  display: block;
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  .job-detail-hero__actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .job-detail-apply, .job-detail-save {
+    min-height: 44px;
+    padding-inline: 9px;
+  }
 }

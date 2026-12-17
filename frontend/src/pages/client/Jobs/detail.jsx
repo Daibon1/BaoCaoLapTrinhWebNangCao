@@ -21,7 +21,7 @@ function JobsDetailPage({
       <>
         <AlertSuccess time={3000} messages={messages} />
         <AlertError time={3000} messages={messages} />
-        <main className="client-job-detail tw:max-w-295 tw:my-0 tw:mx-auto">
+        <main className="client-job-detail tw:max-w-306 tw:my-0 tw:mx-auto">
           <section className="job-detail-hero tw:grid tw:gap-5.5 tw:items-center tw:p-8 tw:rounded-[8px]">
             <div className="job-detail-hero__logo tw:w-24 tw:h-24 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px]">
               {company && company.logo ? (
