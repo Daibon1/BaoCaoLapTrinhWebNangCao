@@ -1,6 +1,6 @@
 @reference "../index.css";
 
-.dashboard-hero {
+.dashboard-hero:not(.dashboard-hero--employer) {
   background: linear-gradient(135deg, #0d6efd, #4f46e5);
   box-shadow: 0 18px 35px rgba(79, 70, 229, .22);
 }
@@ -47,9 +47,6 @@
 
 .dashboard-hero--employer {
   @apply tw:text-ink;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
 }
 
 .dashboard-hero--employer .dashboard-hero__content p,
@@ -59,11 +56,13 @@
 
 .dashboard-hero--employer .dashboard-hero__badge {
   color: #1d4ed8;
-  background: #e9f2ff;
+  background: transparent;
+  padding-inline: 0;
 }
 
 .dashboard-hero--employer .dashboard-hero__summary {
   @apply tw:text-brand;
+  background: transparent;
   border-color: #e2e8f0;
 }
 
