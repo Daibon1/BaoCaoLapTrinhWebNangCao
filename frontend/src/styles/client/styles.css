@@ -590,15 +590,17 @@ body:has(.job-preview[open]) {
 }
 
 .client-footer__socials a {
-  @apply tw:inline-flex tw:items-center tw:justify-center tw:w-12 tw:h-12 tw:text-[#cbd5e1] tw:text-[18px] tw:no-underline;
+  @apply tw:inline-flex tw:items-center tw:justify-center tw:w-12 tw:h-12;
   border-radius: 50%;
-  background: #334155;
-  transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+  background: #fff;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.client-footer__socials a:hover {
-  @apply tw:text-white;
-  background: var(--dds-blue);
+.client-footer__socials img {
+  object-fit: contain;
+}
+
+.client-footer__socials a:is(:hover, :focus-visible) {
   transform: translateY(-3px);
   box-shadow: 0 12px 24px rgba(13, 110, 253, .24);
 }

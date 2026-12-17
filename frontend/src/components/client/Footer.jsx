@@ -9,18 +9,18 @@ function Footer({ user }) {
           <div>
             <strong>DDS Jobs</strong>
             <p>Tìm việc, lưu tin tuyển dụng và theo dõi hồ sơ ứng tuyển tại DDS Jobs.</p>
-            <div className="client-footer__socials tw:flex tw:flex-wrap tw:gap-3.5 tw:mt-5.5">
+            <div className="client-footer__socials tw:flex tw:flex-wrap tw:gap-2 tw:min-[340px]:gap-3.5 tw:mt-5.5">
               <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <i className="fa-brands fa-facebook-f" />
+                <img src="/images/auth/facebook.svg" alt="" width="28" height="28" />
               </a>
               <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <i className="fa-brands fa-linkedin-in" />
+                <img src="/images/social/linkedin.svg" alt="" width="28" height="28" />
               </a>
               <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                <i className="fa-brands fa-twitter" />
+                <img src="/images/social/twitter.svg" alt="" width="28" height="28" />
               </a>
               <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <i className="fa-brands fa-instagram" />
+                <img src="/images/social/instagram.svg" alt="" width="28" height="28" />
               </a>
             </div>
           </div>
