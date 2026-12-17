@@ -74,6 +74,13 @@ app.use("/api", api);
 // Giữ URL callback đã đăng ký với các nhà cung cấp OAuth.
 app.get(/^\/user\/(google|github|facebook)(\/callback)?$/, api);
 
+const frontend = path.join(__dirname, "frontend", "dist");
+app.use(express.static(frontend, { redirect: false }));
+app.get("/{*page}", (req, res, next) => {
+  if (!req.accepts("html") || path.extname(req.path)) return next();
+  res.sendFile(path.join(frontend, "index.html"));
+});
+
 server.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 })

@@ -7,7 +7,9 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon --ignore frontend/ --inspect index.js",
+    "build": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build",
+    "start": "node index.js",
+    "dev": "nodemon --ignore frontend/ --inspect index.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"

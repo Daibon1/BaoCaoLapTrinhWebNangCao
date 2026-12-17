@@ -81,16 +81,16 @@ Link đăng nhập admin/employer:
 
 ### Nền tảng triển khai
 
-Backend Express chạy trên **Railway** với MongoDB Atlas, session, cookie, OAuth và upload Cloudinary. Các lệnh dưới đây áp dụng cho backend.
+Trên **Railway**, Express phục vụ cả API và bản React đã build trong `frontend/dist/`. Dùng thư mục gốc của repo và Node.js 22.12 trở lên. Đặt `BASE_URL` thành URL công khai của website và đăng ký callback OAuth tương ứng.
 
 Dự án cũng được deploy phụ trên **Render** để dự phòng và đối chiếu khi demo. Railway vẫn là môi trường chính; Render là link phụ.
 
-Frontend được triển khai riêng. Chạy `npm ci` rồi `npm run build` trong `frontend/` và phục vụ thư mục `frontend/dist/`. Cấu hình reverse proxy trên cùng tên miền để chuyển `/api/`, `/socket.io/` (kèm WebSocket), `/uploads/`, `/tinymce/` và các đường dẫn OAuth `/user/google`, `/user/github`, `/user/facebook` cùng callback về Express. Với các URL trang React, trả về `index.html` khi tải lại trực tiếp. Đặt `BASE_URL` thành địa chỉ công khai của frontend và đăng ký callback tương ứng.
+Nếu triển khai frontend riêng, chạy `npm ci` rồi `npm run build` trong `frontend/` và phục vụ thư mục `frontend/dist/`. Cấu hình reverse proxy trên cùng tên miền để chuyển `/api/`, `/socket.io/` (kèm WebSocket), `/uploads/`, `/tinymce/` và các đường dẫn OAuth `/user/google`, `/user/github`, `/user/facebook` cùng callback về Express. Với các URL trang React, trả về `index.html` khi tải lại trực tiếp.
 
 **Cấu hình Railway chính:**
 
 ```text
-Build command: npm install
+Build command: npm run build
 Start command: npm start
 Runtime: Node.js
 Environment: khai báo các biến trong .env tại Railway Variables
@@ -100,7 +100,7 @@ Environment: khai báo các biến trong .env tại Railway Variables
 
 ```text
 Service type: Web Service
-Build command: npm install
+Build command: npm ci && npm run build
 Start command: npm start
 Runtime: Node.js
 Environment: khai báo các biến trong .env trên Render Dashboard
@@ -524,7 +524,7 @@ FACEBOOK_APP_SECRET=your_facebook_app_secret
 Trong terminal thứ nhất, khởi động API Express trên cổng 3000.
 
 ```bash
-npm start
+npm run dev
 ```
 
 Trong terminal thứ hai, khởi động React trên cổng 5173.
