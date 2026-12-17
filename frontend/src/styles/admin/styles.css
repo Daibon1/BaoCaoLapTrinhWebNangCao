@@ -50,7 +50,7 @@ body {
 
 .sidebar-item {
   @apply tw:flex tw:items-center tw:gap-2.5 tw:min-h-10 tw:py-[9px] tw:px-2.5 tw:text-body tw:no-underline tw:rounded-[8px] tw:my-1 tw:mx-0 tw:text-[14px] tw:font-semibold;
-  transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
+  transition: background .18s ease, color .18s ease;
 }
 
 .sidebar-item i {
@@ -63,36 +63,23 @@ body {
   @apply tw:min-w-0 tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
 }
 
-.sidebar-item:hover {
-  @apply tw:text-brand;
-  background: #eff6ff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(13, 110, 253, .12);
-}
-
-.sidebar-item:hover i {
-  @apply tw:text-brand;
-  transform: scale(1.08);
+.sidebar-item:is(:hover, :focus-visible) {
+  color: #174fb7;
+  background: #f1f6ff;
 }
 
 .sidebar-item.active {
-  @apply tw:text-white tw:font-bold;
-  background: linear-gradient(135deg, #0d6efd 0%, #2563eb 100%);
-  box-shadow: 0 12px 24px rgba(13, 110, 253, .26);
+  color: #174fb7;
+  background: #e6f0ff;
+  font-weight: 700;
 }
 
-.sidebar-item.active:hover {
-  @apply tw:text-white;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(13, 110, 253, .32);
+.sidebar-item:is(:hover, :focus-visible, .active) i {
+  color: inherit;
 }
 
-.sidebar-item.active i {
-  @apply tw:text-white;
-}
-
-.sidebar-item.active:hover i {
-  @apply tw:text-white;
+.sidebar-section:not(:has(.sidebar-item)) {
+  display: none;
 }
 
 .sidebar-footer {
@@ -186,6 +173,55 @@ body {
   background: #fee2e2;
 }
 
+.header-menu {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .header-menu {
+    @apply tw:inline-grid tw:place-items-center tw:shrink-0 tw:w-11 tw:h-11 tw:rounded-[10px];
+    border: 0;
+    color: #174fb7;
+    background: #eff6ff;
+  }
+
+  .header-logo {
+    margin: 0 auto 0 8px;
+  }
+
+  .sidebar:not(:popover-open) {
+    display: none;
+  }
+
+  .sidebar {
+    inset: 0 auto 0 0;
+    width: min(300px, 92vw);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+
+  .sidebar::backdrop {
+    background: rgb(15 23 42 / 32%);
+  }
+
+  .sidebar-inner {
+    position: static;
+    height: 100%;
+  }
+
+  .sidebar-item {
+    min-height: 44px;
+  }
+
+  .admin-layout .main {
+    padding: 0;
+  }
+}
+
 @media (max-width: 576px) {
   .header-inner {
     @apply tw:py-0 tw:px-3;
@@ -201,7 +237,15 @@ body {
   }
 
   .header-btn {
-    @apply tw:py-0 tw:px-2.5;
+    @apply tw:py-0 tw:px-1.5 tw:min-w-10 tw:justify-center;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-btn.header-btn--company-logo {
+    width: clamp(64px, 21vw, 86px);
   }
 }
 

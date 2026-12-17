@@ -1,81 +1,38 @@
 @reference "../index.css";
 
-.dashboard-hero:not(.dashboard-hero--employer) {
-  background: linear-gradient(135deg, #0d6efd, #4f46e5);
-  box-shadow: 0 18px 35px rgba(79, 70, 229, .22);
+.dashboard-hero__content {
+  @apply tw:grid tw:gap-x-3.5;
+  grid-template-columns: auto minmax(0, 1fr);
 }
 
 .dashboard-hero__content h1 {
   @apply tw:text-[24px] tw:leading-[1.2] tw:font-bold;
-  margin: 10px 0 8px;
+  margin: 4px 0;
 }
 
 .dashboard-hero__content p {
-  @apply tw:m-0 tw:max-w-155 tw:text-[14px] tw:font-medium;
-  color: rgba(255,255,255,.92);
+  @apply tw:m-0 tw:text-muted tw:text-[14px] tw:font-medium;
 }
 
-.dashboard-hero__badge {
-  background: rgba(255,255,255,.16);
-}
-
-.dashboard-hero__summary {
-  border: 1px solid rgba(255,255,255,.18);
-  background: rgba(255,255,255,.12);
-}
-
+.dashboard-hero__badge,
 .dashboard-hero__summary span {
-  @apply tw:block tw:text-[13px] tw:font-semibold;
-  color: rgba(255,255,255,.9);
+  @apply tw:text-secondary tw:text-[13px] tw:font-semibold;
 }
 
 .dashboard-hero__summary strong {
-  @apply tw:block tw:text-[34px] tw:leading-[1];
-  margin: 8px 0 12px;
+  @apply tw:block tw:text-[32px] tw:leading-[1];
+  margin: 6px 0 10px;
 }
 
 .dashboard-progress,
 .dashboard-status-line {
   @apply tw:h-2 tw:overflow-hidden tw:rounded-[999px];
-  background: rgba(255,255,255,.24);
+  background: #e2e8f0;
 }
 
 .dashboard-progress__bar {
   border-radius: inherit;
-  background: #fff;
-}
-
-.dashboard-hero--employer .dashboard-hero__content {
-  @apply tw:grid tw:gap-x-3.5;
-  grid-template-columns: auto 1fr;
-}
-
-.dashboard-hero--employer .dashboard-hero__content h1 {
-  margin: 4px 0;
-}
-
-.dashboard-hero--employer .dashboard-hero__content p {
-  @apply tw:text-muted tw:text-[12px];
-}
-
-.dashboard-hero--employer .dashboard-hero__badge,
-.dashboard-hero--employer .dashboard-hero__summary span {
-  @apply tw:text-secondary;
-}
-
-.dashboard-hero--employer .dashboard-hero__badge {
-  background: transparent;
-  padding: 0;
-}
-
-.dashboard-hero--employer .dashboard-hero__summary {
-  background: transparent;
-  border: 0;
-  padding: 0;
-}
-
-.dashboard-hero--employer .dashboard-progress {
-  background: #e2e8f0;
+  background: #1855cc;
 }
 
 .dashboard-hero--employer .dashboard-progress__bar {
@@ -86,21 +43,12 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.dashboard-hero--employer,
+.dashboard-hero,
 .dashboard-card {
   @apply tw:flex tw:items-center tw:gap-3.5 tw:p-4.5 tw:rounded-[14px];
   border: 1px solid #e2e8f0;
   background: #fff;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
-}
-
-.dashboard-card {
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.dashboard-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, .08);
+  box-shadow: 0 3px 12px rgba(15, 35, 70, .04);
 }
 
 .dashboard-card__icon {
@@ -134,9 +82,9 @@
   background: #fff0f0;
 }
 
-.dashboard-card--purple .dashboard-card__icon {
-  @apply tw:text-[#4f46e5];
-  background: #eef2ff;
+.dashboard-card--navy .dashboard-card__icon {
+  @apply tw:text-[#22548b];
+  background: #e5f2ff;
 }
 
 .dashboard-card--orange .dashboard-card__icon {
@@ -156,7 +104,7 @@
 .dashboard-panel {
   border: 1px solid #e2e8f0;
   background: #fff;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
+  box-shadow: 0 3px 12px rgba(15, 35, 70, .04);
 }
 
 .dashboard-panel__label {
@@ -210,8 +158,7 @@
 
 .dashboard-action:hover {
   @apply tw:text-ink;
-  transform: translateX(3px);
-  border-color: #cbd5e1;
+  border-color: #94bdfb;
   background: #fff;
 }
 
@@ -234,6 +181,16 @@
   @apply tw:text-secondary tw:text-[12px] tw:font-medium;
 }
 
+@media (min-width: 1201px) {
+  .dashboard-stats--employer {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .dashboard-stats--employer .dashboard-card {
+    @apply tw:flex-col tw:items-start tw:gap-2;
+  }
+}
+
 @media (max-width: 1200px) {
   .dashboard-stats,
   .dashboard-grid {
@@ -246,13 +203,18 @@
     @apply tw:p-3;
   }
 
-  .dashboard-hero,
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
 
   .dashboard-hero {
-    @apply tw:flex-col tw:p-4.5;
+    @apply tw:flex-col tw:items-stretch tw:p-4.5;
+  }
+
+  .dashboard-hero__summary {
+    min-width: 0;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
   }
 
   .dashboard-stats {

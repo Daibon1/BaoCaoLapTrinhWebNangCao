@@ -20,22 +20,18 @@ function DashboardPage({
     <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl}>
       {() => (
         <div className="dashboard-page tw:p-4 tw:text-ink">
-          <div className={`dashboard-hero tw:flex tw:justify-between tw:mb-4.5 ${isEmployer ? "dashboard-hero--employer dashboard-card--green" : "tw:items-stretch tw:gap-5 tw:p-6 tw:rounded-[16px] tw:text-white"}`}>
+          <div className={`dashboard-hero tw:flex tw:justify-between tw:mb-4.5 ${isEmployer ? "dashboard-hero--employer dashboard-card--green" : "dashboard-card--blue"}`}>
             <div className="dashboard-hero__content">
-              {isEmployer && (
-                <div className="dashboard-card__icon tw:row-span-3 tw:self-center tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
-                  <i className="fa-solid fa-chart-line" aria-hidden="true" />
-                </div>
-              )}
-              <span className="dashboard-hero__badge tw:inline-flex tw:items-center tw:gap-2 tw:py-[7px] tw:px-2.5 tw:rounded-[999px] tw:text-[13px] tw:font-semibold">
-                {!isEmployer && <i className="fa-solid fa-chart-line" />}
-                {" "}
+              <div className="dashboard-card__icon tw:row-span-3 tw:self-center tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
+                <i className="fa-solid fa-chart-line" aria-hidden="true" />
+              </div>
+              <span className="dashboard-hero__badge tw:inline-flex tw:items-center tw:gap-2 tw:text-[13px] tw:font-semibold">
                 {isEmployer ? "Tổng quan tuyển dụng" : "Tổng quan hệ thống"}
               </span>
-              <h1>{isEmployer ? "Dashboard nhà tuyển dụng" : "Dashboard quản trị"}</h1>
-              <p>{isEmployer ? "Theo dõi nhanh việc làm và hồ sơ ứng tuyển thuộc tài khoản của bạn." : "Theo dõi nhanh tình trạng việc làm, tài khoản và danh mục trong hệ thống DDSJob."}</p>
+              <h1>{isEmployer ? "Tuyển dụng của bạn" : "Quản trị DDS Jobs"}</h1>
+              <p>{isEmployer ? "Theo dõi tin đã đăng và hồ sơ ứng tuyển." : "Theo dõi tin tuyển dụng, tài khoản và danh mục trên hệ thống."}</p>
             </div>
-            <div className="dashboard-hero__summary tw:min-w-60 tw:p-4.5 tw:rounded-[14px]">
+            <div className="dashboard-hero__summary tw:min-w-60">
               <span>Tỉ lệ việc làm đang hiển thị</span>
               <strong>{percentActive}%</strong>
               <div className="dashboard-progress">
@@ -43,7 +39,7 @@ function DashboardPage({
               </div>
             </div>
           </div>
-          <div className="dashboard-stats tw:grid tw:gap-3.5 tw:mb-4.5">
+          <div className={`dashboard-stats ${isEmployer ? "dashboard-stats--employer" : ""} tw:grid tw:gap-3.5 tw:mb-4.5`}>
             <div className="dashboard-card dashboard-card--blue">
               <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
                 <i className="fa-solid fa-briefcase" />
@@ -75,7 +71,7 @@ function DashboardPage({
               </div>
             </div>
             {(isEmployer) ? (
-              <div className="dashboard-card dashboard-card--purple">
+              <div className="dashboard-card dashboard-card--navy">
                 <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
                   <i className="fa-solid fa-file-signature" />
                 </div>
@@ -86,7 +82,7 @@ function DashboardPage({
                 </div>
               </div>
             ) : (
-              <div className="dashboard-card dashboard-card--purple">
+              <div className="dashboard-card dashboard-card--navy">
                 <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
                   <i className="fa-solid fa-users" />
                 </div>

@@ -1,4 +1,16 @@
+import { useEffect, useState } from "react";
+
+const mobileMenu = window.matchMedia("(max-width: 960px)");
+
 function Sidebar({ currentUrl = "", prefixAdmin, user, role }) {
+  const [compact, setCompact] = useState(mobileMenu.matches);
+
+  useEffect(() => {
+    const update = () => setCompact(mobileMenu.matches);
+    mobileMenu.addEventListener("change", update);
+    return () => mobileMenu.removeEventListener("change", update);
+  }, []);
+
   const isActive = (path) => currentUrl === path || currentUrl.startsWith(`${path}/`);
   const dashboardPath = `/${prefixAdmin}/dashboard`;
   const jobPath = `/${prefixAdmin}/job`;
@@ -9,7 +21,7 @@ function Sidebar({ currentUrl = "", prefixAdmin, user, role }) {
   const rolesPath = `/${prefixAdmin}/roles`;
   const permissionsPath = `/${prefixAdmin}/roles/permissions`;
   return (
-    <aside className="sidebar">
+    <aside className="sidebar" id="admin-menu" popover={compact ? "auto" : undefined} aria-label="Menu quản lý">
       <div className="sidebar-inner tw:sticky tw:top-14 tw:flex tw:flex-col tw:py-4 tw:px-3">
         <div className="sidebar-profile tw:flex tw:items-center tw:gap-2.5 tw:p-2.5 tw:mb-3.5 tw:rounded-[8px]">
           <div className="sidebar-profile__avatar tw:w-10 tw:h-10 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand tw:overflow-hidden">
@@ -21,8 +33,13 @@ function Sidebar({ currentUrl = "", prefixAdmin, user, role }) {
           </div>
           <div className="sidebar-profile__meta tw:min-w-0 tw:flex tw:flex-col tw:gap-0.5">
             <strong>{user.fullName}</strong>
-            <span>{role.title || "Admin"}</span>
+            <span>{role.title === "Employer" ? "Nhà tuyển dụng" : role.title || "Admin"}</span>
           </div>
+          {compact && (
+            <button type="button" className="header-menu tw:ml-auto" popoverTarget="admin-menu" popoverTargetAction="hide" aria-label="Đóng menu">
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
+          )}
         </div>
         <nav className="sidebar-nav tw:flex tw:flex-1 tw:flex-col tw:gap-3.5 tw:overflow-y-auto tw:pr-0.5">
           <div className="sidebar-section">
@@ -55,7 +72,7 @@ function Sidebar({ currentUrl = "", prefixAdmin, user, role }) {
             {!!((role.permissions.includes("client-users-view"))) && (
               <a className={['sidebar-item', isActive(clientUserPath) ? "active" : ""].filter(Boolean).join(" ")} href={clientUserPath}>
                 <i className="fa-solid fa-users" />
-                <span>User client</span>
+                <span>Người dùng</span>
               </a>
             )}
           </div>
