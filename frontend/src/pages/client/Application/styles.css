@@ -1,7 +1,8 @@
 @reference "../../../styles/index.css";
 
 .apply-page {
-  background: #f5f7fb;
+  padding-inline: var(--dds-gutter);
+  background: var(--dds-paper);
 }
 
 .apply-page .apply-container {
@@ -15,7 +16,7 @@
 }
 
 .apply-page .job-logo {
-  @apply tw:w-22.5 tw:h-22.5 tw:object-cover tw:rounded-[10px];
+  @apply tw:w-22.5 tw:h-22.5 tw:object-contain tw:rounded-[10px];
 }
 
 .apply-page .job-title {
@@ -60,7 +61,7 @@
 
 .apply-page .apply-btn {
   @apply tw:text-white tw:py-3 tw:px-[25px] tw:rounded-[8px] tw:text-[16px] tw:cursor-pointer;
-  background: #2563eb;
+  background: var(--dds-blue);
   border: none;
   transition: .3s;
 }
@@ -70,18 +71,15 @@
 }
 
 .applied {
-  @apply tw:max-w-295 tw:my-0 tw:mx-auto;
-  padding: 22px 18px 46px;
+  @apply tw:max-w-306 tw:my-0 tw:mx-auto;
+  padding: 28px var(--dds-gutter) 52px;
 }
 
 .applied__hero {
-  @apply tw:grid tw:gap-6 tw:items-center tw:p-8 tw:rounded-[8px];
+  @apply tw:grid tw:gap-6 tw:items-center tw:p-8 tw:rounded-[16px];
   grid-template-columns: minmax(0, 1fr) 180px;
-  border: 1px solid #e2e8f0;
-  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
-    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 40%),
-    #fff;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+  border-radius: var(--dds-radius);
+  background: var(--dds-sky);
 }
 
 .applied__eyebrow {
@@ -90,7 +88,8 @@
 }
 
 .applied__hero h1 {
-  @apply tw:text-ink tw:text-[32px] tw:leading-[1.25] tw:font-bold;
+  @apply tw:text-ink tw:leading-[1.2] tw:font-bold;
+  font-size: var(--dds-title);
   margin: 12px 0 0;
 }
 
@@ -101,7 +100,7 @@
 
 .applied__summary {
   @apply tw:flex tw:min-h-30 tw:flex-col tw:items-center tw:justify-center tw:rounded-[8px];
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
 }
 
@@ -134,7 +133,7 @@
 .applied__view,
 .applied__empty a {
   @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-[7px] tw:min-h-10 tw:py-0 tw:px-3.5 tw:rounded-[8px] tw:text-white tw:text-[14px] tw:font-semibold tw:no-underline;
-  background: #0d6efd;
+  background: var(--dds-blue);
 }
 
 .applied__remove {
@@ -157,9 +156,9 @@
 .applied__job {
   @apply tw:grid tw:gap-4 tw:items-center tw:p-4.5 tw:rounded-[8px];
   grid-template-columns: 72px minmax(0, 1fr) auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  box-shadow: var(--dds-shadow);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
@@ -171,7 +170,7 @@
 
 .applied__logo {
   @apply tw:w-18 tw:h-18 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px];
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
 }
 
@@ -228,8 +227,8 @@
 }
 
 .applied__status--interview {
-  @apply tw:text-[#4f46e5];
-  background: #eef2ff;
+  @apply tw:text-brand;
+  background: var(--dds-sky);
 }
 
 .applied__status--accepted {
@@ -250,7 +249,7 @@
 
 .applied__empty > i {
   @apply tw:w-12 tw:h-12 tw:inline-flex tw:items-center tw:justify-center tw:rounded-[8px] tw:text-brand tw:text-[18px];
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .applied__empty h2 {
@@ -270,7 +269,15 @@
   }
 
   .applied__summary {
-    @apply tw:items-start tw:p-4.5;
+    @apply tw:min-h-0 tw:flex-row tw:items-center tw:justify-start tw:gap-3 tw:p-3;
+  }
+
+  .applied__summary strong {
+    font-size: 24px;
+  }
+
+  .applied__summary span {
+    margin-top: 0;
   }
 
   .applied__right {
@@ -280,7 +287,7 @@
 
 @media (max-width: 600px) {
   .applied {
-    padding: 16px 10px 34px;
+    padding: 16px var(--dds-gutter) 34px;
   }
 
   .applied__hero {
@@ -293,5 +300,14 @@
 
   .applied__head {
     @apply tw:items-stretch tw:flex-col;
+  }
+
+  .apply-page .apply-job-card, .apply-page .apply-form {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .apply-page .apply-btn {
+    width: 100%;
   }
 }

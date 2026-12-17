@@ -8,25 +8,23 @@ function UserOtpPasswordPage({ pageTitle, user, keyword, layoutProductsCategory,
       <>
         <AlertSuccess time={2000} messages={messages} />
         <AlertError time={2000} messages={messages} />
-        <div className="my-5">
-          {" "}
-          <div className="row justify-content-center">
-            <div className="col-5">
-              <h1 className="text-center mb-5">Xác nhận mã OTP</h1>
-              <form action={authActions.verifyOtp} method="POST">
-                <div className="form-group">
-                  <label htmlFor="email">Email</label>
-                  <input className="form-control" type="email" name="email" id="email" placeholder="Email" defaultValue={email} readOnly />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="otp">Mã OTP</label>
-                  <input className="form-control" type="number" name="otp" id="otp" placeholder="Mã OTP" required />
-                </div>
-                <button className="btn btn-primary w-100" type="submit">Xác nhận OTP</button>
-              </form>
+        <main className="password-flow">
+          <span>Bước 2 / 3</span>
+          <h1>Xác nhận mã OTP</h1>
+          <p>Nhập mã xác nhận đã gửi đến email của bạn.</p>
+          <form action={authActions.verifyOtp} method="POST">
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input className="form-control" type="email" name="email" id="email" placeholder="Email" defaultValue={email} readOnly />
             </div>
-          </div>
-        </div>
+            <div className="form-group">
+              <label htmlFor="otp">Mã OTP</label>
+              <input className="form-control" type="number" name="otp" id="otp" placeholder="Mã OTP" required />
+            </div>
+            <button className="btn btn-primary w-100" type="submit">Xác nhận OTP</button>
+          </form>
+          <a href="/user/login">Quay lại đăng nhập</a>
+        </main>
       </>
     </ClientLayout>
   );

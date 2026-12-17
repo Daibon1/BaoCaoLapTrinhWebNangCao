@@ -1,7 +1,11 @@
 @reference "../../../styles/index.css";
 
 .profile-card {
-  @apply tw:w-105 tw:rounded-[14px] tw:p-7.5 tw:text-center;
+  @apply tw:rounded-[16px] tw:text-center;
+  width: min(540px, 92vw);
+  padding: clamp(18px, 4vw, 36px);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--dds-line);
   background: #fff;
   box-shadow: 0 8px 25px rgba(0,0,0,0.1);
 }
@@ -12,11 +16,13 @@
 
 .profile-avatar {
   border-radius: 50%;
-  border: 4px solid #4CAF50;
+  border: 4px solid var(--dds-blue);
 }
 
 .info-item {
-  border-bottom: 1px solid #eee;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--dds-line);
 }
 
 .label {
@@ -28,7 +34,7 @@
 }
 
 .status {
-  @apply tw:text-[#4CAF50];
+  @apply tw:text-[var(--dds-blue)];
   font-weight: bold;
 }
 
@@ -42,7 +48,7 @@
 }
 
 .btn-edit {
-  background: #4CAF50;
+  background: var(--dds-blue);
   color: white;
 }
 
@@ -91,7 +97,7 @@
 }
 
 .profile-edit-page .profile-right {
-  @apply tw:flex-1;
+  @apply tw:flex-1 tw:min-w-0;
 }
 
 .profile-edit-page .form-box {
@@ -109,12 +115,12 @@
 }
 
 .profile-edit-page input {
-  @apply tw:p-3 tw:rounded-[8px] tw:text-[15px];
+  @apply tw:p-3 tw:rounded-[8px] tw:text-[15px] tw:min-w-0 tw:max-w-full;
   border: 1px solid #ddd;
 }
 
 .profile-edit-page .cv-link {
-  @apply tw:mt-1.5 tw:text-[#2563eb] tw:font-medium;
+  @apply tw:mt-1.5 tw:text-brand tw:font-medium;
 }
 
 .profile-edit-page .form-action {
@@ -123,7 +129,7 @@
 
 .profile-edit-page .btn-save {
   @apply tw:text-white tw:py-3.5 tw:px-7 tw:rounded-[10px] tw:text-[16px] tw:font-semibold tw:cursor-pointer;
-  background: #2563eb;
+  background: var(--dds-blue);
   border: none;
 }
 
@@ -132,6 +138,10 @@
 }
 
 @media (max-width:768px) {
+  .profile-edit-page, .profile-edit-page .form-box, .profile-edit-page .avatar-card {
+    padding: 16px;
+  }
+
   .profile-edit-page .profile-layout {
     @apply tw:flex-col;
   }

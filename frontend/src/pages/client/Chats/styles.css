@@ -1,7 +1,9 @@
 @reference "../../../styles/index.css";
 
 .chat {
-  @apply tw:w-150 tw:h-125 tw:my-7.5 tw:mx-auto tw:rounded-[12px] tw:overflow-hidden tw:flex tw:flex-col;
+  @apply tw:my-7.5 tw:mx-auto tw:rounded-[12px] tw:overflow-hidden tw:flex tw:flex-col;
+  width: min(760px, 100%);
+  height: clamp(340px, 64dvh, 720px);
   background: #fff;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
@@ -13,7 +15,8 @@
 .inner-incomeing,
 .inner-outgoing {
   @apply tw:mb-4;
-  max-width: 70%;
+  max-width: 78%;
+  overflow-wrap: anywhere;
 }
 
 .inner-incomeing {
@@ -33,7 +36,7 @@
 }
 
 .inner-outgoing .inner-content {
-  background: #2563eb;
+  background: var(--dds-blue);
   color: white;
   border-bottom-right-radius: 5px;
 }
@@ -64,7 +67,7 @@
 }
 
 .inner-form input[name="content"]:focus {
-  border-color: #2563eb;
+  border-color: var(--dds-blue);
 }
 
 .chat .inner-preview-images {
@@ -89,15 +92,15 @@
   background-size: contain;
 }
 
-.inner-form button {
+.inner-form button[type="submit"] {
   @apply tw:w-12 tw:h-11 tw:cursor-pointer tw:text-[18px];
   border: none;
   border-radius: 50%;
-  background: #2563eb;
+  background: var(--dds-blue);
   color: white;
 }
 
-.inner-form button:hover {
+.inner-form button[type="submit"]:hover {
   background: #1d4ed8;
 }
 

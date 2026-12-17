@@ -8,21 +8,19 @@ function UserForgotPasswordPage({ pageTitle, user, keyword, layoutProductsCatego
       <>
         <AlertSuccess time={2000} messages={messages} />
         <AlertError time={2000} messages={messages} />
-        <div className="my-5">
-          {" "}
-          <div className="row justify-content-center">
-            <div className="col-5">
-              <h1 className="text-center mb-5">Lấy lại mật khẩu</h1>
-              <form action={authActions.forgotPassword} method="POST">
-                <div className="form-group">
-                  <label htmlFor="email">Email</label>
-                  <input className="form-control" type="email" name="email" id="email" placeholder="Email" required />
-                  <button className="btn btn-primary w-100" type="submit">Gửi mail xác nhận</button>
-                </div>
-              </form>
+        <main className="password-flow">
+          <span>Bước 1 / 3</span>
+          <h1>Lấy lại mật khẩu</h1>
+          <p>Nhập email đăng ký để nhận mã xác nhận.</p>
+          <form action={authActions.forgotPassword} method="POST">
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input className="form-control" type="email" name="email" id="email" placeholder="Email" required />
+              <button className="btn btn-primary w-100" type="submit">Gửi mã xác nhận</button>
             </div>
-          </div>
-        </div>
+          </form>
+          <a href="/user/login">Quay lại đăng nhập</a>
+        </main>
       </>
     </ClientLayout>
   );

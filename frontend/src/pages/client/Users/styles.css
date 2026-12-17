@@ -6,13 +6,14 @@
 
 .users-page > .row {
   @apply tw:w-full;
+  margin-inline: 0;
 }
 
 .users-tabs {
   @apply tw:m-0 tw:p-2.5 tw:rounded-[8px];
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+  box-shadow: var(--dds-shadow);
 }
 
 .users-tabs__inner {
@@ -20,15 +21,17 @@
 }
 
 .users-tabs__link {
+  gap: 6px;
   @apply tw:inline-flex tw:items-center tw:justify-center tw:min-h-10 tw:py-[9px] tw:px-3.5 tw:rounded-[8px] tw:text-[#1d4ed8] tw:text-[14px] tw:font-semibold tw:leading-[1.35] tw:no-underline;
   border: 1px solid transparent;
   background: #eef6ff;
   transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
 
+.users-tabs__link[aria-current],
 .users-tabs__link:hover {
   @apply tw:text-white;
-  background: #2563eb;
+  background: var(--dds-blue);
   transform: translateY(-2px);
   box-shadow: 0 10px 22px rgba(37, 99, 235, .18);
 }
@@ -48,7 +51,7 @@
 
 .box-user {
   @apply tw:flex tw:items-center tw:gap-4 tw:h-full tw:p-4.5 tw:rounded-[8px];
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
   box-shadow: 0 12px 30px rgba(15, 23, 42, .07);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
@@ -95,7 +98,7 @@
 }
 
 .box-user .inner-buttons .btn-primary {
-  background: #0d6efd;
+  background: var(--dds-blue);
   box-shadow: 0 10px 22px rgba(13, 110, 253, .2);
 }
 
@@ -191,4 +194,17 @@
 .inner-status[status="online"] {
   animation: status-online 1s ease-in-out infinite;
   opacity: 1;
+}
+
+@media (max-width: 620px) {
+  .users-tabs__inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .users-tabs__link {
+    text-align: center;
+    padding-inline: 6px;
+  }
 }

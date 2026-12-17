@@ -9,25 +9,23 @@ function UserResetPasswordPage({ pageTitle, user, keyword, layoutProductsCategor
       <>
         <AlertSuccess time={2000} messages={messages} />
         <AlertError time={2000} messages={messages} />
-        <div className="my-5">
-          {" "}
-          <div className="row justify-content-center">
-            <div className="col-5">
-              <h1 className="text-center mb-5">Đổi mật khẩu</h1>
-              <form onInput={validatePasswords} action={authActions.resetPassword} method="POST">
-                <div className="form-group">
-                  <label htmlFor="password">Mật khẩu mới</label>
-                  <input className="form-control" type="password" name="password" id="password" placeholder="Mật khẩu mới" required />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="confirmPassword">Xác nhận mật khẩu</label>
-                  <input className="form-control" type="password" name="confirmPassword" id="confirmPassword" placeholder="Xác nhận mật khẩu" required />
-                </div>
-                <button className="btn btn-primary w-100" type="submit">Đổi mật khẩu</button>
-              </form>
+        <main className="password-flow">
+          <span>Bước 3 / 3</span>
+          <h1>Đổi mật khẩu</h1>
+          <p>Đặt mật khẩu mới cho tài khoản DDS Jobs.</p>
+          <form onInput={validatePasswords} action={authActions.resetPassword} method="POST">
+            <div className="form-group">
+              <label htmlFor="password">Mật khẩu mới</label>
+              <input className="form-control" type="password" name="password" id="password" placeholder="Mật khẩu mới" required />
             </div>
-          </div>
-        </div>
+            <div className="form-group">
+              <label htmlFor="confirmPassword">Xác nhận mật khẩu</label>
+              <input className="form-control" type="password" name="confirmPassword" id="confirmPassword" placeholder="Xác nhận mật khẩu" required />
+            </div>
+            <button className="btn btn-primary w-100" type="submit">Đổi mật khẩu</button>
+          </form>
+          <a href="/user/login">Quay lại đăng nhập</a>
+        </main>
       </>
     </ClientLayout>
   );

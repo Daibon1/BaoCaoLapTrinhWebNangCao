@@ -1,7 +1,7 @@
 @reference "../../../styles/index.css";
 
 .room-chat-page {
-  width: min(1180px, calc(100% - 36px));
+  width: min(1176px, 100% - 2 * var(--dds-gutter));
   padding: 28px 0 44px;
 }
 
@@ -20,7 +20,7 @@
 
 .rooms-create-btn {
   border: 0;
-  background: #0d6efd;
+  background: var(--dds-blue);
   box-shadow: 0 12px 24px rgba(13, 110, 253, .22);
   transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
@@ -38,10 +38,10 @@
 
 .room-chat-page .box-room {
   @apply tw:flex tw:items-center tw:gap-3.5 tw:min-h-28 tw:p-4 tw:rounded-[8px] tw:no-underline;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
   color: inherit;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  box-shadow: var(--dds-shadow);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
@@ -93,7 +93,7 @@
 .room-chat-page .box-room .inner-action {
   @apply tw:inline-flex tw:items-center tw:justify-center tw:w-10 tw:h-10 tw:rounded-[8px] tw:text-brand;
   flex: 0 0 40px;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .rooms-empty {
@@ -103,7 +103,7 @@
 
 .rooms-empty-icon {
   border-radius: 50%;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .rooms-empty h2 {

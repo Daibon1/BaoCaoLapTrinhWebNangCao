@@ -5,16 +5,29 @@
 }
 
 .client-auth__panel {
-  grid-template-columns: minmax(0, 1fr) 430px;
-  border: 1px solid #e2e8f0;
-  background: linear-gradient(135deg, rgba(13, 110, 253, .11), transparent 44%),
-    linear-gradient(315deg, rgba(5, 150, 105, .12), transparent 40%),
-    #fff;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 1fr);
+  gap: 0;
+  border: 1px solid var(--dds-line);
+  background: #fff;
+  border-radius: 22px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--dds-shadow);
+}
+
+.client-auth__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  align-self: stretch;
+  padding: clamp(24px, 4vw, 60px);
+  background: var(--dds-sky);
 }
 
 .client-auth__eyebrow {
-  background: #ecfdf5;
+  background: #fff;
+  color: var(--dds-blue);
 }
 
 .client-auth__intro h1 {
@@ -28,7 +41,7 @@
 }
 
 .client-auth__switch {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
 }
 
@@ -41,9 +54,8 @@
 }
 
 .client-auth__card {
-  border: 1px solid #e2e8f0;
-  background: #fff;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  min-width: 0;
+  padding: clamp(24px, 4vw, 56px);
 }
 
 .client-auth__field label {
@@ -73,7 +85,7 @@
 }
 
 .client-auth__input input:focus {
-  border-color: #0d6efd;
+  border-color: var(--dds-blue);
   box-shadow: 0 0 0 3px rgba(13, 110, 253, .12);
 }
 
@@ -87,7 +99,7 @@
 
 .client-auth__password-toggle:hover {
   @apply tw:text-brand;
-  background: #eff6ff;
+  background: var(--dds-sky);
 }
 
 .client-auth__password-toggle i {
@@ -108,7 +120,7 @@
 .client-auth__submit {
   @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:min-h-11 tw:rounded-[8px] tw:text-white tw:text-[14px] tw:font-semibold;
   border: 0;
-  background: #0d6efd;
+  background: var(--dds-blue);
   font-family: inherit;
 }
 
@@ -129,7 +141,7 @@
   @apply tw:w-4.5 tw:h-4.5 tw:mt-0.5 tw:rounded-[4px] tw:cursor-pointer;
   flex: 0 0 18px;
   border: 1px solid #cbd5e1;
-  accent-color: #0d6efd;
+  accent-color: var(--dds-blue);
 }
 
 .client-auth__terms span {
@@ -138,7 +150,7 @@
 
 .client-auth__notice {
   border: 1px solid #bfdbfe;
-  background: #eff6ff;
+  background: var(--dds-sky);
 }
 
 .client-auth__notice i {
@@ -181,7 +193,7 @@
 
 @media (max-width: 900px) {
   .client-auth__panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -190,7 +202,7 @@
     padding: 16px 10px 34px;
   }
 
-  .client-auth__panel,
+  .client-auth__intro,
   .client-auth__card {
     @apply tw:p-4.5;
   }
@@ -200,6 +212,6 @@
   }
 
   .client-auth__socials {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

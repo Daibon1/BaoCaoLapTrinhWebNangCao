@@ -18,7 +18,7 @@ function ChatsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSaved
       <>
         <ListBtnUsers user={user} />
         <div className="chat" my-id={user.id}>
-          <div className="inner-body tw:flex-1 tw:min-h-0 tw:p-5 tw:overflow-y-auto tw:max-h-100">
+          <div className="inner-body tw:flex-1 tw:min-h-0 tw:p-5 tw:overflow-y-auto">
             {chats.map((chat, index) => (
               <Fragment key={index}>
                 <div className={chat.user_id==user.id?"inner-outgoing":"inner-incomeing"}>
@@ -47,10 +47,10 @@ function ChatsPage({ pageTitle, user, keyword, layoutProductsCategory, miniSaved
           </div>
           <div className="inner-foot tw:p-3.5">
             <form className="inner-form tw:flex tw:flex-wrap tw:gap-2.5 tw:items-center tw:justify-between" action="" method="POST">
-              <input type="text" name="content" placeholder="Nhập tin nhắn..." autoComplete="off" />
+              <input type="text" name="content" aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." autoComplete="off" />
               <label className="btn" button-images="" htmlFor="file-upload-with-preview-upload-images"> <i className="fa-solid fa-image" style={{ fontSize: "20px" }} /></label>
-              <span className="btn" button-icon=""><i className="fa-solid fa-face-smile" style={{ fontSize: "20px" }} /></span>
-              <button type="submit">
+              <button type="button" className="btn" button-icon="" aria-label="Biểu tượng cảm xúc"><i className="fa-solid fa-face-smile" style={{ fontSize: "20px" }} /></button>
+              <button type="submit" aria-label="Gửi tin nhắn">
                 <i className="fa fa-paper-plane" />
               </button>
             </form>

@@ -10,7 +10,7 @@ function SavedJobsPage({ pageTitle, user, keyword, layoutProductsCategory, miniS
       <>
         <AlertSuccess time={3000} messages={messages} />
         <AlertError time={3000} messages={messages} />
-        <div className="saved-page tw:max-w-295 tw:my-0 tw:mx-auto">
+        <div className="saved-page tw:max-w-306 tw:my-0 tw:mx-auto">
           <section className="saved-hero tw:grid tw:gap-6 tw:items-center tw:p-8 tw:rounded-[8px]">
             <div className="saved-hero__content">
               <span className="saved-hero__eyebrow tw:inline-flex tw:items-center tw:min-h-7 tw:py-[5px] tw:px-2.5 tw:rounded-[8px] tw:text-[#be123c] tw:text-[12px] tw:font-semibold">Danh sách yêu thích</span>

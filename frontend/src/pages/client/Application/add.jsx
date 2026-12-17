@@ -1,3 +1,4 @@
+import { formatSalary } from "../../../utils/formatSalary";
 import applicationStyles from "./styles.css?inline";
 import ClientLayout from "../../../layouts/ClientLayout";
 
@@ -10,14 +11,14 @@ function ApplicationAddPage({ pageTitle, user, keyword, layoutProductsCategory, 
           <div className="apply-container">
             <div className="apply-job-card">
               <div className="job-left">
-                <img className="job-logo" src={job.thumbnail || "/images/dds_job_logo.svg"} alt="company logo" />
+                <img className="job-logo" src={job.company_id?.logo || job.thumbnail || "/images/dds_job_logo.svg"} alt="" />
               </div>
               <div className="job-right">
                 <h2 className="job-title">{job.title}</h2>
-                <p className="job-company"> </p>
+                {job.company_id?.name && <p className="job-company">{job.company_id.name}</p>}
                 <p className="job-meta">
-                  <span>📍 {job.location}</span>
-                  <span className="salary-value">💰 {job.salaryMin/1000000} - {job.salaryMax/1000000} triệu</span>
+                  <span><i className="fa-solid fa-location-dot" aria-hidden="true" /> {job.location}</span>
+                  <span className="salary-value">{formatSalary(job)}</span>
                 </p>
               </div>
             </div>
