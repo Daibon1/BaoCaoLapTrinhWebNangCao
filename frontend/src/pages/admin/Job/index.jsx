@@ -48,7 +48,7 @@ function JobPage({
                 </div>
                 {(() => {
                   const activeStatus = filterStatus.find(item => item.class);
-                  return (<form className="job-toolbar__search tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-2 tw:flex-1 tw:min-w-0" id="form-search" method="GET">
+                  return (<form className="job-toolbar__search tw:flex tw:items-center tw:justify-end tw:gap-2 tw:flex-auto tw:basis-[480px] tw:min-w-0" id="form-search" method="GET">
                     {!!(activeStatus && activeStatus.status) && (
                       <input type="hidden" name="status" defaultValue={activeStatus.status} />
                     )}
