@@ -10,13 +10,15 @@ function Header({ prefixAdmin, role, user }) {
         <div className="header-actions tw:flex tw:items-center tw:gap-2">
           {!!((role.title === "Employer")) && (
             (user.company_id) ? (
-              <a className="header-btn header-btn--company" href={`/${prefixAdmin}/company/my-company`} title="Công ty của tôi">
+              <a className={`header-btn header-btn--company${user.companyLogo ? " header-btn--company-logo" : ""}`} href={`/${prefixAdmin}/company/my-company`} title="Công ty của tôi">
                 {user.companyLogo ? (
-                  <img className="tw:w-12 tw:h-7 tw:object-contain" src={user.companyLogo} alt="Công ty của tôi" />
+                  <img className="tw:w-full tw:h-full tw:object-contain" src={user.companyLogo} alt={user.company_id.name || "Công ty của tôi"} />
                 ) : (
-                  <i className="fa-regular fa-building" />
+                  <>
+                    <i className="fa-regular fa-building" />
+                    <span>{user.company_id.name}</span>
+                  </>
                 )}
-                <span>{user.company_id.name}</span>
               </a>
             ) : (
               <a className="header-btn header-btn--company" href={`/${prefixAdmin}/company/create`} title="Tạo công ty">

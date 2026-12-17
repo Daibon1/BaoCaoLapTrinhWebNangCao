@@ -146,6 +146,10 @@ body {
   background: #e0e7ff;
 }
 
+.header-btn.header-btn--company-logo {
+  @apply tw:w-21.5 tw:p-0 tw:overflow-hidden tw:bg-white;
+}
+
 .header-btn--account {
   @apply tw:text-body tw:gap-2.5 tw:pl-2.5;
   background: #f8fafc;
