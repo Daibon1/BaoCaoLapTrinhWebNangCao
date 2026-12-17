@@ -38,11 +38,16 @@
 }
 
 :root {
+  --bs-body-color: var(--dds-ink);
+  --bs-link-color: var(--dds-blue);
+  --bs-link-hover-color: #103f97;
   --bs-font-sans-serif: "Source Sans 3", system-ui, "Segoe UI", Arial, sans-serif;
 }
 
 body {
   font-family: var(--bs-font-sans-serif);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
