@@ -14,6 +14,7 @@ module.exports = function sendPageData(res, data) {
     if (user && (!admin || role)) {
         const { _id, fullName, avatar, email, phone, status, cvFile, acceptFriends, company_id } = user;
         context.user = { _id, fullName, avatar, email, phone, status, cvFile, acceptFriends, company_id };
+        if (admin && res.locals.companyLogo) context.user.companyLogo = res.locals.companyLogo;
     }
     return res.json({ ...data, ...context, messages });
 };

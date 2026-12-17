@@ -1,4 +1,5 @@
 const Account = require("../../models/account.model");
+const Company = require("../../models/company.model");
 const Role = require("../../models/role.model");
 module.exports.requireAuth = async (req, res, next) => {
   if (!req.cookies.token) {
@@ -15,6 +16,10 @@ module.exports.requireAuth = async (req, res, next) => {
         "title permissions",
       );
       if (!role?.permissions?.length) return res.sendStatus(403);
+      if (role.title === "Employer" && user.company_id && req.method === "GET") {
+        const company = await Company.findById(user.company_id).select("logo").lean();
+        res.locals.companyLogo = company?.logo;
+      }
       res.locals.role = role;
       res.locals.user = user;
       next();

@@ -11,7 +11,7 @@ function CompanyPage({ title, user, role, prefixAdmin, currentUrl, company }) {
             {company ? (
               <>
                 <div className="my-company__header tw:flex tw:gap-5 tw:p-5 tw:rounded-[10px] tw:mb-5 tw:items-center">
-                  <img className="my-company__logo tw:w-27.5 tw:h-27.5 tw:object-cover tw:rounded-[10px]" src={company.logo || undefined} />
+                  <img className="my-company__logo tw:w-27.5 tw:h-27.5 tw:shrink-0 tw:object-contain tw:p-2 tw:rounded-[10px]" src={company.logo || undefined} alt={company.name} />
                   <div className="my-company__info">
                     <h1>{company.name}</h1>
                     <p>📍 {company.address || "Chưa cập nhật"}</p>

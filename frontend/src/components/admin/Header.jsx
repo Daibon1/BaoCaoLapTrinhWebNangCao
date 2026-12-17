@@ -11,7 +11,11 @@ function Header({ prefixAdmin, role, user }) {
           {!!((role.title === "Employer")) && (
             (user.company_id) ? (
               <a className="header-btn header-btn--company" href={`/${prefixAdmin}/company/my-company`} title="Công ty của tôi">
-                <i className="fa-regular fa-building" />
+                {user.companyLogo ? (
+                  <img className="tw:w-12 tw:h-7 tw:object-contain" src={user.companyLogo} alt="Công ty của tôi" />
+                ) : (
+                  <i className="fa-regular fa-building" />
+                )}
                 <span>{user.company_id.name}</span>
               </a>
             ) : (
