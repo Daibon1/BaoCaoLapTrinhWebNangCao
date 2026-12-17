@@ -33,7 +33,7 @@ function JobPage({
                   <span className="job-page__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11 tw:h-11 tw:rounded-[8px] tw:text-[#059669]">
                     <i className="fa-solid fa-briefcase" />
                   </span>
-                  <h1>Danh sách việc làm</h1>
+                  <h1>Quản lý việc làm</h1>
                 </div>
                 {!!((role.title == "Employer" && role.permissions.includes("jobs-create"))) && (
                   <a className="btn btn-primary btn-sm job-page__create" href={`/${prefixAdmin}/job/create`}>
@@ -42,7 +42,7 @@ function JobPage({
                   </a>
                 )}
               </div>
-              <div className="job-toolbar tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:p-3 tw:mb-3 tw:rounded-[8px]">
+              <div className="job-toolbar tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:p-3 tw:mb-3 tw:rounded-[14px]">
                 <div className="job-toolbar__status">
                   <FilterStatus filterStatus={filterStatus} currentUrl={currentUrl} />
                 </div>
@@ -54,7 +54,7 @@ function JobPage({
                     )}
                     <div className="job-search-field">
                       <i className="fa-solid fa-location-dot" />
-                      <select className="form-select" name="location" defaultValue={filterLocation.find(item => item.selected)?.name}>
+                      <select className="form-select" name="location" aria-label="Địa điểm" defaultValue={filterLocation.find(item => item.selected)?.name}>
                         {filterLocation.map((item, index) => (
                           <Fragment key={index}>
                             <option value={item.name}>{item.name ? item.name : "Địa điểm"}</option>
@@ -64,7 +64,7 @@ function JobPage({
                     </div>
                     <div className="job-search-field job-search-field--keyword">
                       <i className="fa-solid fa-magnifying-glass" />
-                      <input className="form-control" type="text" name="keyword" placeholder="Tìm theo tên công việc..." defaultValue={keyword} />
+                      <input className="form-control" type="text" name="keyword" aria-label="Tên công việc" placeholder="Tìm theo tên công việc..." defaultValue={keyword} />
                     </div>
                     <button className="btn btn-primary" type="submit">
                       <i className="fa-solid fa-filter" />
@@ -77,9 +77,9 @@ function JobPage({
                   </form>);
                 })()}
               </div>
-              <div className="job-actions-bar tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:p-3 tw:mb-3 tw:rounded-[8px]">
+              <div className="job-actions-bar tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:p-3 tw:mb-3 tw:rounded-[14px]">
                 <form className="job-bulk-form" action={`/api/${prefixAdmin}/job/change-multi?_method=PATCH`} method="POST" form-change-multi="">
-                  <select className="form-select" name="type" defaultValue={""}>
+                  <select className="form-select" name="type" aria-label="Chọn hành động" defaultValue={""}>
                     <option value="" disabled>Chọn hành động</option>
                     {!!((role.title != "Employer")) && (
                       <>
@@ -98,8 +98,8 @@ function JobPage({
                   </button>
                 </form>
                 <div className="job-sort" {...{ sort: "" }}>
-                  <label>Sắp xếp</label>
-                  <select className="form-select form-select-sm" name="sort" sort-select="">
+                  <label htmlFor="job-sort">Sắp xếp</label>
+                  <select className="form-select form-select-sm" id="job-sort" name="sort" sort-select="">
                     <option value="position-desc">Vị trí giảm dần</option>
                     <option value="position-asc">Vị trí tăng dần</option>
                     <option value="salaryMin-desc">Lương giảm dần</option>
@@ -110,7 +110,7 @@ function JobPage({
                   <button className="btn btn-sm btn-outline-secondary" type="button" sort-clear="">Xóa sắp xếp</button>
                 </div>
               </div>
-              <div className="job-table-shell tw:overflow-hidden tw:rounded-[8px]">
+              <div className="job-table-shell tw:overflow-hidden tw:rounded-[14px]">
                 <div className="job-table-shell__top tw:flex tw:items-center tw:justify-between tw:gap-3.5 tw:py-4 tw:px-4.5">
                   <h2>Danh sách việc làm</h2>
                   <div className="job-table-shell__meta tw:inline-flex tw:items-center tw:gap-2 tw:text-secondary tw:rounded-[8px] tw:py-[7px] tw:px-2.5 tw:text-[13px] tw:whitespace-nowrap">
@@ -122,8 +122,9 @@ function JobPage({
                   <table className="job-table table align-middle mb-0" checkbox-multi="">
                     <thead>
                       <tr>
-                        <th className="job-table__checkbox tw:w-11.5">
-                          <input className="form-check-input" type="checkbox" name="checkbox-all" />
+                        <th className="job-table__checkbox">
+                          <input className="form-check-input" type="checkbox" name="checkbox-all" id="select-all-jobs" aria-label="Chọn tất cả việc làm" />
+                          <label className="job-select-all" htmlFor="select-all-jobs">Chọn tất cả</label>
                         </th>
                         <th>STT</th>
                         <th>Việc làm</th>
@@ -142,12 +143,12 @@ function JobPage({
                             {(() => {
                               const updatedBy = item.updatedBy.slice(-1)[0];
                               return (<tr>
-                                <td className="job-table__checkbox tw:w-11.5">
-                                  <input className="form-check-input" type="checkbox" name="id" defaultValue={item.id} />
+                                <td className="job-table__checkbox">
+                                  <input className="form-check-input" type="checkbox" name="id" aria-label={`Chọn ${item.title}`} defaultValue={item.id} />
                                 </td>
-                                <td className="job-table__index tw:w-14.5 tw:text-muted tw:font-semibold">{(pagination.page-1)*pagination.limitItem+index+1}</td>
+                                <td className="job-table__index tw:text-muted tw:font-semibold">{(pagination.page-1)*pagination.limitItem+index+1}</td>
                                 <td>
-                                  <div className="job-item-main tw:flex tw:items-center tw:gap-2.5 tw:min-w-40 tw:max-w-65">
+                                  <div className="job-item-main tw:flex tw:items-center tw:gap-2.5 tw:min-w-0">
                                     <div className="job-thumb tw:w-10 tw:h-10 tw:rounded-[8px] tw:overflow-hidden">
                                       {item.thumbnail ? (
                                         <img src={item.thumbnail || undefined} alt={item.title} />
@@ -202,7 +203,7 @@ function JobPage({
                                   </div>
                                 </td>
                                 <td>
-                                  <input className="job-position" type="number" min="1" defaultValue={item.position} name="position" />
+                                  <input className="job-position" type="number" min="1" defaultValue={item.position} name="position" aria-label={`Vị trí ${item.title}`} />
                                 </td>
                                 <td>
                                   <div className="job-audit">
