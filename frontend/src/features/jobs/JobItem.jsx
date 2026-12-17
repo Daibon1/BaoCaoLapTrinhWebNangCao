@@ -1,38 +1,53 @@
+import SaveJobForm from "../savedJobs/SaveJobForm";
+import { formatSalary } from "../../utils/formatSalary";
 import { formatDate } from "../../utils/formatDate";
 
-function JobItem({ job }) {
+export default function JobItem({ job, saved, showDetails }) {
+  const company = job.company_id;
+  const logo = company?.logo || job.thumbnail;
+  const companyName = company?.name || "Công ty chưa cập nhật";
+
   return (
-    <div className="job-card tw:rounded-[16px] tw:p-5 tw:w-90 tw:relative">
-      <div className="job-header tw:flex tw:gap-3.5">
-        <img className="logo" src={job.thumbnail || undefined} title={job.title} />
-        <div className="job-info">
-          <a href={`/jobs/detail/${job.slug}`} className="title text-primary text-decoration-none">{job.title}</a>
-          <div className="company">{job.company_id ? job.company_id.name : "Không có công ty"}</div>
-          <div className="tags">
-            {job.skill.length > 0
-              ? job.skill.map((skill, index) => <span className="tag" key={index}>{skill}</span>)
-              : <span className="tag">Không yêu cầu kỹ năng cụ thể</span>}
-          </div>
-        </div>
-      </div>
-      <hr className="divider" />
-      <div className="job-footer tw:flex tw:justify-between tw:items-center">
-        <div className="meta">
-          <span className="location">
-            <i className="fa-solid fa-location-dot" style={{ color: "#046CE9" }} /> {job.location}
+    <li className="career-job tw:flex tw:flex-col tw:min-w-0 tw:p-4.5 tw:rounded-[15px]">
+      <div className="career-job__top">
+        <div className="career-job__company">
+          <span className="career-job__mark tw:grid tw:place-items-center tw:w-14 tw:h-14 tw:overflow-hidden tw:rounded-[10px] tw:text-[#304fae]" aria-hidden="true">
+            {logo ? (
+              <img src={logo} alt="" width="56" height="56" loading="lazy" />
+            ) : (
+              company?.name?.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("").toLocaleUpperCase("vi") || "—"
+            )}
           </span>
-          <span className="salary salary-value">
-            <i className="fa-solid fa-sack-dollar" style={{ color: "#F7B300" }} />{" "}
-            {(job.salaryMin / 1000000).toLocaleString()} - {(job.salaryMax / 1000000).toLocaleString()} triệu
-          </span>
-          <span className="type">{job.type}</span>
+          <span>{companyName}</span>
         </div>
-        <div className="date"><span>{formatDate(job.createdAt)}</span></div>
+        <SaveJobForm jobId={job._id}>
+          <button
+            className="career-job__save tw:grid tw:place-items-center tw:w-11 tw:h-11 tw:rounded-[10px]"
+            type="submit"
+            aria-pressed={saved}
+            aria-label={`${saved ? "Bỏ lưu" : "Lưu"} việc làm ${job.title}`}
+            title={saved ? "Bỏ lưu việc làm" : "Lưu việc làm"}
+          >
+            <i className={`fa-${saved ? "solid" : "regular"} fa-bookmark`} aria-hidden="true" />
+          </button>
+        </SaveJobForm>
       </div>
-      {String(job.featured) === "1" && <button className="featured"><i className="fa-solid fa-star" /></button>}
-      <button className="save-btn"><i className="fa-solid fa-heart" /></button>
-    </div>
+      <h3><a href={`/jobs/detail/${job.slug}`}>{job.title}</a></h3>
+      {showDetails && (
+        <div className="career-job__skills">
+          {job.skill?.length ? job.skill.map((skill, index) => <span key={index}>{skill}</span>) : "Không yêu cầu kỹ năng cụ thể"}
+        </div>
+      )}
+      <div className="career-job__meta tw:flex tw:flex-wrap tw:pb-3.5 tw:text-[#34445f] tw:font-semibold tw:flex-1">
+        {job.location && <span><i className="fa-solid fa-location-dot" aria-hidden="true" /> {job.location}</span>}
+        {job.type && <span><i className="fa-regular fa-clock" aria-hidden="true" /> {job.type}</span>}
+        {showDetails && job.createdAt && <span><i className="fa-regular fa-calendar" aria-hidden="true" /> {formatDate(job.createdAt)}</span>}
+        {showDetails && String(job.featured) === "1" && <span className="career-job__featured"><i className="fa-solid fa-star" aria-hidden="true" /> Nổi bật</span>}
+      </div>
+      <div className="career-job__bottom tw:pt-3">
+        <span className="career-job__salary salary-value">{formatSalary(job)}</span>
+        <a className="detail-action" href={`/jobs/detail/${job.slug}`} aria-label={`Xem chi tiết ${job.title}`}>Chi tiết</a>
+      </div>
+    </li>
   );
 }
-
-export default JobItem;

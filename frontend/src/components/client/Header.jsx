@@ -40,8 +40,9 @@ function Header({ layoutProductsCategory, keyword, miniSavedJobs }) {
               <span>Menu</span>
             </summary>
             <div className="site-menu__panel tw:absolute tw:overflow-auto tw:rounded-[14px] tw:p-2.5">
+              <label className="tw:block tw:mb-1 tw:px-1 tw:font-semibold" htmlFor="menu-keyword">Tìm việc nhanh</label>
               <form className="site-menu__search tw:flex tw:items-center tw:rounded-[10px] tw:p-[3px] tw:mb-2" action="/search" method="GET" role="search" aria-label="Tìm kiếm trong menu">
-                <input type="search" name="keyword" aria-label="Từ khóa tìm việc" placeholder="Tìm việc, công ty..." defaultValue={keyword} required />
+                <input type="search" name="keyword" id="menu-keyword" placeholder="Tìm việc, công ty..." defaultValue={keyword} required />
                 <button type="submit" aria-label="Tìm kiếm"><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /></button>
               </form>
               <nav className="site-menu__links" aria-label="Điều hướng trong menu">

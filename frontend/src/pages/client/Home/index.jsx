@@ -16,24 +16,24 @@ function HomePage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJ
       <main className="career-home tw:max-w-306 tw:my-0 tw:mx-auto">
         <section className="career-hero tw:grid tw:items-center tw:rounded-[26px]" aria-labelledby="career-title">
           <div className="career-hero__content">
-              <h1 id="career-title">Tìm việc <span>phù hợp với bạn</span></h1>
-            <p>Khám phá việc làm theo kỹ năng, công ty hoặc thành phố bạn muốn làm việc.</p>
+            <h1 id="career-title">Tìm việc <span>phù hợp với bạn</span></h1>
+            <label className="career-search-label" htmlFor="career-keyword">Vị trí, kỹ năng hoặc công ty</label>
             <form className="career-search tw:flex tw:items-center tw:gap-2 tw:w-full tw:max-w-127.5 tw:rounded-[14px] tw:p-1.5" action="/search" method="GET" role="search" aria-label="Tìm kiếm việc làm">
-              <label className="career-search__field tw:flex tw:items-center tw:flex-1 tw:min-w-0 tw:gap-2.5 tw:pl-3">
+              <div className="career-search__field tw:flex tw:items-center tw:flex-1 tw:min-w-0 tw:gap-2.5 tw:pl-3">
                 <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
                 <input
                   name="keyword"
                   type="search"
-                  aria-label="Vị trí, kỹ năng hoặc công ty"
-                  placeholder="Nhập từ khóa"
+                  id="career-keyword"
+                  placeholder="Ví dụ: React, kế toán, VNPT"
                   defaultValue={keyword}
                   required
                 />
-              </label>
+              </div>
               <button type="submit">Tìm việc</button>
             </form>
             <nav className="career-cities tw:flex tw:items-center tw:flex-wrap tw:gap-2 tw:mt-[19px]" aria-label="Tìm việc theo thành phố">
-              <span>Tìm theo thành phố</span>
+              <span>Thành phố</span>
               {cities.map(city => <a key={city} href={`/jobs?location=${encodeURIComponent(city)}`}>{city}</a>)}
             </nav>
           </div>

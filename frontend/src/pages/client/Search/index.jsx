@@ -5,17 +5,16 @@ import JobGrid from "../../../features/jobs/JobLayout";
 function SearchPage({ pageTitle, user, keyword, layoutProductsCategory, miniSavedJobs, jobs }) {
   return (
     <ClientLayout pageTitle={pageTitle} user={user} keyword={keyword} layoutProductsCategory={layoutProductsCategory} miniSavedJobs={miniSavedJobs} styles={<style>{searchStyles}</style>}>
-      <div className="client-search-page tw:max-w-295 tw:my-0 tw:mx-auto">
-        <section className="client-search-hero tw:grid tw:gap-6 tw:items-center tw:p-8 tw:rounded-[8px]">
-          <div className="client-search-hero__content">
-            <span className="client-search-hero__eyebrow tw:inline-flex tw:items-center tw:min-h-7 tw:py-[5px] tw:px-2.5 tw:rounded-[8px] tw:text-[#047857] tw:text-[12px] tw:font-semibold">Tìm kiếm việc làm</span>
+      <div className="client-search-page">
+        <section className="jobpro-hero">
+          <div className="jobpro-hero__content">
             <h1>Kết quả cho "{keyword}"</h1>
             <p>Tìm theo tên việc làm, kỹ năng, mô tả, địa điểm, hình thức làm việc và tên công ty.</p>
           </div>
-          <form className="client-search-form tw:flex tw:items-center tw:gap-2.5 tw:p-2 tw:rounded-[8px]" action="/search" method="GET">
-            <div className="client-search-form__field tw:relative tw:flex-1 tw:min-w-0">
+          <form className="jobpro-search" action="/search" method="GET">
+            <div className="jobpro-search__field">
               <i className="fa-solid fa-magnifying-glass" />
-              <input type="text" name="keyword" placeholder="Nhập vị trí, kỹ năng, công ty..." defaultValue={keyword} />
+              <input type="text" name="keyword" aria-label="Vị trí, kỹ năng hoặc công ty" placeholder="Vị trí, kỹ năng hoặc công ty" defaultValue={keyword} />
             </div>
             <button type="submit">
               <span>Tìm kiếm</span>
@@ -35,7 +34,7 @@ function SearchPage({ pageTitle, user, keyword, layoutProductsCategory, miniSave
             </a>
           </div>
           {jobs && jobs.length ? (
-            <JobGrid jobs={jobs} />
+            <JobGrid miniSavedJobs={miniSavedJobs} jobs={jobs} />
           ) : (
             <div className="client-search-empty tw:flex tw:flex-col tw:items-center tw:justify-center tw:min-h-65 tw:py-8.5 tw:px-4.5 tw:rounded-[8px] tw:text-center">
               <i className="fa-solid fa-magnifying-glass" />

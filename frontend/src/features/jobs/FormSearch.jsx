@@ -2,20 +2,19 @@ import { useJobFilters } from "../../hooks/useJobFilters";
 import JobGrid from "./JobLayout";
 import Pagination from "../../components/client/Pagination";
 
-function FormSearch({ keyword, jobs, filterLocation, filterType, pagination }) {
+function FormSearch({ miniSavedJobs, keyword, jobs, filterLocation, filterType, pagination }) {
   const { query, submit, clearFilters, sort, sortBy, goToPage } = useJobFilters();
   return (
-    <div key={query} className="jobpro-page tw:max-w-295 tw:my-0 tw:mx-auto">
-      <section className="jobpro-hero tw:grid tw:gap-6 tw:items-center tw:p-8 tw:rounded-[8px]">
+    <div key={query} className="jobpro-page">
+      <section className="jobpro-hero">
         <div className="jobpro-hero__content">
-          <span className="jobpro-hero__eyebrow tw:inline-flex tw:items-center tw:min-h-7 tw:py-[5px] tw:px-2.5 tw:rounded-[8px] tw:text-[#047857] tw:text-[12px] tw:font-semibold">Cơ hội việc làm</span>
-          <h1>Tìm việc làm phù hợp với bạn</h1>
-          <p>Lọc nhanh theo từ khóa, địa điểm, hình thức làm việc và sắp xếp danh sách theo nhu cầu.</p>
+          <h1>Tìm việc làm</h1>
+          <p>Chọn địa điểm và hình thức làm việc phù hợp với bạn.</p>
         </div>
-        <form className="jobpro-search tw:flex tw:items-center tw:gap-2.5 tw:p-2 tw:rounded-[8px]" method="GET" id="form-search-jobs" onSubmit={submit}>
-          <div className="jobpro-search__field tw:relative tw:flex-1 tw:min-w-0">
+        <form className="jobpro-search" method="GET" id="form-search-jobs" onSubmit={submit}>
+          <div className="jobpro-search__field">
             <i className="fa-solid fa-magnifying-glass" />
-            <input type="text" name="keyword" placeholder="Nhập vị trí, kỹ năng hoặc công ty..." defaultValue={keyword} />
+            <input type="text" name="keyword" aria-label="Vị trí, kỹ năng hoặc công ty" placeholder="Vị trí, kỹ năng hoặc công ty" defaultValue={keyword} />
           </div>
           <button type="submit"><span>Tìm kiếm</span><i className="fa-solid fa-arrow-right" /></button>
         </form>
@@ -29,11 +28,11 @@ function FormSearch({ keyword, jobs, filterLocation, filterType, pagination }) {
           <form method="GET" id="form-filter-jobs" onSubmit={submit} onReset={clearFilters}>
             <label htmlFor="job-location">Địa điểm</label>
             <select name="location" id="job-location" defaultValue={filterLocation.find(item => item.selected)?.name}>
-              {filterLocation.map(item => <option key={item.name} value={item.name}>{item.name || "-- Tất cả địa điểm --"}</option>)}
+              {filterLocation.map(item => <option key={item.name} value={item.name}>{item.name || "Mọi địa điểm"}</option>)}
             </select>
             <label htmlFor="job-type">Hình thức</label>
             <select name="type" id="job-type" defaultValue={filterType.find(item => item.selected)?.name}>
-              {filterType.map(item => <option key={item.name} value={item.name}>{item.name || "-- Tất cả hình thức --"}</option>)}
+              {filterType.map(item => <option key={item.name} value={item.name}>{item.name || "Mọi hình thức"}</option>)}
             </select>
             <div className="jobpro-filter__actions tw:grid tw:gap-2.5 tw:mt-4.5">
               <button type="submit"><i className="fa-solid fa-check" /><span>Lọc</span></button>
@@ -48,7 +47,7 @@ function FormSearch({ keyword, jobs, filterLocation, filterType, pagination }) {
               <h2>Danh sách việc làm</h2>
             </div>
             <div className="jobpro-sort tw:flex tw:items-center tw:gap-2" {...{ sort: "" }}>
-              <select name="sort" value={sort} onChange={event => sortBy(event.target.value)}>
+              <select aria-label="Sắp xếp việc làm" name="sort" value={sort} onChange={event => sortBy(event.target.value)}>
                 <option value="">Sắp xếp</option>
                 <option value="position-desc">Mới nhất</option>
                 <option value="salaryMin-desc">Lương cao</option>
@@ -59,7 +58,7 @@ function FormSearch({ keyword, jobs, filterLocation, filterType, pagination }) {
             </div>
           </div>
           {jobs?.length ? (
-            <><JobGrid jobs={jobs} /><Pagination onPageChange={goToPage} pagination={pagination} /></>
+            <><JobGrid miniSavedJobs={miniSavedJobs} jobs={jobs} /><Pagination onPageChange={goToPage} pagination={pagination} /></>
           ) : (
             <div className="jobpro-empty tw:flex tw:min-h-65 tw:flex-col tw:items-center tw:justify-center tw:py-8.5 tw:px-4.5 tw:rounded-[8px] tw:text-center">
               <i className="fa-solid fa-briefcase" />

@@ -20,7 +20,7 @@ function JobsPage({
       <>
         <AlertSuccess time={3000} messages={messages} />
         <AlertError time={3000} messages={messages} />
-        <FormSearch keyword={keyword} jobs={jobs} filterLocation={filterLocation} filterType={filterType} pagination={pagination} />
+        <FormSearch miniSavedJobs={miniSavedJobs} keyword={keyword} jobs={jobs} filterLocation={filterLocation} filterType={filterType} pagination={pagination} />
       </>
     </ClientLayout>
   );
