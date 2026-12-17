@@ -2,7 +2,7 @@
 
 .account-page__icon {
   flex: 0 0 44px;
-  background: #eef2ff;
+  background: var(--dds-sky);
 }
 
 .account-page__title h1 {
@@ -15,8 +15,8 @@
 
 .account-toolbar {
   background: #fff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, .04);
+  border: 1px solid var(--dds-line);
+  box-shadow: var(--dds-shadow);
 }
 
 .account-toolbar__status .filter-status {
@@ -31,8 +31,8 @@
 
 .account-toolbar__status .filter-status .btn-success {
   @apply tw:text-white;
-  border-color: #198754;
-  background: #198754;
+  border-color: var(--dds-blue);
+  background: var(--dds-blue);
 }
 
 .account-toolbar__search .btn {
@@ -51,18 +51,18 @@
 }
 
 .account-search .form-control:focus {
-  border-color: #4f46e5;
+  border-color: var(--dds-blue);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
 }
 
 .account-table-shell {
   background: #fff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
+  border: 1px solid var(--dds-line);
+  box-shadow: var(--dds-shadow);
 }
 
 .account-table-shell__top {
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--dds-line);
 }
 
 .account-table-shell__top h2 {
@@ -71,7 +71,7 @@
 
 .account-table-shell__meta {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
 }
 
 .account-table {
@@ -117,7 +117,7 @@
 .account-table thead th {
   @apply tw:text-secondary tw:text-[11px] tw:font-bold tw:uppercase tw:p-2.5;
   background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--dds-line);
 }
 
 .account-table tbody td {
@@ -136,7 +136,7 @@
 
 .account-avatar {
   flex: 0 0 38px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
 }
 
@@ -154,8 +154,8 @@
 }
 
 .account-role {
-  @apply tw:inline-flex tw:items-center tw:min-h-7 tw:py-1 tw:px-2 tw:rounded-[8px] tw:text-[#4f46e5] tw:text-[12px] tw:font-semibold tw:whitespace-nowrap;
-  background: #eef2ff;
+  @apply tw:inline-flex tw:items-center tw:min-h-7 tw:py-1 tw:px-2 tw:rounded-[8px] tw:text-brand tw:text-[12px] tw:font-semibold tw:whitespace-nowrap;
+  background: var(--dds-sky);
 }
 
 .account-role--empty {
@@ -194,57 +194,6 @@
   @apply tw:m-0 tw:text-ink tw:text-[18px];
 }
 
-.account-pagination {
-  padding: 14px 18px 18px;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
-}
-
-.account-pagination nav {
-  @apply tw:max-w-full;
-}
-
-.account-pagination .pagination {
-  @apply tw:items-center tw:flex-wrap tw:gap-1.5 tw:m-0 tw:p-1.5 tw:rounded-[8px];
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, .06);
-}
-
-.account-pagination .page-item {
-  @apply tw:m-0;
-}
-
-.account-pagination .page-item:not(:first-child) .page-link {
-  @apply tw:ml-0;
-}
-
-.account-pagination .page-link {
-  @apply tw:inline-flex tw:items-center tw:justify-center tw:min-w-9.5 tw:min-h-9.5 tw:py-2 tw:px-[13px] tw:rounded-[7px] tw:text-body tw:text-[13px] tw:font-bold tw:leading-[1] tw:text-center tw:whitespace-nowrap;
-  border: 0;
-  background: transparent;
-  transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
-}
-
-.account-pagination .page-link:hover {
-  @apply tw:text-brand;
-  background: #eff6ff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(13, 110, 253, .14);
-}
-
-.account-pagination .page-item.active .page-link {
-  @apply tw:text-white;
-  background: #0d6efd;
-  box-shadow: 0 10px 22px rgba(13, 110, 253, .28);
-}
-
-.account-pagination .page-item.disabled .page-link {
-  @apply tw:text-subtle tw:pointer-events-none;
-  background: #f1f5f9;
-  box-shadow: none;
-}
-
 .account-form__subtitle {
   margin: 4px 0 0;
 }
@@ -266,8 +215,8 @@
 .account-panel {
   @apply tw:overflow-hidden tw:rounded-[8px];
   background: #fff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
+  border: 1px solid var(--dds-line);
+  box-shadow: var(--dds-shadow);
 }
 
 .account-panel--sticky {
@@ -275,13 +224,13 @@
 }
 
 .account-panel__head {
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--dds-line);
   background: #f8fafc;
 }
 
 .account-panel__icon {
   flex: 0 0 38px;
-  background: #eef2ff;
+  background: var(--dds-sky);
 }
 
 .account-panel__head h2 {
@@ -321,7 +270,7 @@
 
 .account-form-field .form-control:focus,
 .account-form-field .form-select:focus {
-  border-color: #4f46e5;
+  border-color: var(--dds-blue);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
 }
 
@@ -388,7 +337,7 @@
 }
 
 .account-upload__content i {
-  @apply tw:text-[#4f46e5] tw:text-[28px];
+  @apply tw:text-brand tw:text-[28px];
 }
 
 .account-upload__content span {
@@ -454,23 +403,6 @@
 
   .account-toolbar__search .btn {
     @apply tw:w-full;
-  }
-
-  .account-pagination {
-    @apply tw:justify-center tw:p-3;
-  }
-
-  .account-pagination nav,
-  .account-pagination .pagination {
-    @apply tw:w-full;
-  }
-
-  .account-pagination .pagination {
-    @apply tw:justify-center;
-  }
-
-  .account-pagination .page-link {
-    @apply tw:min-w-9 tw:min-h-9 tw:py-2 tw:px-2.5 tw:text-[12px];
   }
 
   .account-form-grid {

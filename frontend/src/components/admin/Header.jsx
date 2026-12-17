@@ -1,8 +1,11 @@
 import { authActions } from "../../services/authService";
-function Header({ prefixAdmin, role, user }) {
+function Header({ prefixAdmin, role, user, collapsed, onToggle }) {
   return (
     <header className="header fixed-top">
       <div className="header-inner tw:flex tw:items-center tw:justify-between tw:h-14 tw:py-0 tw:px-5 tw:max-w-full">
+        <button type="button" className="header-collapse" aria-controls="admin-menu" aria-expanded={!collapsed} aria-label={collapsed ? "Hiện thanh bên" : "Thu gọn thanh bên"} onClick={onToggle}>
+          <i className={`fa-solid fa-${collapsed ? "bars" : "outdent"}`} aria-hidden="true" />
+        </button>
         <button type="button" className="header-menu" popoverTarget="admin-menu" aria-label="Menu quản lý">
           <i className="fa-solid fa-bars" aria-hidden="true" />
         </button>

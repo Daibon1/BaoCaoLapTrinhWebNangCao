@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ProtectedRoute from "../routes/ProtectedRoute";
 import Script from "../components/common/Script";
 import { createPortal } from "react-dom";
@@ -9,6 +10,7 @@ import Header from "../components/admin/Header";
 import Sidebar from "../components/admin/Sidebar";
 
 function AdminLayout({ children, title, styles, user, role, prefixAdmin, currentUrl }) {
+  const [collapsed, setCollapsed] = useState(false);
   return (
     <>
       {createPortal(<>
@@ -22,8 +24,8 @@ function AdminLayout({ children, title, styles, user, role, prefixAdmin, current
         <style>{jobDisplayStyles}</style>
       </>, document.head)}
       <ProtectedRoute>
-        <Header prefixAdmin={prefixAdmin} role={role} user={user} />
-        <div className="admin-layout tw:flex">
+        <Header prefixAdmin={prefixAdmin} role={role} user={user} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
+        <div className={`admin-layout tw:flex${collapsed ? " admin-layout--collapsed" : ""}`}>
           <Sidebar prefixAdmin={prefixAdmin} role={role} user={user} currentUrl={currentUrl} />
           <main className="main">{children()}</main>
         </div>

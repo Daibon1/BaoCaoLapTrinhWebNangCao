@@ -32,7 +32,7 @@
 
 .dashboard-progress__bar {
   border-radius: inherit;
-  background: #1855cc;
+  background: var(--dds-blue);
 }
 
 .dashboard-hero--employer .dashboard-progress__bar {
@@ -46,9 +46,38 @@
 .dashboard-hero,
 .dashboard-card {
   @apply tw:flex tw:items-center tw:gap-3.5 tw:p-4.5 tw:rounded-[14px];
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
-  box-shadow: 0 3px 12px rgba(15, 35, 70, .04);
+  box-shadow: var(--dds-shadow);
+}
+
+.dashboard-card {
+  position: relative;
+  text-decoration: none;
+}
+
+.dashboard-card__arrow {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  color: var(--dds-muted);
+  font-size: 12px;
+  transition: translate .2s;
+}
+
+a.dashboard-card {
+  padding-right: 34px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+a.dashboard-card:is(:hover, :focus-visible) {
+  border-color: #98baf5;
+  box-shadow: 0 8px 20px #123b7812;
+}
+
+a.dashboard-card:is(:hover, :focus-visible) .dashboard-card__arrow {
+  color: var(--dds-blue);
+  translate: 3px 0;
 }
 
 .dashboard-card__icon {
@@ -69,7 +98,7 @@
 
 .dashboard-card--blue .dashboard-card__icon {
   @apply tw:text-brand;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .dashboard-card--green .dashboard-card__icon {
@@ -102,9 +131,9 @@
 }
 
 .dashboard-panel {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #fff;
-  box-shadow: 0 3px 12px rgba(15, 35, 70, .04);
+  box-shadow: var(--dds-shadow);
 }
 
 .dashboard-panel__label {
@@ -147,11 +176,11 @@
 }
 
 .dashboard-status-line__bar--blue {
-  background: #0d6efd;
+  background: var(--dds-blue);
 }
 
 .dashboard-action {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dds-line);
   background: #f8fafc;
   transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
@@ -165,7 +194,7 @@
 .dashboard-action > i {
   @apply tw:inline-flex tw:items-center tw:justify-center tw:w-9.5 tw:h-9.5 tw:rounded-[10px] tw:text-brand;
   flex: 0 0 38px;
-  background: #e9f2ff;
+  background: var(--dds-sky);
 }
 
 .dashboard-action strong,
@@ -213,7 +242,7 @@
 
   .dashboard-hero__summary {
     min-width: 0;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--dds-line);
     padding-top: 12px;
   }
 

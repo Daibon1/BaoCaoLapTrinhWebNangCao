@@ -16,6 +16,68 @@ function DashboardPage({
   newJobWeek,
   totalCategory,
 }) {
+  const jobsPath = role.permissions.includes("jobs-view") ? `/${prefixAdmin}/job` : null;
+  const stats = [
+    {
+      label: isEmployer ? "Việc làm của tôi" : "Tổng việc làm",
+      count: totalJob,
+      icon: "briefcase",
+      color: "blue",
+      href: jobsPath,
+      hint: isEmployer ? "Tất cả tin bạn đã đăng" : "Tất cả tin trên hệ thống",
+    },
+    {
+      label: "Đang hiển thị",
+      count: activeJob,
+      icon: "circle-check",
+      color: "green",
+      href: jobsPath && `${jobsPath}?status=active`,
+      hint: "Tin đang tuyển dụng",
+    },
+    {
+      label: "Đang ẩn",
+      count: inactiveJob,
+      icon: "circle-pause",
+      color: "red",
+      href: jobsPath && `${jobsPath}?status=inactive`,
+      hint: "Tin tạm ngừng hiển thị",
+    },
+    isEmployer
+      ? {
+          label: "Hồ sơ ứng tuyển",
+          count: totalApplication,
+          icon: "file-signature",
+          color: "navy",
+          href: role.permissions.includes("user-approval-view") && `/${prefixAdmin}/user-approval`,
+          hint: "Hồ sơ bạn đã nhận",
+        }
+      : {
+          label: "Tài khoản",
+          count: totalAccount,
+          icon: "users",
+          color: "navy",
+          href: role.permissions.includes("accounts-view") && `/${prefixAdmin}/account`,
+          hint: "Tài khoản quản trị",
+        },
+    {
+      label: "Mới trong 7 ngày",
+      count: newJobWeek,
+      icon: "calendar-week",
+      color: "orange",
+      hint: "Tin được tạo gần đây",
+    },
+  ];
+  if (!isEmployer) {
+    stats.push({
+      label: "Danh mục",
+      count: totalCategory,
+      icon: "layer-group",
+      color: "cyan",
+      href: role.permissions.includes("jobs-category-view") && `/${prefixAdmin}/job-category`,
+      hint: "Danh mục việc làm",
+    });
+  }
+
   return (
     <AdminLayout title={title} user={user} role={role} prefixAdmin={prefixAdmin} currentUrl={currentUrl}>
       {() => (
@@ -40,81 +102,22 @@ function DashboardPage({
             </div>
           </div>
           <div className={`dashboard-stats ${isEmployer ? "dashboard-stats--employer" : ""} tw:grid tw:gap-3.5 tw:mb-4.5`}>
-            <div className="dashboard-card dashboard-card--blue">
-              <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
-                <i className="fa-solid fa-briefcase" />
-              </div>
-              <div className="dashboard-card__content tw:flex tw:flex-col tw:min-w-0">
-                <span>{isEmployer ? "Việc làm của tôi" : "Tổng việc làm"}</span>
-                <strong>{totalJob}</strong>
-                <small>{isEmployer ? "Tất cả việc làm bạn đã đăng" : "Tất cả việc làm trong hệ thống"}</small>
-              </div>
-            </div>
-            <div className="dashboard-card dashboard-card--green">
-              <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
-                <i className="fa-solid fa-circle-check" />
-              </div>
-              <div className="dashboard-card__content tw:flex tw:flex-col tw:min-w-0">
-                <span>Đang hiển thị</span>
-                <strong>{activeJob}</strong>
-                <small>Việc làm đang được kích hoạt</small>
-              </div>
-            </div>
-            <div className="dashboard-card dashboard-card--red">
-              <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
-                <i className="fa-solid fa-circle-pause" />
-              </div>
-              <div className="dashboard-card__content tw:flex tw:flex-col tw:min-w-0">
-                <span>Đang ẩn</span>
-                <strong>{inactiveJob}</strong>
-                <small>Việc làm tạm ngừng hiển thị</small>
-              </div>
-            </div>
-            {(isEmployer) ? (
-              <div className="dashboard-card dashboard-card--navy">
-                <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
-                  <i className="fa-solid fa-file-signature" />
-                </div>
-                <div className="dashboard-card__content tw:flex tw:flex-col tw:min-w-0">
-                  <span>Hồ sơ ứng tuyển</span>
-                  <strong>{totalApplication}</strong>
-                  <small>Tổng hồ sơ ứng tuyển vào việc làm của bạn</small>
-                </div>
-              </div>
-            ) : (
-              <div className="dashboard-card dashboard-card--navy">
-                <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
-                  <i className="fa-solid fa-users" />
-                </div>
-                <div className="dashboard-card__content tw:flex tw:flex-col tw:min-w-0">
-                  <span>Tài khoản</span>
-                  <strong>{totalAccount}</strong>
-                  <small>Tổng số tài khoản quản trị</small>
-                </div>
-              </div>
-            )}
-            <div className="dashboard-card dashboard-card--orange">
-              <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
-                <i className="fa-solid fa-calendar-week" />
-              </div>
-              <div className="dashboard-card__content tw:flex tw:flex-col tw:min-w-0">
-                <span>Mới trong 7 ngày</span>
-                <strong>{newJobWeek}</strong>
-                <small>Việc làm mới được tạo gần đây</small>
-              </div>
-            </div>
-            {!!((!isEmployer)) && (
-              <div className="dashboard-card dashboard-card--cyan">
-                <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
-                  <i className="fa-solid fa-layer-group" />
-                </div>
-                <div className="dashboard-card__content tw:flex tw:flex-col tw:min-w-0">
-                  <span>Danh mục</span>
-                  <strong>{totalCategory}</strong>
-                  <small>Tổng danh mục việc làm</small>
-                </div>
-              </div>
-            )}
+            {stats.map(({ label, count, icon, color, href, hint }) => {
+              const Card = href ? "a" : "div";
+              return (
+                <Card key={color} className={`dashboard-card dashboard-card--${color}`} href={href || undefined}>
+                  <div className="dashboard-card__icon tw:inline-flex tw:items-center tw:justify-center tw:w-11.5 tw:h-11.5 tw:rounded-[12px] tw:text-[18px]">
+                    <i className={`fa-solid fa-${icon}`} aria-hidden="true" />
+                  </div>
+                  <div className="dashboard-card__content tw:flex tw:flex-col tw:min-w-0">
+                    <span>{label}</span>
+                    <strong>{count}</strong>
+                    <small>{hint}</small>
+                  </div>
+                  {href && <i className="fa-solid fa-arrow-right dashboard-card__arrow" aria-hidden="true" />}
+                </Card>
+              );
+            })}
           </div>
           <div className="dashboard-grid tw:grid tw:gap-4.5">
             <div className="dashboard-panel tw:p-4.5 tw:rounded-[14px]">
